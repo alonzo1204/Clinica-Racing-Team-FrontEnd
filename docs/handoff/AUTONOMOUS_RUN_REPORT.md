@@ -30,6 +30,8 @@ FE-MP-08 quedó validada antes de empezar (`55e91f6`, `9edeeb4`, CI verde).
 
 El CI de FE-MP-09 falló dos veces: un falso positivo de gitleaks (contraseña inventada de una prueba; se ignora solo esa huella en `.gitleaksignore`, sin reescribir historia) y una prueba de admin inestable.
 
+El commit de este informe (`144f9e7`) también falló en CI por la misma prueba de admin (FE-MP-08): seguía antes de cerrarse el diálogo. Ahora espera el cierre en cada caso (80/80 en 10 repeticiones).
+
 ## Estado final
 
 - **Railway**: `health/ready` responde **502** en las comprobaciones. No se envió nada más ni se modificó infraestructura.

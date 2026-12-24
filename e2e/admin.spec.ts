@@ -59,16 +59,20 @@ test('creates, edits, publishes and archives a service', async ({ page }) => {
   await expect(title(page)).toHaveText('Editar servicio');
   await page.getByRole('button', { name: 'Publicar', exact: true }).click();
   await dialog(page).getByRole('button', { name: 'Publicar', exact: true }).click();
+  await expect(dialog(page)).toBeHidden();
   await expect(page.getByRole('status').filter({ hasText: 'Publicado.' })).toBeVisible();
   await page.getByRole('button', { name: 'Despublicar' }).click();
   await dialog(page).getByRole('button', { name: 'Despublicar' }).click();
+  await expect(dialog(page)).toBeHidden();
   await expect(page.getByRole('button', { name: 'Publicar', exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Archivar' }).click();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog(page)).toBeHidden();
   await expect(page.getByText('Registro archivado')).toBeHidden();
   await page.getByRole('button', { name: 'Archivar' }).click();
   await dialog(page).getByRole('button', { name: 'Archivar' }).click();
+  await expect(dialog(page)).toBeHidden();
   await expect(page.getByText('Registro archivado: solo lectura.')).toBeVisible();
 });
 
@@ -77,6 +81,7 @@ test('keeps unsaved changes and reports a conflict', async ({ page }) => {
   await fillService(page, 'Frenos e2e');
   await menu(page).getByRole('link', { name: 'Galería' }).click();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog(page)).toBeHidden();
   await expect(page.getByLabel('Nombre *')).toHaveValue('Frenos e2e');
 
   await page.getByRole('button', { name: 'Crear', exact: true }).click();
