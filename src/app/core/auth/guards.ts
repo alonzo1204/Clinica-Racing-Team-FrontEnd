@@ -42,13 +42,13 @@ export const adminGuestGuard = guestGuard(AdminSession, '/admin');
 export const customerAuthGuard = authGuard(CustomerSession, '/account');
 export const customerGuestGuard = guestGuard(CustomerSession, '/account');
 
-/** List after `adminAuthGuard`. Requires one effective permission from `/admin/auth/me`. */
-export function permissionGuard(permission: string): CanActivateFn {
+/** List after `adminAuthGuard`. Requires any of the permissions from `/admin/auth/me`. */
+export function permissionGuard(...permissions: string[]): CanActivateFn {
   return async () => {
     const session = inject(AdminSession);
     const router = inject(Router);
     await session.restore();
 
-    return session.has(permission) || router.parseUrl('/admin/forbidden');
+    return permissions.some((p) => session.has(p)) || router.parseUrl('/admin/forbidden');
   };
 }

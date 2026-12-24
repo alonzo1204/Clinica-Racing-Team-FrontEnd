@@ -119,6 +119,29 @@ El `whatsappUrl` de la API no se usa; el mensaje se arma con el número publicad
 - **Imágenes con `Cache-Control: no-store`** y contadas en el límite global (100 cada 15 min por IP en `.env.example`): una galería puede agotarlo. Debe resolverse en el backend o el proxy antes de producción.
 - Los anchos de las variantes (320, 800, 1600) son los predeterminados del backend; el contrato no los publica.
 
+## Administración: recurso, operación y permiso
+
+Prefijo `/admin`. L = listar y ver; C = crear y editar; P = publicar y despublicar; A = archivar (borrado lógico).
+
+| Recurso                                     | Operaciones                       | Leer                              | Gestionar                  | Filtros                                       |
+| ------------------------------------------- | --------------------------------- | --------------------------------- | -------------------------- | --------------------------------------------- |
+| `/settings`                                 | ver, editar                       | `business.settings.read`          | `business.settings.manage` | —                                             |
+| `/cms`, `/banners`, `/services`, `/gallery` | L C P A                           | `<cms                             | banner                     | service                                       | gallery>.read` | `.manage` | `q`, estado, ubicación (banners) |
+| `/media`                                    | listar, subir, archivar           | `media.read`                      | `media.manage`             | **ninguno**                                   |
+| `/products`                                 | L C P A                           | `catalog.read` o `catalog.manage` | `catalog.manage`           | `q`, estado, disponibilidad                   |
+| `/products/{brands,categories,attributes}`  | L C A                             | igual                             | `catalog.manage`           | `categoryId` (atributos, sin uso en pantalla) |
+| `/motorcycles`                              | L C P A                           | `motorcycle.read`                 | `motorcycle.manage`        | `q`, estado, condición, disponibilidad        |
+| `/motorcycles/models`                       | L C A (edición: ficha y «activo») | `motorcycle.read`                 | `motorcycle.manage`        | segmento                                      |
+| `/promotions`                               | L C P A                           | `promotion.read`                  | `promotion.manage`         | **ninguno**                                   |
+
+Reglas observadas en el backend `70144c4`: se edita con `version` (409 si cambió); se publica solo un borrador y se despublica solo lo publicado; publicar exige imagen principal (`desktop` en banners, `cover` en galería); una promoción tiene exactamente un destino; los errores de datos responden 400 (no hay 422 en el contrato). Listados sin total (máximo 100).
+
+No soportado o sin pantalla: restaurar archivados, acciones masivas, búsqueda y filtros en multimedia, métricas de panel (`/admin/analytics`, FE-MP-15), sinónimos, destacados automáticos y candidatos duplicados.
+
+La subida de archivos usa `HttpClient` directamente: el método generado envía siempre `Content-Type: image/webp`. Límites locales = predeterminados del backend (10 MB, 10000 px, 25 MP).
+
+La web pública muestra lo publicado por sus endpoints `/public`; el panel no duplica datos ni calcula precios. Las fechas se editan en la zona del navegador y se envían en UTC (el contrato no publica `APP_TIMEZONE`).
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

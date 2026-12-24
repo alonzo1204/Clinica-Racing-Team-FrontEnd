@@ -12,6 +12,9 @@
   </a>
   <span class="layout__area">Administración</span>
   <div class="layout__tools">
+    @if (session.profile(); as profile) {
+      <span class="who">Sesión activa · {{ profile.permissions.length }} permisos</span>
+    }
     <app-experience-controls [sound]="false" />
     <app-session-bar area="/admin" [session]="session" />
   </div>
@@ -19,7 +22,7 @@
 
 <div class="shell">
   @if (session.isAuthenticated()) {
-    <div class="sidebar">
+    <div class="sidebar" [class.collapsed]="collapsed()">
       <button
         appCrtButton
         variant="secondary"
@@ -31,6 +34,17 @@
       >
         Menú
       </button>
+      <button
+        appCrtButton
+        variant="ghost"
+        type="button"
+        class="collapse"
+        aria-controls="admin-nav"
+        [attr.aria-expanded]="!collapsed()"
+        (click)="collapsed.set(!collapsed())"
+      >
+        {{ collapsed() ? 'Mostrar menú' : 'Ocultar menú' }}
+      </button>
       <nav id="admin-nav" aria-label="Administración" [class.open]="menuOpen()">
         <a
           routerLink="/admin"
@@ -40,10 +54,38 @@
           (click)="menuOpen.set(false)"
           >Inicio del panel</a
         >
+        @for (group of groups(); track group.group) {
+          <p class="group">{{ group.group }}</p>
+          @for (link of group.links; track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+              (click)="menuOpen.set(false)"
+              >{{ link.label }}</a
+            >
+          }
+        }
       </nav>
     </div>
   }
   <main #content id="content" class="layout__main" tabindex="-1">
+    @if (session.isAuthenticated() && breadcrumbs().length) {
+      <nav aria-label="Ruta de navegación">
+        <ol class="crumbs">
+          @for (crumb of breadcrumbs(); track $index) {
+            <li [attr.aria-current]="$last ? 'page' : null">
+              @if (crumb.path) {
+                <a [routerLink]="crumb.path">{{ crumb.label }}</a>
+              } @else {
+                {{ crumb.label }}
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
     <router-outlet />
   </main>
 </div>
+<app-admin-confirm-dialog />

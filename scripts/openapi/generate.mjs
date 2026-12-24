@@ -35,6 +35,15 @@ const DOMAINS = {
   catalog: ['/public/products'],
   motorcycles: ['/public/motorcycles'],
   search: ['/public/search'],
+  'admin-content': [
+    '/admin/settings',
+    '/admin/media',
+    '/admin/cms',
+    '/admin/banners',
+    '/admin/services',
+    '/admin/gallery',
+  ],
+  'admin-catalog': ['/admin/products', '/admin/motorcycles', '/admin/promotions'],
 };
 
 const java = spawnSync('java', ['-version']);

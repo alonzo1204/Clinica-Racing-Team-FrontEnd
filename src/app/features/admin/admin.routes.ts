@@ -1,19 +1,24 @@
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { Routes } from '@angular/router';
-import { adminAuthGuard, adminGuestGuard } from '@core/auth/guards';
+import { AdminUploadApi } from '@api/admin/admin-media.api';
+import { adminAuthGuard, adminGuestGuard, permissionGuard } from '@core/auth/guards';
+import { authInterceptor } from '@core/http/auth.interceptor';
+import { errorInterceptor } from '@core/http/error.interceptor';
+import { resilienceInterceptor } from '@core/http/resilience.interceptor';
 
-// Modules that need a permission add: canActivate: [adminAuthGuard, permissionGuard('x.read')].
 export const ADMIN_ROUTES: Routes = [
   {
     path: '',
+    // XHR is only needed here, for real upload progress.
+    providers: [
+      provideHttpClient(
+        withXhr(),
+        withInterceptors([errorInterceptor, authInterceptor, resilienceInterceptor]),
+      ),
+      AdminUploadApi,
+    ],
     loadComponent: () => import('@layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Administración · CRT',
-        canActivate: [adminAuthGuard],
-        loadComponent: () => import('./admin-home/admin-home').then((m) => m.AdminHome),
-      },
       {
         path: 'login',
         title: 'Acceso administrativo · CRT',
@@ -21,17 +26,56 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () => import('./login/login').then((m) => m.AdminLogin),
       },
       {
-        path: 'forbidden',
-        title: 'Acceso denegado · CRT',
-        canActivate: [adminAuthGuard],
-        loadComponent: () => import('./forbidden/forbidden').then((m) => m.Forbidden),
-      },
-      {
         path: 'unavailable',
         title: 'Servicio no disponible · CRT',
         loadComponent: () => import('./unavailable/unavailable').then((m) => m.AdminUnavailable),
       },
-      { path: '**', redirectTo: '' },
+      {
+        path: '',
+        canActivate: [adminAuthGuard],
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            title: 'Administración · CRT',
+            loadComponent: () => import('./dashboard/dashboard').then((m) => m.AdminDashboard),
+          },
+          {
+            path: 'forbidden',
+            title: 'Acceso denegado · CRT',
+            loadComponent: () => import('./forbidden/forbidden').then((m) => m.Forbidden),
+          },
+          {
+            path: 'multimedia',
+            title: 'Multimedia · CRT',
+            canActivate: [permissionGuard('media.read')],
+            loadComponent: () => import('./media/media-library').then((m) => m.MediaLibrary),
+          },
+          {
+            path: 'configuracion',
+            loadChildren: () => import('./settings/settings.routes').then((m) => m.SETTINGS_ROUTES),
+          },
+          {
+            path: 'contenido',
+            loadChildren: () => import('./content/content.routes').then((m) => m.CONTENT_ROUTES),
+          },
+          {
+            path: 'catalogo',
+            loadChildren: () => import('./products/product.routes').then((m) => m.PRODUCT_ROUTES),
+          },
+          {
+            path: 'motocicletas',
+            loadChildren: () =>
+              import('./motorcycles/motorcycle.routes').then((m) => m.MOTORCYCLE_ROUTES),
+          },
+          {
+            path: 'promociones',
+            loadChildren: () =>
+              import('./promotions/promotion.routes').then((m) => m.PROMOTION_ROUTES),
+          },
+          { path: '**', redirectTo: '' },
+        ],
+      },
     ],
   },
 ];

@@ -1,5 +1,13 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-08
+
+- **Probar el panel contra un backend real aislado** (cuentas de prueba autorizadas): formas de respuesta, reglas de publicación, subida de imágenes y 409.
+- Aprobar el diseño del panel con datos reales.
+- Falta en la API: totales, búsqueda y filtros de multimedia y promociones, restaurar archivados.
+- Las miniaturas del panel cuentan en el límite global por IP.
+- Los selectores de marcas y categorías cargan de 50 en 50 («Cargar más»); no tienen búsqueda.
+
 ## Revisar de FE-MP-07
 
 - Aprobar el botón de búsqueda (solo icono en pantallas angostas) y el diseño de promociones con datos reales.

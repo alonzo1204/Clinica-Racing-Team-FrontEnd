@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createServer, request as forward } from 'node:http';
+import { adminApi, FULL_PERMISSIONS } from './admin.mjs';
 import { publicContent } from './content.mjs';
 
 const port = Number(process.env.PORT ?? 4000);
@@ -53,6 +54,9 @@ const password = 'stub-only-password';
 const refreshTokens = new Map(); // raw -> { realm, family, rotated, revoked }
 const accessTokens = new Map(); // access -> refresh raw
 
+/** Refresh families that signed in as the fully permitted test administrator. */
+const fullAccess = new Set();
+
 function issue(res, realm, family = randomUUID()) {
   const raw = randomUUID();
   const access = randomUUID();
@@ -99,7 +103,10 @@ function api(req, res, url, body) {
     ?.slice(config.cookie.length + 1);
 
   if (path === `/${realm}/auth/login`) {
-    return body.password === password ? issue(res, realm) : send(res, 401);
+    if (body.password !== password) return send(res, 401);
+    const family = randomUUID();
+    if (body.email === 'full@example.test') fullAccess.add(family);
+    return issue(res, realm, family);
   }
   if (path === `/${realm}/auth/refresh`) {
     const session = refreshTokens.get(cookie);
@@ -118,11 +125,17 @@ function api(req, res, url, body) {
   if (!session || session.realm !== realm || session.rotated || session.revoked) {
     return send(res, 401);
   }
-  if (path === config.me) return send(res, 200, config.profile);
+  if (path === config.me) {
+    const permissions = fullAccess.has(session.family) ? FULL_PERMISSIONS : [];
+    return send(res, 200, realm === 'admin' ? { ...config.profile, permissions } : config.profile);
+  }
   if (path === `/${realm}/auth/logout`) {
     for (const s of refreshTokens.values()) if (s.family === session.family) s.revoked = true;
     res.setHeader('Set-Cookie', `${config.cookie}=; ${flags}; Max-Age=0`);
     return send(res, 200, { accepted: true });
+  }
+  if (realm === 'admin' && fullAccess.has(session.family)) {
+    return adminApi(req, url, body, (status, data) => send(res, status, data));
   }
   return send(res, 404);
 }
@@ -131,7 +144,10 @@ createServer((req, res) => {
   if (req.url.startsWith('/api/v1/')) {
     let raw = '';
     req.on('data', (chunk) => (raw += chunk));
-    req.on('end', () => api(req, res, new URL(req.url, origin), raw ? JSON.parse(raw) : {}));
+    const json = req.headers['content-type']?.startsWith('application/json');
+    req.on('end', () =>
+      api(req, res, new URL(req.url, origin), raw && json ? JSON.parse(raw) : {}),
+    );
     return;
   }
   const upstream = forward(

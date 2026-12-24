@@ -87,3 +87,10 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - **Filtros plegados a todo ancho** en el showroom, para que las motos queden arriba.
 - **Navegación en fila propia** entre 64 y 90 rem: nueve enlaces no caben junto al logo y los controles.
 - **Encendido de motor solo con el sonido activado**, etiquetado como sintético.
+
+## FE-MP-08 (2026-12-24), propuestas para revisión
+
+- **Panel definido por datos**: un listado y un editor genéricos en lugar de doce pantallas casi iguales.
+- **Controles nativos** en formularios densos; sin más módulos de Material.
+- **Sin cifras en el panel de inicio**: la API no publica totales.
+- **Vista previa orientativa** con interpolación de texto; no hay HTML en el CMS.

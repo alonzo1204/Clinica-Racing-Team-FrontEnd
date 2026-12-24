@@ -1,11 +1,11 @@
 # Estado actual
 
-**FE-MP-07 · Búsqueda y promociones** (2026-12-24): implementado y validado en local con **API simulada**. Publicado en `main`; pendiente de revisión externa. Ver el CI en GitHub Actions.
+**FE-MP-08 · Panel administrativo** (2026-12-24): implementado y validado en local con **API simulada**. Publicado en `main`; pendiente de revisión externa.
 
-Buscador global en la cabecera (Ctrl/Cmd+K) y `/buscar`, promociones vigentes en `/promociones` y en el inicio, ahorro y vigencia en precios, cuenta regresiva reutilizable. Bundle inicial **385.48 kB**. Contrato en backend `70144c4`.
+Configuración, CMS, banners, servicios, galería, multimedia, catálogo, motocicletas y promociones según el contrato `70144c4`, con permisos reales. Bundle inicial **389.36 kB**.
 
-**Railway sigue caído**: `npm run cloud:check` responde 502 en `/health/ready`. Siguen **sin integración real** el contenido (FE-MP-04), el catálogo (05), las motocicletas (06), la búsqueda y las promociones (07) y la autenticación (FE-MP-02, parcial).
+**Railway sigue caído** (502). Siguen **sin integración real** FE-MP-02 y 04 a 08.
 
-Siguiente: FE-MP-08 (no iniciado).
+Siguiente: FE-MP-09 (ver [AUTONOMOUS_RUN.md](AUTONOMOUS_RUN.md)).
 
 [Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

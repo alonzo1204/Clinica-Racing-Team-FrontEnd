@@ -1,0 +1,243 @@
+@for (field of fields(); track field.key) {
+  @if (field.visible?.(root()) ?? true) {
+    @let id = uid + '-' + field.key;
+    @switch (field.kind) {
+      @case ('group') {
+        <fieldset>
+          <legend>{{ field.label }}</legend>
+          @if (field.hint) {
+            <p class="hint">{{ field.hint }}</p>
+          }
+          <app-admin-fields
+            [fields]="field.fields"
+            [form]="group(field)"
+            [root]="root()"
+            [submitted]="submitted()"
+            [editing]="editing()"
+          />
+        </fieldset>
+      }
+      @case ('list') {
+        <fieldset>
+          <legend>{{ field.label }}</legend>
+          @if (field.hint) {
+            <p class="hint">{{ field.hint }}</p>
+          }
+          @for (item of array(field).controls; track item; let index = $index) {
+            <fieldset>
+              <legend>{{ field.itemLabel }} {{ index + 1 }}</legend>
+              <app-admin-fields
+                [fields]="field.fields"
+                [form]="item"
+                [root]="root()"
+                [submitted]="submitted()"
+              />
+              <button appCrtButton variant="ghost" type="button" (click)="remove(field, index)">
+                Quitar {{ field.itemLabel }} {{ index + 1 }}
+              </button>
+            </fieldset>
+          }
+          @if (array(field).length < field.max) {
+            <button appCrtButton variant="secondary" type="button" (click)="add(field)">
+              Añadir {{ field.itemLabel }}
+            </button>
+          }
+        </fieldset>
+      }
+      @case ('images') {
+        <fieldset>
+          <legend>{{ field.label }}</legend>
+          @if (field.hint) {
+            <p class="hint">{{ field.hint }}</p>
+          }
+          <ol class="images">
+            @for (image of array(field).controls; track image; let index = $index) {
+              <li [formGroup]="image">
+                <img [src]="media.thumbnail(image.value['mediaId'])" alt="" loading="lazy" />
+                <label
+                  >Uso
+                  <select formControlName="slot">
+                    @for (slot of field.slots; track slot.value) {
+                      <option [value]="slot.value">{{ slot.label }}</option>
+                    }
+                  </select>
+                </label>
+                @for (slot of field.slots; track slot.value) {
+                  @if (slot.staged && slot.value === image.value['slot']) {
+                    <label
+                      >Etapa
+                      <select formControlName="stage">
+                        <option value="">— Elegir —</option>
+                        <option value="BEFORE">Antes</option>
+                        <option value="PROCESS">Proceso</option>
+                        <option value="AFTER">Después</option>
+                        <option value="RESULT">Resultado</option>
+                      </select>
+                    </label>
+                  }
+                }
+                <label
+                  >Texto alternativo *
+                  <input type="text" formControlName="alt" maxlength="240" />
+                  <span class="error">{{ error($any(image.controls['alt'])) }}</span>
+                </label>
+                <span class="row">
+                  <button
+                    appCrtButton
+                    variant="ghost"
+                    type="button"
+                    [disabled]="index === 0"
+                    (click)="move(field, index, -1)"
+                  >
+                    Subir
+                  </button>
+                  <button
+                    appCrtButton
+                    variant="ghost"
+                    type="button"
+                    [disabled]="index === array(field).length - 1"
+                    (click)="move(field, index, 1)"
+                  >
+                    Bajar
+                  </button>
+                  <button appCrtButton variant="ghost" type="button" (click)="remove(field, index)">
+                    Quitar imagen
+                  </button>
+                </span>
+              </li>
+            }
+          </ol>
+          <span class="error" role="alert">{{ error(array(field)) }}</span>
+          @if (array(field).length < 24) {
+            <button
+              appCrtButton
+              variant="secondary"
+              type="button"
+              (click)="addImage(imagePicker, field)"
+            >
+              Añadir imagen
+            </button>
+          }
+          <app-admin-media-picker #imagePicker />
+        </fieldset>
+      }
+      @case ('attributes') {
+        <fieldset>
+          <legend>{{ field.label }}</legend>
+          <app-admin-attributes
+            [field]="field"
+            [group]="group(field)"
+            [categoryId]="$any(root())[field.dependsOn]"
+            [values]="$any(initial())[field.key] ?? {}"
+          />
+        </fieldset>
+      }
+      @case ('media') {
+        <div class="field">
+          <span class="label">{{ field.label }}</span>
+          <span class="row">
+            @if (control(field).value) {
+              <img [src]="media.thumbnail(control(field).value)" [alt]="field.label" />
+              <button
+                appCrtButton
+                variant="ghost"
+                type="button"
+                (click)="control(field).setValue(''); touch(control(field))"
+              >
+                Quitar
+              </button>
+            }
+            <button
+              appCrtButton
+              variant="secondary"
+              type="button"
+              (click)="pickMedia(mediaPicker, field)"
+            >
+              Elegir {{ field.label.toLowerCase() }}
+            </button>
+          </span>
+          <app-admin-media-picker #mediaPicker />
+        </div>
+      }
+      @case ('checkbox') {
+        <label class="check">
+          <input type="checkbox" [formControl]="control(field)" />
+          {{ field.label }}
+        </label>
+      }
+      @default {
+        <div class="field">
+          <label [for]="id">{{ field.label }}{{ field.required ? ' *' : '' }}</label>
+          @if (field.createOnly && editing()) {
+            <input [id]="id" type="text" readonly [value]="control(field).value ?? ''" />
+          } @else {
+            @switch (field.kind) {
+              @case ('textarea') {
+                <textarea [id]="id" rows="4" [formControl]="control(field)"></textarea>
+              }
+              @case ('tags') {
+                <textarea [id]="id" rows="4" [formControl]="control(field)"></textarea>
+              }
+              @case ('select') {
+                <select [id]="id" [formControl]="control(field)">
+                  <option value="">— Sin elegir —</option>
+                  @for (option of field.options; track option.value) {
+                    <option [value]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              }
+              @case ('checks') {
+                <span class="row" [id]="id">
+                  @for (option of field.options; track option.value) {
+                    <label class="check">
+                      <input
+                        type="checkbox"
+                        [checked]="control(field).value.includes(option.value)"
+                        (change)="toggle(control(field), option.value, $any($event.target).checked)"
+                      />
+                      {{ option.label }}
+                    </label>
+                  }
+                </span>
+              }
+              @case ('ref') {
+                <app-admin-ref-select
+                  [inputId]="id"
+                  [label]="field.label"
+                  [source]="field.source"
+                  [control]="$any(control(field))"
+                />
+              }
+              @case ('number') {
+                <input
+                  [id]="id"
+                  type="number"
+                  [step]="field.integer ? 1 : 'any'"
+                  [formControl]="control(field)"
+                />
+              }
+              @case ('datetime') {
+                <input [id]="id" type="datetime-local" [formControl]="control(field)" />
+              }
+              @case ('date') {
+                <input [id]="id" type="date" [formControl]="control(field)" />
+              }
+              @default {
+                <input
+                  [id]="id"
+                  [type]="field.kind === 'email' ? 'email' : 'text'"
+                  [formControl]="control(field)"
+                  [attr.aria-invalid]="!!error(control(field)) || null"
+                />
+              }
+            }
+          }
+          @if (field.hint) {
+            <span class="hint">{{ field.hint }}</span>
+          }
+          <span class="error" aria-live="polite">{{ error(control(field)) }}</span>
+        </div>
+      }
+    }
+  }
+}

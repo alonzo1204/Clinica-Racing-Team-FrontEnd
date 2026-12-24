@@ -1,0 +1,93 @@
+<app-admin-page-header
+  [heading]="
+    resource().singleton ? resource().title : (id() ? 'Editar ' : 'Crear ') + resource().singular
+  "
+>
+  @if (record()?.status; as status) {
+    <app-admin-status [status]="status" />
+  }
+  @if (!resource().singleton) {
+    <a [routerLink]="resource().path">Volver a la lista</a>
+  }
+</app-admin-page-header>
+
+@if (loadError()) {
+  <app-crt-error-state heading="No se pudo cargar el registro">
+    <p>{{ message(loadError()) }}</p>
+    <button appCrtButton type="button" (click)="reload()">Reintentar</button>
+  </app-crt-error-state>
+} @else if (loading() || !ready()) {
+  <p role="status">Cargando…</p>
+} @else {
+  @if (archived()) {
+    <p class="note">Registro archivado: solo lectura.</p>
+  } @else if (!canManage()) {
+    <p class="note">Solo lectura: tu cuenta no tiene el permiso {{ resource().manage }}.</p>
+  }
+
+  <form [formGroup]="form()" (ngSubmit)="save()" novalidate>
+    <app-admin-fields
+      [fields]="resource().fields"
+      [form]="form()"
+      [root]="value()"
+      [initial]="record() ?? {}"
+      [editing]="!!record()"
+      [submitted]="submitted()"
+    />
+
+    @if (resource().preview) {
+      <app-admin-preview [value]="value()" />
+    }
+
+    <div class="actions">
+      <p class="error" role="alert">{{ error() }}</p>
+      <p role="status">{{ notice() }}</p>
+      @if (conflict() && record()) {
+        <button appCrtButton variant="secondary" type="button" (click)="reload()">
+          Recargar registro (descarta mis cambios)
+        </button>
+      }
+      @if (!readOnly()) {
+        <button appCrtButton type="submit" [loading]="busy()">
+          {{ record() ? 'Guardar cambios' : 'Crear' }}
+        </button>
+        @if (record() && !resource().singleton) {
+          @if (can('publish')) {
+            <button
+              appCrtButton
+              variant="secondary"
+              type="button"
+              [disabled]="busy() || form().dirty"
+              (click)="act('publish')"
+            >
+              Publicar
+            </button>
+          }
+          @if (can('unpublish')) {
+            <button
+              appCrtButton
+              variant="secondary"
+              type="button"
+              [disabled]="busy() || form().dirty"
+              (click)="act('unpublish')"
+            >
+              Despublicar
+            </button>
+          }
+          <button
+            appCrtButton
+            variant="ghost"
+            type="button"
+            [disabled]="busy()"
+            (click)="act('archive')"
+          >
+            Archivar
+          </button>
+          @if (form().dirty && can('publish')) {
+            <span class="note">Guarda los cambios antes de publicar.</span>
+          }
+        }
+      }
+    </div>
+  </form>
+}

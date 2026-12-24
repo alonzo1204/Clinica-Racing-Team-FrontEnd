@@ -72,6 +72,15 @@ Páginas en `features/public/motorcycles` con `MotorcycleApi` y el cliente `moto
 
 `SearchApi` (cliente `search`) alimenta el panel de `features/public/search`, diferido desde la cabecera, y la página `/buscar`. `search.mappers` decide el destino de cada resultado y agrupa sin reordenar. `features/public/promotions` usa `ContentApi.promotions`. Para reutilizar: `CrtCountdown` (`shared/ui`), `PriceBlock`, `PromotionCard` y `CampaignTerms` (`features/public/parts`).
 
+## Panel administrativo
+
+`features/admin` se define por datos: cada entidad es un `Resource` (permisos, adaptador, columnas, campos) y comparte `ResourceList` y `ResourceEditor`. Los campos construyen formularios reactivos (`shared/form`) y el cuerpo de la petición; hay que declarar **todos** los campos del contrato, porque el backend reemplaza el contenido al editar.
+
+- Adaptadores en `src/app/api/admin`; clientes `admin-content` y `admin-catalog`.
+- Reutilizables: `AdminPageHeader`, `AdminDataTable`, `AdminPagination`, `AdminStatusBadge`, `AdminFields`, `RefSelect`, `AdminMediaPicker`, `AdminMediaUpload`, `Can`, `unsavedChangesGuard`, y `AdminConfirmDialog` en el layout.
+- Las rutas admin aportan un `HttpClient` con XHR (progreso de subida).
+- Permisos: `permissionGuard(...)` por ruta (cualquiera de la lista), menú y acciones. Autoriza el servidor.
+
 ## Acceso a la API
 
 El navegador siempre usa `/api/v1` en su propio origen. Lo reenvían `proxy.conf.mjs` en desarrollo y el proxy inverso del hosting en producción. SSR llama directamente a `CRT_API_ORIGIN`, solo GET públicos.
@@ -127,7 +136,7 @@ Residual: si se pierde la respuesta de un refresh (cierre de pestaña, corte o t
 | `/account`                   | sesión de cliente |
 | login y `unavailable`        | nada              |
 
-Ninguna ruta actual exige un permiso concreto; cada módulo futuro declarará el suyo.
+Las rutas de cada módulo exigen su permiso de lectura y `/nuevo` el de gestión.
 
 ## SSR
 

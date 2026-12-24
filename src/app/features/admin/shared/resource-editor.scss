@@ -1,0 +1,30 @@
+form {
+  display: grid;
+  gap: var(--crt-space-6);
+  max-width: 56rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crt-space-2);
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  p:empty {
+    display: none;
+  }
+}
+
+.error {
+  color: var(--crt-danger-text);
+  font-weight: 600;
+}
+
+.note {
+  color: var(--crt-text-muted);
+}
