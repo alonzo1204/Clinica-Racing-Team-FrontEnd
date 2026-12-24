@@ -10,7 +10,7 @@
 
 
 export interface AdminAuthLoginPost200ResponseData { 
-    accessToken: string | null;
+    accessToken: string;
     expiresIn: any | null;
 }
 

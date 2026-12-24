@@ -13,6 +13,6 @@ export interface AdminAuthMeGet200ResponseData {
     id: string | null;
     emailVerified: boolean;
     phoneVerified: boolean;
-    permissions: Array<string | null>;
+    permissions: Array<string>;
 }
 

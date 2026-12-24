@@ -1,14 +1,19 @@
 import { RenderMode } from '@angular/ssr';
-import { serverRoutes } from './app.routes.server';
+import { PUBLIC_PAGES, serverRoutes } from './app.routes.server';
 
 describe('rendering strategy', () => {
-  const modeOf = (path: string) => serverRoutes.find((r) => r.path === path)?.renderMode;
+  const route = (path: string) => serverRoutes.find((r) => r.path === path);
 
-  it('prerenders the public home', () => {
-    expect(modeOf('')).toBe(RenderMode.Prerender);
+  it.each(PUBLIC_PAGES)('renders the public page "%s" on demand with its own status', (path) => {
+    expect(route(path)?.renderMode).toBe(RenderMode.Server);
+    expect(route(path)).not.toHaveProperty('status');
   });
 
   it.each(['account', 'account/**', 'admin', 'admin/**'])('renders %s on the client', (path) => {
-    expect(modeOf(path)).toBe(RenderMode.Client);
+    expect(route(path)?.renderMode).toBe(RenderMode.Client);
+  });
+
+  it('keeps 404 for unknown addresses', () => {
+    expect(route('**')).toMatchObject({ status: 404 });
   });
 });

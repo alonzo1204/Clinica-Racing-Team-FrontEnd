@@ -1,0 +1,138 @@
+<section class="hero" [class.hero--photo]="banner()?.desktop" aria-labelledby="hero-title">
+  @if (banner()?.desktop; as desktop) {
+    <app-crt-media
+      class="hero__media"
+      ratio="auto"
+      sizes="100vw"
+      [image]="desktop"
+      [mobile]="banner()?.mobile ?? null"
+      [priority]="true"
+    />
+  }
+  <div class="hero__content crt-stagger">
+    <app-animated-logo size="lg" [alt]="''" />
+    <h1 id="hero-title">{{ banner()?.title ?? info()?.name ?? 'Clínica Racing Team' }}</h1>
+    @if (banner()?.subtitle) {
+      <p class="lead">{{ banner()?.subtitle }}</p>
+    }
+    @if (banner()?.description ?? info()?.description; as description) {
+      <p class="hero__text">{{ description }}</p>
+    }
+    <div class="actions">
+      @if (banner()?.cta; as cta) {
+        <app-cta [link]="cta" />
+      } @else {
+        <a class="cta" routerLink="/servicios">Ver servicios</a>
+      }
+      @if (whatsapp(); as url) {
+        <a class="cta cta--secondary" [href]="url" target="_blank" rel="noopener noreferrer"
+          >Escríbenos por WhatsApp</a
+        >
+      } @else {
+        <a class="cta cta--secondary" routerLink="/contacto">Contacto</a>
+      }
+    </div>
+  </div>
+</section>
+
+<nav class="shortcuts" aria-label="Accesos destacados">
+  @for (item of shortcuts(); track item.label) {
+    <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+  }
+</nav>
+
+<app-crt-load-state [resource]="content" />
+
+@if (empty()) {
+  <p class="notice">Pronto publicaremos aquí nuestros servicios y proyectos.</p>
+}
+
+@for (section of sections(); track section.key) {
+  <app-section-block [section]="section" />
+}
+
+@if (home()?.services?.length) {
+  <section class="band" appReveal>
+    <app-crt-section-heading heading="Servicios destacados" />
+    <ul class="cards">
+      @for (service of home()!.services; track service.slug) {
+        <li><app-service-card [service]="service" /></li>
+      }
+    </ul>
+    <a class="cta cta--secondary" routerLink="/servicios">Todos los servicios</a>
+  </section>
+}
+
+@if (home()?.projects?.length) {
+  <section class="band" appReveal>
+    <app-crt-section-heading heading="Proyectos destacados" />
+    <ul class="cards">
+      @for (project of home()!.projects; track project.slug) {
+        <li><app-project-card [project]="project" /></li>
+      }
+    </ul>
+    <a class="cta cta--secondary" routerLink="/galeria">Ver la galería</a>
+  </section>
+}
+
+@if (products().length) {
+  <section id="productos" class="band" appReveal>
+    <app-crt-section-heading heading="Productos destacados" />
+    <app-offer-grid [offers]="products()" />
+  </section>
+}
+
+@if (motorcycles().length) {
+  <section id="motocicletas" class="band" appReveal>
+    <app-crt-section-heading heading="Motocicletas destacadas" />
+    <app-offer-grid [offers]="motorcycles()" />
+  </section>
+}
+
+@if (promotions().length) {
+  <section id="promociones" class="band" appReveal>
+    <app-crt-section-heading heading="Promociones vigentes" />
+    <ul class="cards">
+      @for (promotion of promotions(); track promotion.id) {
+        <li class="point">
+          <h3>{{ promotion.name }}</h3>
+          @if (promotion.benefit) {
+            <p class="price">{{ promotion.benefit }}</p>
+          }
+          @if (promotion.description) {
+            <p>{{ promotion.description }}</p>
+          }
+          @if (promotion.endsOn) {
+            <p class="meta">Hasta el {{ promotion.endsOn }}</p>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@for (item of secondary(); track item.id) {
+  <section class="band" appReveal>
+    <app-crt-section-heading [heading]="item.title">
+      @if (item.subtitle) {
+        <p class="lead">{{ item.subtitle }}</p>
+      }
+    </app-crt-section-heading>
+    @if (item.desktop) {
+      <app-crt-media ratio="21 / 9" sizes="100vw" [image]="item.desktop" [mobile]="item.mobile" />
+    }
+    @if (item.description) {
+      <p class="prose">{{ item.description }}</p>
+    }
+    @if (item.cta; as cta) {
+      <app-cta [link]="cta" />
+    }
+  </section>
+}
+
+@if (contact(); as data) {
+  <section class="band" appReveal>
+    <app-crt-section-heading heading="Contacto" />
+    <app-contact-details [info]="data" />
+  </section>
+}

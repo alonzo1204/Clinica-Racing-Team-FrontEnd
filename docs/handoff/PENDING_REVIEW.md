@@ -1,11 +1,21 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-04
+
+- **Integración real**: arrancar el backend, publicar contenido propio y revisar las páginas con `CRT_API_ORIGIN`.
+- Aprobar el diseño con contenido real; fotos verticales u horizontales se recortan a 4:3.
+- Listados limitados a 100 elementos, sin paginación.
+- El bundle inicial queda a 9 kB del aviso: el cliente generado está en el chunk inicial y crecerá en FE-MP-05.
+
+## Contenido pendiente del propietario
+
+Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, horarios, redes), banner `HOME_HERO` con foto autorizada, secciones `ABOUT_US` y `CONTACT_INTRO`, servicios y proyectos con imágenes.
+
 ## Revisar de FE-MP-03
 
-- Aprobar visualmente el encendido del logo y escuchar los sonidos (no verificados de oído; las pruebas usan un audio simulado).
+- Aprobar visualmente el encendido del logo (ahora abre el hero) y escuchar los sonidos.
 - Probar en Safari, Firefox y móviles reales.
 - Auditoría de accesibilidad con herramienta y lector de pantalla; medir LCP, INP y CLS.
-- La secuencia completa del logo solo se aprecia en el showcase y, brevemente, en el loader. Decidir en FE-MP-04 si abre el hero público.
 
 ## Bloquea dar FE-MP-02 por cumplido
 
@@ -13,10 +23,12 @@
 
 ## Riesgos para el backend o el despliegue
 
+- **Imágenes públicas `no-store`** y dentro del límite global de 100 peticiones por IP cada 15 min: una galería lo agota. Subir el límite o excluir/cachear las imágenes antes de producción.
+- Definir `CRT_API_ORIGIN`, `PUBLIC_SITE_ORIGIN` y `NG_ALLOWED_HOSTS` en el hosting.
 - **Límites por IP**: con `trust proxy` desactivado, detrás de un proxy inverso todos comparten los cupos (global 100, refresh 30 cada 15 min). Resolver en el backend antes de producción.
 - Frontend y API deben compartir origen (cookies `SameSite=Strict`).
 - Una respuesta de refresh perdida obliga a ingresar de nuevo.
-- Sin `operationId` ni `tags` en el contrato. Actualizar el snapshot cuando MP-16 llegue a `main`.
+- Sin `operationId` ni `tags` en el contrato.
 - Cabeceras de seguridad (CSP, HSTS): pendientes del hosting (FE-MP-16/17).
 
 ## Fuera de alcance por ahora

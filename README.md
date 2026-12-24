@@ -2,7 +2,7 @@
 
 Sitio público, portal de clientes y panel administrativo de Clínica Racing Team (Angular 22, SSR híbrido).
 
-Estado: **Design System, movimiento y sonido (FE-MP-03)**. Showcase de desarrollo en `/dev/design-system`. Accesos en `/admin/login` y `/account/login`. Todavía no hay funcionalidades comerciales.
+Estado: **web pública con contenido del CMS (FE-MP-04)**. Showcase de desarrollo en `/dev/design-system`. Accesos en `/admin/login` y `/account/login`. Todavía no hay catálogo, sorteos ni pagos.
 
 ## Requisitos
 
@@ -43,11 +43,16 @@ También admite `CRT_CUSTOMER_EMAIL` y `CRT_CUSTOMER_PASSWORD`. Para abrir la ap
 
 ## Configuración
 
-| Variable           | Dónde                       | Uso                                  |
-| ------------------ | --------------------------- | ------------------------------------ |
-| `apiBaseUrl`       | `src/environments/` (build) | URL de la API. Pública.              |
-| `NG_ALLOWED_HOSTS` | runtime SSR                 | Hosts aceptados, separados por coma. |
-| `PORT`             | runtime SSR                 | Puerto (4000 por defecto).           |
+| Variable                | Dónde                       | Uso                                  |
+| ----------------------- | --------------------------- | ------------------------------------ |
+| `apiBaseUrl`            | `src/environments/` (build) | URL de la API. Pública.              |
+| `NG_ALLOWED_HOSTS`      | runtime SSR                 | Hosts aceptados, separados por coma. |
+| `PORT`                  | runtime SSR                 | Puerto (4000 por defecto).           |
+| `CRT_API_ORIGIN`        | runtime SSR                 | Origen de la API para renderizar.    |
+| `PUBLIC_SITE_ORIGIN`    | runtime SSR                 | Dominio para canonical y sitemap.    |
+| `CRT_SSR_CACHE_SECONDS` | runtime SSR                 | Caché de lecturas públicas (30).     |
+
+Sin `CRT_API_ORIGIN`, en producción las páginas de contenido responden 503 desde el servidor y el navegador carga los datos a través del proxy. Sin `PUBLIC_SITE_ORIGIN` no hay canonical ni sitemap.
 
 ## Documentación
 

@@ -1,0 +1,66 @@
+@use 'abstracts/breakpoints' as bp;
+
+.public {
+  .menu-toggle {
+    min-height: var(--crt-target-size);
+    padding-inline: var(--crt-space-3);
+    border: var(--crt-border-width) solid var(--crt-border-strong);
+    border-radius: var(--crt-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: 600 var(--crt-text-md) var(--crt-font-body);
+    cursor: pointer;
+
+    @include bp.from-desktop {
+      display: none;
+    }
+  }
+
+  .layout__nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+
+    &.is-open {
+      display: flex;
+      animation: crt-rise var(--crt-duration-base) var(--crt-ease-out);
+    }
+
+    @include bp.from-desktop {
+      display: flex;
+      order: 1;
+      width: auto;
+      margin-left: auto;
+      flex-direction: row;
+    }
+  }
+
+  @include bp.from-desktop {
+    .layout__tools {
+      order: 2;
+      margin-left: 0;
+    }
+  }
+
+  .layout__footer {
+    p {
+      margin: 0 0 var(--crt-space-2);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--crt-space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--crt-target-size);
+    }
+  }
+}

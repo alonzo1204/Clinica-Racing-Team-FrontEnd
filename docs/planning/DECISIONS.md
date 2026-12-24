@@ -48,7 +48,16 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - OAuth 2.0 / OIDC con `state`, `nonce` y PKCE según admita cada proveedor, validados en el backend.
 - Sin SDK ni endpoints hasta que exista el contrato. Los botones del showcase son conceptuales y deberán cumplir las guías de marca de cada proveedor.
 
+## FE-MP-04 (2026-12-24), propuestas para revisión
+
+- **Páginas públicas en SSR, sin prerender**, para no depender de datos de producción al compilar.
+- **URL de API para SSR en `CRT_API_ORIGIN`**, aplicada en el `HttpBackend` del servidor para conservar la caché de transferencia. Resuelve la decisión abierta.
+- **Caché SSR de 30 s** de lecturas anónimas, por el límite de peticiones por IP del backend.
+- **Rutas en español** (`/servicios`, `/proyectos`); código en inglés.
+- **Sin página ni sección de sorteos** hasta FE-MP-10. Productos y motos destacados solo ofrecen consulta por WhatsApp.
+- **Sin botón de encendido de motor** en el hero: opcional, se mantiene el control de sonido.
+- **Lightbox con `<dialog>` nativo**, sin CDK ni librerías.
+
 ## Abiertas
 
 - Hosting, dominio y proxy inverso.
-- URL absoluta de API para peticiones hechas desde SSR (FE-MP-02/04).

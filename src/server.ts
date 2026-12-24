@@ -6,6 +6,8 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { originFrom } from './app/core/server/server-env';
+import { detailPaths, robotsTxt, sitemapXml, STATIC_PATHS } from './app/core/server/site-files';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -16,6 +18,34 @@ const angularApp = new AngularNodeAppEngine();
 app.use(['/account', '/admin'], (_req, res, next) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   next();
+});
+
+/** Built from configuration, so they precede the static copy in public/. */
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').send(robotsTxt(originFrom(process.env['PUBLIC_SITE_ORIGIN'])));
+});
+
+let sitemap: { expires: number; body: string } | null = null;
+
+app.get('/sitemap.xml', async (_req, res) => {
+  const origin = originFrom(process.env['PUBLIC_SITE_ORIGIN']);
+  if (!origin) {
+    res.sendStatus(404);
+    return;
+  }
+  if (!sitemap || sitemap.expires < Date.now()) {
+    const details = await detailPaths(originFrom(process.env['CRT_API_ORIGIN']));
+    sitemap = {
+      expires: Date.now() + 600_000,
+      body: sitemapXml(origin, [...STATIC_PATHS, ...details]),
+    };
+  }
+  res.type('application/xml').send(sitemap.body);
+});
+
+/** The reverse proxy serves the API. Never render a page for an API address. */
+app.use('/api', (_req, res) => {
+  res.sendStatus(404);
 });
 
 /**

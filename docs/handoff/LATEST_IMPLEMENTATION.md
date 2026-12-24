@@ -1,15 +1,15 @@
-# Última implementación: FE-MP-03
+# Última implementación: FE-MP-04
 
-- Tokens, temas `dark` / `customer` / `light`, Barlow Condensed e Inter autohospedadas.
-- `core/experience`: preferencias, `MotionService`, `SoundService`, transiciones de ruta.
-- `shared/ui`: biblioteca CRT, logo con encendido por máscaras, loader tacómetro, controles.
-- Encabezados, pie, navegación y sidebar de administración responsive.
-- Login, acceso denegado, sesión expirada, no disponible y 404 rediseñados, sin cambios funcionales.
-- Showcase `/dev/design-system` (fuera de producción).
-- Ingreso social registrado como alcance de FE-MP-09.
+- Rutas: `/`, `/nosotros`, `/servicios`, `/servicios/:slug`, `/proyectos`, `/proyectos/:slug`, `/galeria`, `/contacto`.
+- `ContentApi` tipado y validado; carga, vacío, error y reintento.
+- Navegación responsive con menú móvil y pie con datos publicados.
+- Enlaces de WhatsApp desde la configuración del backend.
+- SSR con estados 200/404/503, SEO, `robots.txt` y `sitemap.xml`.
+- Imágenes responsive, reserva si faltan y visor accesible.
+- Contrato y cliente regenerados (backend `c941608`). Sin dependencias nuevas ni recursos multimedia nuevos.
 
-Detalle: [DESIGN_SYSTEM.md](../architecture/DESIGN_SYSTEM.md) y [MOTION_SYSTEM.md](../architecture/MOTION_SYSTEM.md). Sin dependencias nuevas.
+Endpoints y secciones administrables: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md). Variables de despliegue: [README](../../README.md).
 
 ```text
-feat(frontend): implement CRT racing design system, motion and sound engine [FE-MP-03]
+feat(frontend): build cinematic public website and CMS integration [FE-MP-04]
 ```

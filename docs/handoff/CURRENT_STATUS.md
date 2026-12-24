@@ -1,11 +1,11 @@
 # Estado actual
 
-**FE-MP-03 · CRT Immersive Motorsport Experience** (2026-12-24): implementado y validado en local. Publicado en `main`; pendiente de revisión externa. Ver el CI en GitHub Actions.
+**FE-MP-04 · Web pública y CMS** (2026-12-24): implementado y validado en local con **API simulada**. Publicado en `main`; pendiente de revisión externa. Ver el CI en GitHub Actions.
 
-Design System, temas, fuentes propias, encendido del logo, loader, movimiento, sonido opcional (sintético), layouts, login rediseñado y showcase de desarrollo.
+Inicio, Nosotros, Servicios y detalle, Proyectos y detalle, Galería y Contacto, con SSR, SEO y WhatsApp. Contrato actualizado a backend `c941608`.
 
-FE-MP-02 sigue con **cumplimiento parcial**: sin integración real con el backend. Contrato sin cambios.
+**Sin integración real**: ni contenido público ni autenticación (FE-MP-02 sigue parcial).
 
-Siguiente: FE-MP-04 (no iniciado).
+Siguiente: FE-MP-05 (no iniciado).
 
 [Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

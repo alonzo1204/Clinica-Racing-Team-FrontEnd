@@ -22,13 +22,32 @@ Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `co
 
 `app.routes.server.ts` define el render:
 
-| Ruta                       | Modo                             |
-| -------------------------- | -------------------------------- |
-| `/`                        | Prerender                        |
-| `/account/**`, `/admin/**` | Client (`X-Robots-Tag: noindex`) |
-| Resto                      | Server, estado 404               |
+| Ruta                                                                                  | Modo                             |
+| ------------------------------------------------------------------------------------- | -------------------------------- |
+| `/`, `/nosotros`, `/servicios[/:slug]`, `/proyectos[/:slug]`, `/galeria`, `/contacto` | Server                           |
+| `/account/**`, `/admin/**`                                                            | Client (`X-Robots-Tag: noindex`) |
+| Resto                                                                                 | Server, estado 404               |
 
-Contenido estático nuevo: Prerender. Contenido que depende de datos (catálogo, sorteos): Server.
+El contenido viene del CMS, así que nada se prerenderiza y el build no necesita la API. Un slug inexistente responde 404 y un fallo de carga 503.
+
+## Contenido público
+
+`ContentApi` (`src/app/api`) llama al cliente generado y `content.mappers` valida cada valor: las imágenes se arman desde el `mediaId`, y enlaces y teléfonos no válidos se descartan. Las páginas usan `rxResource` (carga, vacío, error y reintento). `BusinessInfoStore` comparte la configuración del negocio.
+
+En SSR, `ServerApiBackend` sustituye a `HttpBackend`: envía solo GET `/public/` a `CRT_API_ORIGIN` (nunca al host de la petición), sin reintentos, con tope de 4 s y caché de 30 s. La respuesta viaja al navegador por la caché de transferencia y no se vuelve a pedir.
+
+SEO: el servicio `Seo` gestiona título, descripción, Open Graph, Twitter, canonical y JSON-LD. `server.ts` genera `robots.txt` y `sitemap.xml` con `PUBLIC_SITE_ORIGIN`.
+
+| Sección pública              | Endpoint                    | Se administrará en |
+| ---------------------------- | --------------------------- | ------------------ |
+| Hero y banners               | `/public/home` (banners)    | FE-MP-08           |
+| Introducción del inicio      | `/public/home` (CMS)        | FE-MP-08           |
+| Nosotros, preguntas          | `/public/cms/{key}`         | FE-MP-08           |
+| Servicios                    | `/public/services[/{slug}]` | FE-MP-08           |
+| Proyectos y galería          | `/public/gallery[/{slug}]`  | FE-MP-08           |
+| Contacto, pie, redes         | `/public/settings`          | FE-MP-08           |
+| Productos y motos destacados | `/public/home` (featured)   | FE-MP-08           |
+| Promociones                  | `/public/promotions`        | FE-MP-08           |
 
 ## Experiencia
 
@@ -83,7 +102,7 @@ Ninguna ruta actual exige un permiso concreto; cada módulo futuro declarará el
 
 ## SSR
 
-Las áreas privadas son CSR; `restore()` no corre en servidor; la web pública no inyecta sesiones; la caché de transferencia excluye `/admin` y `/customer`.
+Las áreas privadas son CSR; `restore()` no corre en servidor; la web pública no inyecta sesiones ni renderiza datos privados; la caché de transferencia excluye `/admin` y `/customer`.
 
 ## Presupuestos
 

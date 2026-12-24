@@ -1,14 +1,14 @@
 # Compatibilidad con el backend
 
-| Dato              | Valor                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| Commit consultado | `66690e8c0f6dfaf2dcc178cae567517eb75f4cab` (`main`, reverificado en FE-MP-02)                          |
-| OpenAPI / API     | 3.1.0 / 0.1.0                                                                                          |
-| Base path         | `/api/v1`                                                                                              |
-| Tamaño            | 208 rutas, 262 operaciones, 111 schemas                                                                |
-| SHA-256           | En `contract.lock.json`                                                                                |
-| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                                   |
-| Estado            | Válido y genera cliente que compila. Autenticación implementada, **sin probar contra el backend real** |
+| Dato              | Valor                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| Commit consultado | `c941608b0fbfb77cb1ab9155517f512bab6f797c` (`main`, FE-MP-04)                                                 |
+| OpenAPI / API     | 3.1.0 / 0.1.0                                                                                                 |
+| Base path         | `/api/v1`                                                                                                     |
+| Tamaño            | 220 rutas, 275 operaciones, 118 schemas                                                                       |
+| SHA-256           | En `contract.lock.json`                                                                                       |
+| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                                          |
+| Estado            | Válido y genera cliente que compila. Autenticación y contenido público, **sin probar contra el backend real** |
 
 ## Esquemas de seguridad
 
@@ -21,11 +21,11 @@
 | `guestSession`    | `Authorization: Guest <token>`       |
 | `purchaseGrant`   | `Authorization: Purchase <grant>`    |
 
-Sin cambios de contrato entre FE-MP-01 y FE-MP-02: mismo commit, hash, rutas, operaciones y schemas.
+En FE-MP-04 se adoptó `c941608` (MP-16 integrado en `main`): solo cambian nulabilidad de `accessToken` y rutas administrativas de operaciones.
 
 ## Consumido
 
-`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. El filtro de generación incluye además `logout-all` y `health`/`live`, sin uso.
+`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). El filtro de generación incluye además `logout-all` y `health`/`live`, sin uso.
 
 ## Observado en el código del backend (`66690e8`)
 
@@ -47,9 +47,14 @@ Sin cambios de contrato entre FE-MP-01 y FE-MP-02: mismo commit, hash, rutas, op
 2. **Tipos laxos** del generador con OpenAPI 3.1 (`string | null`, `any`): los adaptadores validan y estrechan.
 3. **Límite global por IP** con `trust proxy` desactivado: detrás de un proxy inverso todos los usuarios compartirían el cupo.
 
-## Contrato en camino (no adoptado)
+## Contenido público: observado en el backend
 
-La rama `mp-16/operations-monitoring-recovery` (`c941608`, fuera de `main`) amplía el contrato a 220 rutas, 275 operaciones y 118 schemas.
+- No existe un recurso "proyectos": son las entradas de galería.
+- `ABOUT_US` es una sección genérica (texto, puntos, imágenes); no hay campos de historia, misión, equipo ni instalaciones.
+- `/public/home` trae solo servicios y galería marcados como destacados.
+- Un CTA HTTPS solo se publica si su origen está en `CMS_HTTPS_ORIGINS`.
+- **Imágenes con `Cache-Control: no-store`** y contadas en el límite global (100 cada 15 min por IP en `.env.example`): una galería puede agotarlo. Debe resolverse en el backend o el proxy antes de producción.
+- Los anchos de las variantes (320, 800, 1600) son los predeterminados del backend; el contrato no los publica.
 
 ## Actualizar
 

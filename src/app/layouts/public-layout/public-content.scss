@@ -1,0 +1,117 @@
+.public {
+  .band {
+    margin-block: var(--crt-space-12);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--crt-space-4);
+    margin: 0 0 var(--crt-space-6);
+    padding: 0;
+    list-style: none;
+
+    > li > * {
+      height: 100%;
+    }
+  }
+
+  .cards h3 {
+    margin: var(--crt-space-3) 0 var(--crt-space-2);
+    font-size: var(--crt-text-lg);
+  }
+
+  .point {
+    padding: var(--crt-space-4);
+    border-left: var(--crt-accent-width) solid var(--crt-accent);
+    background: var(--crt-surface-raised);
+  }
+
+  .prose {
+    max-width: 70ch;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .lead {
+    font-size: var(--crt-text-lg);
+  }
+
+  .meta,
+  .notice {
+    color: var(--crt-text-muted);
+  }
+
+  .price {
+    font-weight: 600;
+
+    s {
+      color: var(--crt-text-muted);
+      font-weight: 400;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--crt-space-3);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--crt-target-size);
+    padding: var(--crt-space-2) var(--crt-space-6);
+    border: var(--crt-border-width) solid transparent;
+    border-radius: var(--crt-radius-sm);
+    background: var(--crt-racing-red);
+    color: var(--crt-white);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform var(--crt-duration-fast) var(--crt-ease-out);
+
+    &:hover {
+      transform: translateY(-1px);
+      background: var(--crt-racing-red-strong);
+    }
+  }
+
+  .cta--secondary {
+    border-color: var(--crt-border-strong);
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor var(--crt-state-hover), transparent);
+    }
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--crt-space-4);
+
+    dt {
+      font: 600 var(--crt-text-lg) var(--crt-font-display);
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      display: inline-block;
+      padding-block: var(--crt-space-1);
+    }
+  }
+}

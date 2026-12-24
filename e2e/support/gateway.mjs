@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createServer, request as forward } from 'node:http';
+import { publicContent } from './content.mjs';
 
 const port = Number(process.env.PORT ?? 4000);
 const appPort = port + 1;
@@ -11,7 +12,14 @@ const origin = `http://localhost:${port}`;
 const flags = 'Path=/; Secure; HttpOnly; SameSite=Strict';
 
 const app = spawn(process.execPath, ['dist/clinica-racing-team/server/server.mjs'], {
-  env: { ...process.env, PORT: String(appPort), NG_ALLOWED_HOSTS: 'localhost' },
+  env: {
+    ...process.env,
+    PORT: String(appPort),
+    NG_ALLOWED_HOSTS: 'localhost',
+    CRT_API_ORIGIN: origin,
+    CRT_SSR_CACHE_SECONDS: '0',
+    PUBLIC_SITE_ORIGIN: 'https://crt.example.test',
+  },
   stdio: 'inherit',
 });
 for (const signal of ['SIGINT', 'SIGTERM', 'exit']) process.on(signal, () => app.kill());
@@ -54,8 +62,11 @@ function issue(res, realm, family = randomUUID()) {
   send(res, 200, { accessToken: access, expiresIn: 300 });
 }
 
-function send(res, status, data) {
-  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+function send(res, status, data, cache = 'no-store') {
+  res.writeHead(status, {
+    'Content-Type': 'application/json',
+    ...(cache && { 'Cache-Control': cache }),
+  });
   res.end(
     JSON.stringify(
       status < 300
@@ -67,6 +78,10 @@ function send(res, status, data) {
 
 function api(req, res, path, body) {
   if (path === '/health/ready') return send(res, 200, { status: 'ready' });
+  // Like the backend: CMS reads carry no cache directive.
+  if (path.startsWith('/public/')) {
+    return publicContent(res, path, (r, status, data) => send(r, status, data, null));
+  }
   const realm = path.split('/')[1];
   const config = realms[realm];
   if (!config) return send(res, 404);

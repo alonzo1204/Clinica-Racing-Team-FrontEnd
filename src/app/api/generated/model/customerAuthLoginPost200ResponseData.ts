@@ -10,7 +10,7 @@
 
 
 export interface CustomerAuthLoginPost200ResponseData { 
-    accessToken: string | null;
+    accessToken: string;
     expiresIn: number;
 }
 

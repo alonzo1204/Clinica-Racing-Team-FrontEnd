@@ -1,0 +1,64 @@
+<a class="skip-link" href="#content" (click)="$event.preventDefault(); content.focus()"
+  >Saltar al contenido</a
+>
+<header class="layout__header">
+  <a routerLink="/" class="layout__brand">
+    <img
+      src="assets/branding/logo-crt-320.webp"
+      alt="Clínica Racing Team, ir al inicio"
+      width="160"
+      height="55"
+    />
+  </a>
+  <div class="layout__tools">
+    <app-experience-controls />
+    <button
+      #toggle
+      type="button"
+      class="menu-toggle"
+      aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      Menú
+    </button>
+  </div>
+  <nav id="main-nav" class="layout__nav" aria-label="Principal" [class.is-open]="menuOpen()">
+    @for (link of links; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        >{{ link.label }}</a
+      >
+    }
+    <a routerLink="/account">Mi cuenta</a>
+  </nav>
+</header>
+<main #content id="content" class="layout__main" tabindex="-1">
+  <router-outlet />
+</main>
+<footer class="layout__footer">
+  <p>
+    <strong>{{ info()?.name ?? 'Clínica Racing Team' }}</strong>
+  </p>
+  @if (info()?.footer; as text) {
+    <p>{{ text }}</p>
+  }
+  @if (info()?.address; as address) {
+    <p>{{ address }}</p>
+  }
+  <ul>
+    @if (whatsapp(); as url) {
+      <li><a [href]="url" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+    }
+    @for (network of info()?.social ?? []; track network.label) {
+      <li>
+        <a [href]="network.url" target="_blank" rel="noopener noreferrer">{{ network.label }}</a>
+      </li>
+    }
+    <li><a routerLink="/contacto">Contacto</a></li>
+    <li><a routerLink="/account">Portal de clientes</a></li>
+  </ul>
+</footer>

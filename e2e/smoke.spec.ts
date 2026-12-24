@@ -10,7 +10,9 @@ function collectErrors(page: Page) {
   return errors;
 }
 
-test('/ renders without page errors and without session requests', async ({ page }) => {
+test('/ renders without page errors, session requests or repeated content reads', async ({
+  page,
+}) => {
   const errors = collectErrors(page);
   const apiCalls: string[] = [];
   page.on('request', (r) => r.url().includes('/api/') && apiCalls.push(r.url()));
@@ -18,9 +20,10 @@ test('/ renders without page errors and without session requests', async ({ page
   const response = await page.goto('/');
 
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clínica Racing Team');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Taller de Prueba');
   await page.waitForLoadState('networkidle');
-  expect(apiCalls).toEqual([]);
+  // Server rendered content travels with the page: only images are requested.
+  expect(apiCalls.filter((url) => !url.includes('/public/media/'))).toEqual([]);
   expect(errors).toEqual([]);
 });
 
@@ -41,10 +44,10 @@ for (const { path, heading } of [
   });
 }
 
-test('public home is prerendered', async ({ request }) => {
+test('public home is server rendered with published content', async ({ request }) => {
   const html = await (await request.get('/')).text();
 
-  expect(html).toContain('Sitio en construcción');
+  expect(html).toContain('Servicio de prueba');
 });
 
 for (const path of ['/account', '/account/login', '/admin', '/admin/login']) {

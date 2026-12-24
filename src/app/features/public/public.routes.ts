@@ -1,15 +1,31 @@
 import { Routes } from '@angular/router';
 
+/** Titles and head tags of content pages are set by each page from its data. */
 export const PUBLIC_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('@layouts/public-layout/public-layout').then((m) => m.PublicLayout),
     children: [
+      { path: '', loadComponent: () => import('./home/home').then((m) => m.Home) },
+      { path: 'nosotros', loadComponent: () => import('./about/about').then((m) => m.About) },
       {
-        path: '',
-        title: 'Clínica Racing Team',
-        loadComponent: () => import('./home/home').then((m) => m.Home),
+        path: 'servicios',
+        loadComponent: () => import('./services/services').then((m) => m.Services),
       },
+      {
+        path: 'servicios/:slug',
+        loadComponent: () => import('./services/service-detail').then((m) => m.ServiceDetail),
+      },
+      {
+        path: 'proyectos',
+        loadComponent: () => import('./projects/projects').then((m) => m.Projects),
+      },
+      {
+        path: 'proyectos/:slug',
+        loadComponent: () => import('./projects/project-detail').then((m) => m.ProjectDetail),
+      },
+      { path: 'galeria', loadComponent: () => import('./gallery/gallery').then((m) => m.Gallery) },
+      { path: 'contacto', loadComponent: () => import('./contact/contact').then((m) => m.Contact) },
       {
         path: '**',
         title: 'Página no encontrada · CRT',

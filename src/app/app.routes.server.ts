@@ -1,11 +1,19 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
-/**
- * Prerender static public content, render on demand what depends on data,
- * and keep private areas client-only. Future public catalog routes use Server.
- */
+/** Public pages show CMS content, so they are rendered on demand and never at build time. */
+export const PUBLIC_PAGES = [
+  '',
+  'nosotros',
+  'servicios',
+  'servicios/:slug',
+  'proyectos',
+  'proyectos/:slug',
+  'galeria',
+  'contacto',
+];
+
 export const serverRoutes: ServerRoute[] = [
-  { path: '', renderMode: RenderMode.Prerender },
+  ...PUBLIC_PAGES.map((path): ServerRoute => ({ path, renderMode: RenderMode.Server })),
   { path: 'account', renderMode: RenderMode.Client },
   { path: 'account/**', renderMode: RenderMode.Client },
   { path: 'admin', renderMode: RenderMode.Client },

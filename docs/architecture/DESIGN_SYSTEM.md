@@ -70,3 +70,10 @@ Material se personaliza solo con sus variables públicas (`--mat-*`), sin select
 - El texto "CLINICA RACING TEAM" es blanco: solo sobre fondo oscuro.
 
 Pendiente del propietario: SVG oficial (o AI), variante para fondo claro, isotipo para favicon y colores corporativos.
+
+## Web pública (FE-MP-04)
+
+- Estilos comunes (`.cta`, `.cards`, `.band`, `.point`, `.prose`) en `public-content.scss`, cargados con el layout público.
+- `app-crt-media`: imagen con proporción fija, `srcset`, carga diferida y reserva si falta. `priority` solo para la imagen LCP.
+- `app-crt-lightbox`: `<dialog>` nativo, flechas, Escape y ampliación.
+- Hero sin foto publicada: composición abstracta con tokens. Sin fotos, videos ni recursos de terceros incorporados.

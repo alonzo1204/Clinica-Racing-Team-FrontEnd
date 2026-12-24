@@ -8,7 +8,7 @@ Cada etapa es un macroprompt implementado con Claude Code (Sonnet u Opus según 
 | FE-MP-01 | Foundation & Repository              | Aprobado condicionado a CI (en verde) |
 | FE-MP-02 | API & Authentication                 | Implementado, en revisión             |
 | FE-MP-03 | Racing Design System, Motion & Sound | Implementado, en revisión             |
-| FE-MP-04 | Public Website & CMS                 | Pendiente                             |
+| FE-MP-04 | Public Website & CMS                 | Implementado, en revisión             |
 | FE-MP-05 | Product Catalog                      | Pendiente                             |
 | FE-MP-06 | Motorcycle Marketplace               | Pendiente                             |
 | FE-MP-07 | Search & Promotions                  | Pendiente                             |
