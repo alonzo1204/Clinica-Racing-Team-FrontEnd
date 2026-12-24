@@ -3,11 +3,12 @@
 ## Estructura
 
 ```text
-src/app/core/        config, http (interceptores, errores), auth (sesiones, guards)
+src/app/core/        config, http, auth, experience (preferencias, movimiento, sonido)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
 src/app/api/         adaptadores por dominio y generated/ (versionado, no editar)
-src/app/shared/      login-form, service-unavailable
+src/app/shared/      components (login, unavailable) y ui (biblioteca CRT)
+src/app/dev/         showcase, excluido de producción
 src/testing/         utilidades de pruebas
 src/styles/          abstracts, base, themes (tokens)
 src/environments/    configuración pública de build
@@ -28,6 +29,14 @@ Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `co
 | Resto                      | Server, estado 404               |
 
 Contenido estático nuevo: Prerender. Contenido que depende de datos (catálogo, sorteos): Server.
+
+## Experiencia
+
+Las preferencias y el manejo de View Transitions cargan al arrancar; sonido, controles y biblioteca viajan en los chunks de cada área. Las APIs del navegador se usan solo en cliente. Detalle: [MOTION_SYSTEM.md](MOTION_SYSTEM.md) y [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+
+## Identidades externas (preparación)
+
+`AuthSession` solo usa contraseña en `login()`; refresh, perfil, guards y logout no dependen del método de ingreso. Un proveedor externo terminará en la cookie de sesión CRT emitida por el backend y la app la recuperará con `restore()`. Requiere backend (FE-MP-09).
 
 ## HTTP
 

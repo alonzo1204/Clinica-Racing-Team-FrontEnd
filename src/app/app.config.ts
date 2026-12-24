@@ -5,9 +5,15 @@ import {
   withEventReplay,
   withHttpTransferCacheOptions,
 } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
 import { BASE_PATH } from '@api/generated/variables';
 import { API_BASE_URL } from '@core/config/api-base-url';
+import { handleViewTransition } from '@core/experience/view-transitions';
 import { apiPath } from '@core/http/api-url';
 import { authInterceptor } from '@core/http/auth.interceptor';
 import { errorInterceptor } from '@core/http/error.interceptor';
@@ -22,6 +28,10 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: handleViewTransition,
+      }),
     ),
     provideClientHydration(
       withEventReplay(),

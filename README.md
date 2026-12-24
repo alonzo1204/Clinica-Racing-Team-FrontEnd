@@ -2,7 +2,7 @@
 
 Sitio público, portal de clientes y panel administrativo de Clínica Racing Team (Angular 22, SSR híbrido).
 
-Estado: **API y autenticación (FE-MP-02)**. Accesos en `/admin/login` y `/account/login`. Todavía no hay funcionalidades comerciales.
+Estado: **Design System, movimiento y sonido (FE-MP-03)**. Showcase de desarrollo en `/dev/design-system`. Accesos en `/admin/login` y `/account/login`. Todavía no hay funcionalidades comerciales.
 
 ## Requisitos
 

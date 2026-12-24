@@ -26,6 +26,28 @@
 
 Cada FE-MP termina con commit y push automáticos, desde FE-MP-02. Sustituye la regla anterior de entrega manual. Condiciones en [CLAUDE.md](../../CLAUDE.md).
 
+## FE-MP-03 (2026-12-24), propuestas para revisión
+
+- **Animación nativa** (CSS, Web Animations, View Transitions, Intersection Observer). Sin GSAP, Three.js ni Storybook.
+- **Logo por máscaras sobre el raster oficial**, sin vectorizar. El SVG sustituirá las capas.
+- **Fuentes copiadas a `public/`** desde `@fontsource`, sin dependencia.
+- **Sonido sintético** hasta contar con grabaciones licenciadas.
+- **Sin envoltorios de Material**: CrtInput es `mat-form-field` con tokens.
+- **Showcase por reemplazo de archivo**, no por comprobación en ejecución.
+- **Sin transición al salir de contenido privado.**
+
+### Ingreso social (ampliación aprobada; FE-MP-09)
+
+Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
+
+- Las identidades externas se vinculan a un cliente; la sesión es propia de CRT, independiente del proveedor.
+- Puede haber clientes sin contraseña local.
+- Apple puede entregar un correo privado de retransmisión.
+- **Prohibido vincular cuentas por coincidencia de correo**: la vinculación exige que el titular demuestre control de ambas.
+- Se mantienen OTP y verificaciones.
+- OAuth 2.0 / OIDC con `state`, `nonce` y PKCE según admita cada proveedor, validados en el backend.
+- Sin SDK ni endpoints hasta que exista el contrato. Los botones del showcase son conceptuales y deberán cumplir las guías de marca de cada proveedor.
+
 ## Abiertas
 
 - Hosting, dominio y proxy inverso.

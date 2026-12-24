@@ -1,6 +1,15 @@
 // Mobile first: styles target small screens and widen from here.
+$tablet: 48rem;
+$desktop: 64rem;
+
 @mixin from-tablet {
-  @media (min-width: 48rem) {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin from-desktop {
+  @media (min-width: $desktop) {
     @content;
   }
 }

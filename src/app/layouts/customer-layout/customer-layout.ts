@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CustomerSession } from '@core/auth/customer-session';
+import { ExperienceControls } from '@shared/ui/experience-controls';
 import { SessionBar } from '../session-bar';
 
 @Component({
   selector: 'app-customer-layout',
-  imports: [RouterLink, RouterOutlet, SessionBar],
-  host: { class: 'layout', 'data-theme': 'dark' },
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, SessionBar, ExperienceControls],
+  host: { class: 'layout', 'data-theme': 'customer' },
   template: `
     <a class="skip-link" href="#content" (click)="$event.preventDefault(); content.focus()"
       >Saltar al contenido</a
@@ -21,11 +22,26 @@ import { SessionBar } from '../session-bar';
         />
       </a>
       <span class="layout__area">Mi cuenta</span>
-      <app-session-bar area="/account" [session]="session" />
+      @if (session.isAuthenticated()) {
+        <nav class="layout__nav" aria-label="Mi cuenta">
+          <a
+            routerLink="/account"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Resumen</a
+          >
+        </nav>
+      }
+      <div class="layout__tools">
+        <app-experience-controls />
+        <app-session-bar area="/account" [session]="session" />
+      </div>
     </header>
     <main #content id="content" class="layout__main" tabindex="-1">
       <router-outlet />
     </main>
+    <footer class="layout__footer">Clínica Racing Team</footer>
   `,
 })
 export class CustomerLayout {

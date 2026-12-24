@@ -1,7 +1,15 @@
 :host {
   display: block;
-  width: min(100%, 24rem);
-  margin-inline: auto;
+  width: min(100%, 26rem);
+  margin: var(--crt-space-4) auto;
+  padding: var(--crt-space-6);
+  border: var(--crt-border-width) solid var(--crt-border);
+  border-top: var(--crt-accent-width) solid var(--crt-accent);
+  border-radius: var(--crt-radius-md);
+  background: var(--crt-surface-raised);
+  box-shadow: var(--crt-shadow-2);
+  animation: crt-rise var(--crt-duration-slow) var(--crt-ease-out) both;
+  --mat-sys-surface: var(--crt-surface-raised);
 }
 
 form {
@@ -10,11 +18,10 @@ form {
   gap: var(--crt-space-2);
 }
 
-.notice,
 .error:not(:empty) {
   padding: var(--crt-space-2) var(--crt-space-4);
-  border-left: 4px solid var(--crt-racing-red);
-  background: var(--crt-surface-raised);
+  border-left: 4px solid var(--crt-danger-text);
+  animation: crt-shake var(--crt-duration-base);
 }
 
 .error:empty {

@@ -1,0 +1,86 @@
+// Fades in late so quick loads never flash it; the app is not delayed.
+:host {
+  display: grid;
+  justify-items: center;
+  gap: var(--crt-space-2);
+  padding: var(--crt-space-8) var(--crt-space-4);
+  background: var(--crt-carbon-black);
+  color: var(--crt-ice-white);
+  animation: crt-fade var(--crt-duration-base) 150ms both;
+}
+.gauge {
+  width: min(14rem, 70vw);
+}
+svg {
+  display: block;
+  width: 100%;
+  fill: none;
+}
+.track,
+.ticks,
+.redline,
+.value {
+  stroke-width: 7;
+}
+.track {
+  stroke: var(--crt-graphite);
+}
+.ticks {
+  stroke: var(--crt-titanium-silver);
+  stroke-dasharray: 0.5 9.45;
+}
+.redline {
+  stroke: var(--crt-racing-red);
+  stroke-dasharray: 0 80 20;
+}
+.value {
+  stroke: var(--crt-performance-green);
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset var(--crt-duration-base) var(--crt-ease-out);
+}
+.needle {
+  stroke: var(--crt-racing-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 60px 60px;
+  transition: transform var(--crt-duration-base) var(--crt-ease-out);
+}
+.sweep {
+  transform: rotate(-120deg);
+  animation: rev 1.6s var(--crt-ease-in-out) infinite;
+}
+.hub {
+  fill: var(--crt-ice-white);
+}
+.lamp {
+  fill: var(--crt-titanium-silver);
+  animation: crt-fade 300ms 450ms both;
+}
+.lamp--red {
+  fill: var(--crt-racing-red);
+  animation-delay: 250ms;
+}
+.lamp--green {
+  fill: var(--crt-performance-green);
+  animation-delay: 650ms;
+}
+p {
+  margin: 0;
+}
+@keyframes rev {
+  50% {
+    transform: rotate(75deg);
+  }
+}
+// Street Mode and reduced motion: still needle.
+:host-context([data-motion='light']) .sweep,
+:host-context([data-motion='none']) .sweep {
+  animation: none;
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    transform: rotate(0);
+  }
+}

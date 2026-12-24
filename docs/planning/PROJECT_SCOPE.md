@@ -17,6 +17,7 @@ Aprobado en FE-MP-00. La fuente de negocio es el `PROJECT_SCOPE.md` del backend 
 - Catálogo de productos (disponible o agotado) y de motocicletas nuevas y usadas; contacto por WhatsApp.
 - Buscador y promociones.
 - Clientes registrados e invitados.
+- Ingreso social solo para clientes: Google, Facebook y Apple (ampliación aprobada por el propietario en FE-MP-03; se implementa en FE-MP-09 con el backend).
 - Verificación de cuenta: enlace por correo, OTP por correo y OTP por SMS.
 - Sorteos presenciales y virtuales; tickets según las modalidades del backend.
 - Compras, comprobantes y tickets privados.

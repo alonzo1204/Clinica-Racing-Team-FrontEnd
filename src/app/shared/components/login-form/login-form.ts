@@ -15,10 +15,21 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Credentials } from '@core/auth/auth-api';
 import { Area, safeReturnUrl } from '@core/auth/return-url';
 import { toApiError, userMessage } from '@core/http/api-error';
+import { CrtAlert } from '@shared/ui/alert';
+import { RacingProgress } from '@shared/ui/racing-progress';
+import { CrtSectionHeading } from '@shared/ui/section-heading';
 
 @Component({
   selector: 'app-login-form',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    CrtAlert,
+    CrtSectionHeading,
+    RacingProgress,
+  ],
   templateUrl: './login-form.html',
   styleUrl: './login-form.scss',
 })

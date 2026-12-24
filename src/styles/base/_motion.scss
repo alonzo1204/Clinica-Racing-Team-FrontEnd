@@ -1,0 +1,98 @@
+// Reusable motion utilities. Only transform and opacity are animated.
+@keyframes crt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes crt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes crt-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes crt-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.crt-fade-in {
+  animation: crt-fade var(--crt-duration-base) var(--crt-ease-out) both;
+}
+
+.crt-rise-in {
+  animation: crt-rise var(--crt-duration-slow) var(--crt-ease-out) both;
+}
+
+.crt-scale-in {
+  animation: crt-scale var(--crt-duration-base) var(--crt-ease-out) both;
+}
+
+.crt-stagger > * {
+  animation: crt-rise var(--crt-duration-slow) var(--crt-ease-out) both;
+
+  @for $i from 2 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 50}ms;
+    }
+  }
+}
+
+.crt-hover-lift {
+  transition: transform var(--crt-duration-fast) var(--crt-ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// Route changes (View Transitions API; browsers without it navigate instantly).
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--crt-duration-base);
+  animation-timing-function: var(--crt-ease-out);
+}
+
+@mixin no-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .crt-hover-lift:hover {
+    transform: none;
+  }
+
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+:root[data-motion='none'] {
+  @include no-motion;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    @include no-motion;
+  }
+}

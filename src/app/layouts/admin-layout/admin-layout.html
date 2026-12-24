@@ -1,0 +1,49 @@
+<a class="skip-link" href="#content" (click)="$event.preventDefault(); content.focus()"
+  >Saltar al contenido</a
+>
+<header class="layout__header">
+  <a routerLink="/" class="layout__brand">
+    <img
+      src="assets/branding/logo-crt-320.webp"
+      alt="Clínica Racing Team, ir al inicio"
+      width="160"
+      height="55"
+    />
+  </a>
+  <span class="layout__area">Administración</span>
+  <div class="layout__tools">
+    <app-experience-controls [sound]="false" />
+    <app-session-bar area="/admin" [session]="session" />
+  </div>
+</header>
+
+<div class="shell">
+  @if (session.isAuthenticated()) {
+    <div class="sidebar">
+      <button
+        appCrtButton
+        variant="secondary"
+        type="button"
+        class="toggle"
+        aria-controls="admin-nav"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(!menuOpen())"
+      >
+        Menú
+      </button>
+      <nav id="admin-nav" aria-label="Administración" [class.open]="menuOpen()">
+        <a
+          routerLink="/admin"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="menuOpen.set(false)"
+          >Inicio del panel</a
+        >
+      </nav>
+    </div>
+  }
+  <main #content id="content" class="layout__main" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

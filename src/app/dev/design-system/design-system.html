@@ -1,0 +1,189 @@
+<header class="layout__header">
+  <a routerLink="/" class="layout__brand">
+    <img
+      src="assets/branding/logo-crt-320.webp"
+      alt="Clínica Racing Team, ir al inicio"
+      width="160"
+      height="55"
+    />
+  </a>
+  <span class="layout__area">Design System</span>
+  <div class="layout__tools">
+    <app-experience-controls />
+  </div>
+</header>
+
+<main id="content" class="layout__main" tabindex="-1">
+  <app-crt-section-heading [level]="1" heading="Design System CRT">
+    <p>Página interna de desarrollo.</p>
+  </app-crt-section-heading>
+
+  <div class="row" role="group" aria-label="Tema">
+    @for (name of themes; track name) {
+      <button
+        appCrtButton
+        variant="secondary"
+        type="button"
+        [attr.aria-pressed]="theme() === name"
+        (click)="theme.set(name)"
+      >
+        {{ name }}
+      </button>
+    }
+  </div>
+
+  <section>
+    <h2>Paleta y tipografía</h2>
+    <ul class="swatches">
+      @for (color of colors; track color) {
+        <li>
+          <span [style.background]="'var(--crt-' + color + ')'"></span>
+          {{ color }}
+        </li>
+      }
+    </ul>
+    <p class="display">Barlow Condensed 700 — Ingeniería de competición</p>
+    <p>Inter — Texto, formularios y navegación. ÁÉÍÓÚ ñ ¿? ¡! 0123456789</p>
+  </section>
+
+  <section>
+    <h2>Botones</h2>
+    <div class="row">
+      <button appCrtButton type="button">Primario</button>
+      <button appCrtButton variant="secondary" type="button">Secundario</button>
+      <button appCrtButton variant="ghost" type="button">Discreto</button>
+      <button appCrtButton variant="icon" type="button" aria-label="Añadir">+</button>
+      <button appCrtButton type="button" disabled>Deshabilitado</button>
+      <button appCrtButton type="button" [loading]="true">Cargando</button>
+      <button appCrtButton variant="secondary" state="success" type="button">Éxito</button>
+      <button appCrtButton variant="secondary" state="error" type="button">Error</button>
+      <button matButton="filled" type="button">Material</button>
+    </div>
+    <h3>Botones sociales (concepto, FE-MP-09)</h3>
+    <div class="row">
+      @for (provider of providers; track provider) {
+        <button appCrtButton variant="secondary" type="button" disabled>
+          Continuar con {{ provider }}
+        </button>
+      }
+      <app-crt-badge>No funcional</app-crt-badge>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tarjetas, insignias y contadores</h2>
+    <div class="grid crt-stagger">
+      <app-crt-card>
+        <h3>Tarjeta</h3>
+        <app-crt-badge tone="success">Disponible</app-crt-badge>
+        <app-crt-badge tone="danger">Agotado</app-crt-badge>
+      </app-crt-card>
+      <app-crt-card interactive>
+        <h3>Interactiva</h3>
+        <p class="display"><app-count-up [value]="1250" /></p>
+      </app-crt-card>
+      <app-crt-card appReveal>
+        <h3>Reveal</h3>
+        <p>Se anima al entrar en pantalla.</p>
+      </app-crt-card>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formularios</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput />
+      <mat-hint>Campo Material con tokens CRT (CrtInput).</mat-hint>
+    </mat-form-field>
+  </section>
+
+  <section>
+    <h2>Skeletons y estados</h2>
+    <app-crt-skeleton [lines]="3" />
+    <app-crt-alert>Aviso informativo.</app-crt-alert>
+    <app-crt-alert tone="success">Cambios guardados.</app-crt-alert>
+    <app-crt-alert tone="danger">No se pudo guardar.</app-crt-alert>
+    <div class="grid">
+      <app-crt-empty-state heading="Sin resultados">
+        <p>Prueba con otros filtros.</p>
+      </app-crt-empty-state>
+      <app-crt-error-state heading="Algo falló">
+        <p>Inténtalo de nuevo.</p>
+      </app-crt-error-state>
+    </div>
+  </section>
+
+  <section>
+    <h2>Diálogo y avisos</h2>
+    <div class="row">
+      <button appCrtButton type="button" (click)="dialogOpen.set(true)">Abrir diálogo</button>
+      <button appCrtButton variant="secondary" type="button" (click)="toasts.show('Guardado.')">
+        Aviso de éxito
+      </button>
+      <button
+        appCrtButton
+        variant="secondary"
+        type="button"
+        (click)="toasts.show('No se pudo guardar.', 'danger')"
+      >
+        Aviso de error
+      </button>
+    </div>
+    <app-crt-dialog heading="Diálogo CRT" [(open)]="dialogOpen">
+      <p>Cierra con Escape o con el botón.</p>
+    </app-crt-dialog>
+  </section>
+
+  <section>
+    <h2>Progreso y Racing Loader</h2>
+    <label>
+      Valor: {{ progress() }}%
+      <input
+        type="range"
+        min="0"
+        max="100"
+        [value]="progress()"
+        (input)="progress.set(+$any($event.target).value)"
+      />
+    </label>
+    <app-racing-progress label="Progreso" [value]="progress()" />
+    <app-racing-progress label="Progreso segmentado" segmented [value]="progress()" />
+    <app-racing-progress label="Progreso desconocido" />
+    <div class="grid">
+      <app-brand-loader label="Carga indeterminada" />
+      <app-brand-loader label="Progreso medido" [progress]="progress() / 100" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Logo y transiciones</h2>
+    <div class="row">
+      <button appCrtButton type="button" (click)="ignite()">Encender</button>
+    </div>
+    <p>Secuencia de encendido. Suena el motor sintético solo si activaste el sonido.</p>
+    @for (run of [replay()]; track run) {
+      <div class="grid">
+        <app-animated-logo size="lg" />
+        <div class="crt-fade-in box">Fade</div>
+        <div class="crt-rise-in box">Reveal</div>
+        <div class="crt-scale-in box">Scale</div>
+      </div>
+    }
+    <p><a routerLink="/">Probar transición de página</a></p>
+  </section>
+
+  <section>
+    <h2>Sound Engine</h2>
+    <p>Sonidos sintéticos de demostración. Activa el sonido con el altavoz del encabezado.</p>
+    <div class="row">
+      @for (event of events; track event) {
+        <button appCrtButton variant="secondary" type="button" (click)="play(event)">
+          {{ catalog[event].label }}
+        </button>
+      }
+    </div>
+  </section>
+</main>
+
+<app-crt-toaster />

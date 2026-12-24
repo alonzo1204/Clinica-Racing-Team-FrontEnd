@@ -1,0 +1,27 @@
+<img
+  class="base"
+  src="assets/branding/logo-crt-640.webp"
+  [attr.srcset]="srcset"
+  [attr.sizes]="sizes[size()]"
+  [alt]="alt()"
+  width="320"
+  height="110"
+/>
+@if (animated()) {
+  <span class="layers" aria-hidden="true">
+    @for (layer of layers; track $index) {
+      <span class="mask" [style.clip-path]="layer.clip">
+        <img
+          [class]="layer.part"
+          [style.animation-delay.ms]="layer.delay"
+          src="assets/branding/logo-crt-640.webp"
+          [attr.srcset]="srcset"
+          [attr.sizes]="sizes[size()]"
+          alt=""
+          width="320"
+          height="110"
+        />
+      </span>
+    }
+  </span>
+}

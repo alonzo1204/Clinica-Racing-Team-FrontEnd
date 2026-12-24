@@ -1,0 +1,90 @@
+$total: 1500ms;
+
+:host {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+:host(.logo--sm) {
+  width: 10rem;
+}
+:host(.logo--md) {
+  width: 20rem;
+}
+:host(.logo--lg) {
+  width: 40rem;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.layers,
+.mask {
+  position: absolute;
+  inset: 0;
+}
+// At the end the masked copies leave and the untouched image takes over.
+:host(.logo--animated) .base {
+  animation: show 1ms linear $total backwards;
+}
+.layers {
+  animation: hide 1ms linear $total forwards;
+}
+.segment {
+  animation: ignite 260ms var(--crt-ease-out) backwards;
+}
+.letters {
+  animation: sweep 480ms var(--crt-ease-out) backwards;
+}
+.wordmark {
+  animation: track-in 400ms var(--crt-ease-out) backwards;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes ignite {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes sweep {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-4%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes track-in {
+  from {
+    opacity: 0;
+    transform: translateY(20%);
+  }
+}
+@mixin static-logo {
+  .layers {
+    display: none;
+  }
+  .base {
+    animation: none !important;
+  }
+}
+:host-context([data-motion='light']),
+:host-context([data-motion='none']) {
+  @include static-logo;
+}
+@media (prefers-reduced-motion: reduce) {
+  @include static-logo;
+}

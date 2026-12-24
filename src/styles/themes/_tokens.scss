@@ -1,37 +1,100 @@
-// Preliminary CRT tokens. See docs/architecture/DESIGN_SYSTEM.md before changing.
+// CRT design tokens. See docs/architecture/DESIGN_SYSTEM.md before changing.
 :root {
+  // Brand (never used to repaint the official logo).
   --crt-racing-red: #ed0712;
   --crt-performance-green: #009b39;
   --crt-carbon-black: #101114;
   --crt-graphite: #202329;
   --crt-titanium-silver: #a6adb7;
   --crt-ice-white: #f5f5f7;
+  --crt-white: #fff;
+  --crt-racing-red-strong: #c4060f;
 
   --crt-font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --crt-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --crt-text-sm: 0.875rem;
+  --crt-text-md: 1rem;
+  --crt-text-lg: 1.25rem;
+  --crt-text-xl: clamp(1.5rem, 3vw, 2rem);
+  --crt-text-display: clamp(2rem, 6vw, 3.5rem);
 
   --crt-space-1: 0.25rem;
   --crt-space-2: 0.5rem;
+  --crt-space-3: 0.75rem;
   --crt-space-4: 1rem;
   --crt-space-6: 1.5rem;
   --crt-space-8: 2rem;
+  --crt-space-12: 3rem;
+
+  --crt-radius-sm: 4px;
+  --crt-radius-md: 8px;
+  --crt-radius-pill: 999px;
+  --crt-border-width: 1px;
+  --crt-accent-width: 3px;
+
+  --crt-shadow-1: 0 1px 3px rgb(0 0 0 / 24%);
+  --crt-shadow-2: 0 8px 24px rgb(0 0 0 / 32%);
+  --crt-gradient-racing: linear-gradient(
+    90deg,
+    var(--crt-racing-red) 0 70%,
+    var(--crt-performance-green) 70%
+  );
+
+  --crt-duration-fast: 120ms;
+  --crt-duration-base: 220ms;
+  --crt-duration-slow: 420ms;
+  --crt-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --crt-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --crt-state-hover: 8%;
+  --crt-state-disabled-opacity: 0.55;
+  --crt-target-size: 2.75rem;
+
+  --crt-z-header: 10;
+  --crt-z-popover: 20;
+  --crt-z-toast: 30;
+  --crt-z-skip: 40;
 }
 
-[data-theme='dark'] {
+// Street Mode: shorter motion.
+:root[data-motion='light'] {
+  --crt-duration-base: 140ms;
+  --crt-duration-slow: 200ms;
+}
+
+// Semantic colours per theme. Red, green and their text variants are contrast adjusted.
+[data-theme='dark'],
+[data-theme='customer'] {
   color-scheme: dark;
   --crt-surface: var(--crt-carbon-black);
   --crt-surface-raised: var(--crt-graphite);
   --crt-text: var(--crt-ice-white);
   --crt-text-muted: var(--crt-titanium-silver);
+  --crt-border: #3a3f48;
+  --crt-border-strong: #727986;
+  --crt-danger-text: #ff7077;
+  --crt-success-text: #3fcf70;
+  --crt-focus: var(--crt-performance-green);
   --crt-header: var(--crt-carbon-black);
+  --crt-accent: var(--crt-racing-red);
+}
+
+[data-theme='customer'] {
+  --crt-accent: var(--crt-performance-green);
 }
 
 [data-theme='light'] {
   color-scheme: light;
   --crt-surface: var(--crt-ice-white);
-  --crt-surface-raised: #fff;
+  --crt-surface-raised: var(--crt-white);
   --crt-text: var(--crt-carbon-black);
   --crt-text-muted: #4a505a;
+  --crt-border: #d3d6dc;
+  --crt-border-strong: #70757f;
+  --crt-danger-text: #b3050d;
+  --crt-success-text: #006e29;
+  --crt-focus: #00802f;
   // The official wordmark is white, so the header stays dark.
   --crt-header: var(--crt-carbon-black);
+  --crt-accent: var(--crt-racing-red);
 }

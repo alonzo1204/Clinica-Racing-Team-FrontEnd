@@ -1,7 +1,7 @@
-<h1>{{ heading() }}</h1>
+<app-crt-section-heading [level]="1" [heading]="heading()" />
 
 @if (expired) {
-  <p class="notice" role="status">Tu sesión expiró. Ingresa nuevamente.</p>
+  <app-crt-alert>Tu sesión expiró. Ingresa nuevamente.</app-crt-alert>
 }
 
 <!-- Always in the DOM so screen readers announce updates. -->
@@ -45,6 +45,10 @@
     </button>
     <mat-error>Ingresa tu contraseña.</mat-error>
   </mat-form-field>
+
+  @if (loading()) {
+    <app-racing-progress label="Ingresando" />
+  }
 
   <button matButton="filled" type="submit" [disabled]="loading()" disabledInteractive>
     {{ loading() ? 'Ingresando…' : 'Ingresar' }}

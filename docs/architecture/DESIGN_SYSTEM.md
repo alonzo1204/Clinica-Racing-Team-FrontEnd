@@ -1,43 +1,72 @@
-# Design System (preliminar)
+# Design System
 
-Concepto: **Premium Motorsport Immersive Experience**. Identidad propia; Material/CDK personalizado, sin aspecto de plantilla. Implementación completa en FE-MP-03.
+**CRT Immersive Motorsport Experience** (FE-MP-03). Deportivo y técnico, sin aspecto de plantilla ni neón.
 
 ## Tokens (`src/styles/themes/_tokens.scss`)
 
-| Token             | Valor     | Uso                             |
+| Marca             | Valor     | Uso                             |
 | ----------------- | --------- | ------------------------------- |
-| Racing Red        | `#ED0712` | Protagonista: acciones, acentos |
-| Performance Green | `#009B39` | Acento secundario, foco         |
-| Carbon Black      | `#101114` | Fondo público                   |
+| Racing Red        | `#ED0712` | Acciones primarias, acentos     |
+| Performance Green | `#009B39` | Acento del portal cliente, foco |
+| Carbon Black      | `#101114` | Fondo público y encabezados     |
 | Graphite          | `#202329` | Superficies oscuras             |
 | Titanium Silver   | `#A6ADB7` | Texto secundario sobre oscuro   |
-| Ice White         | `#F5F5F7` | Texto sobre oscuro, fondo admin |
+| Ice White         | `#F5F5F7` | Texto sobre oscuro, fondo claro |
 
-Tipografías: Barlow Condensed (títulos) e Inter (texto), aún no autohospedadas.
+Además: tipografía, espaciado, radios, bordes, sombras, gradiente, duraciones, easing, estados, tamaño táctil y z-index (`--crt-*`). Breakpoints en `abstracts/_breakpoints.scss` (48rem y 64rem).
 
 ## Temas
 
-`data-theme="dark"`: público y cliente. `data-theme="light"`: administración. Mobile first (`from-tablet`, 48rem).
+`data-theme`: `dark` (público), `customer` (portal, acento verde) y `light` (administración, encabezado oscuro por el texto blanco del logo). No hay tema oscuro de administración.
 
-## Contraste (WCAG 2.2 AA)
+Semánticos: `--crt-surface`, `-surface-raised`, `-text`, `-text-muted`, `-border`, `-border-strong`, `-danger-text`, `-success-text`, `-focus`, `-accent`.
 
-- Rojo sobre Carbon no llega a 4.5:1: usarlo en texto grande, gráficos o fondos, no en texto pequeño.
-- Texto sobre rojo: blanco puro `#FFF`, no Ice White.
-- Verde sobre fondos claros no llega a 4.5:1: no usarlo para texto pequeño.
+## Contraste (calculado, WCAG 2.2 AA)
 
-Obligatorio además: foco visible, enlace para saltar al contenido, teclado completo, objetivos táctiles de 24px o más.
+| Par                                  | Ratio     |
+| ------------------------------------ | --------- |
+| Texto principal (oscuro y claro)     | 17.3      |
+| Texto secundario (oscuro / claro)    | 7.0 / 7.5 |
+| Error (`#FF7077` / `#B3050D`)        | 5.9 / 6.6 |
+| Éxito (`#3FCF70` / `#006E29`)        | 7.8 / 5.9 |
+| Blanco sobre rojo (normal / hover)   | 4.5 / 6.2 |
+| Borde de control y foco (no textual) | 3.6 o más |
 
-## Angular Material
+El rojo de marca no se usa en texto pequeño sobre fondo oscuro.
 
-Tema en `themes/_material.scss`, sobrescrito con los tokens CRT. Las etiquetas enfocadas y los botones de texto usan el color de texto, no rojo.
+## Tipografía
+
+Barlow Condensed 600 y 700 (títulos) e Inter variable (texto). WOFF2 autohospedados, subconjunto latino, `font-display: swap`, precarga de Inter y Barlow 700. Licencias SIL OFL 1.1 junto a los archivos en `public/assets/fonts`. Origen: paquetes `@fontsource` (copiados, no son dependencias).
+
+## Componentes (`src/app/shared/ui`)
+
+| Componente                       | Selector / uso                                                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `CrtButton`                      | `button[appCrtButton]`: `primary`, `secondary`, `ghost`, `icon` (CrtIconButton); `loading`, `state`, `disabled` |
+| `CrtCard`                        | `app-crt-card` (`interactive`)                                                                                  |
+| `CrtBadge`, `CrtAlert`           | tonos con texto, no solo color                                                                                  |
+| `CrtSectionHeading`              | nivel 1 o 2                                                                                                     |
+| `CrtSkeleton`                    | decorativo (`aria-hidden`)                                                                                      |
+| `CrtEmptyState`, `CrtErrorState` | estados de sección o página                                                                                     |
+| `CrtDialog`                      | `<dialog>` nativo                                                                                               |
+| `ToastService` + `CrtToaster`    | los errores no se cierran solos                                                                                 |
+| `RacingProgress`                 | CrtProgress y barra segmentada; indeterminado sin valor                                                         |
+| `AnimatedLogo`, `BrandLoader`    | ver [MOTION_SYSTEM.md](MOTION_SYSTEM.md)                                                                        |
+| `ExperienceControls`             | modo, movimiento, sonido                                                                                        |
+| `Reveal`, `CountUp`              | aparición al hacer scroll, contador                                                                             |
+
+**CrtInput** es `mat-form-field` con tokens: envolverlo no aportaba. Los estados hover, foco, activo, deshabilitado, carga, error y éxito viven en cada componente.
+
+Material se personaliza solo con sus variables públicas (`--mat-*`), sin selectores internos.
+
+## Showcase
+
+`/dev/design-system`, solo en desarrollo: `npm start` y abrir `http://localhost:4200/dev/design-system`. En producción `dev.routes.ts` está vacío (el reemplazo de archivo solo existe en `development`); una prueba E2E exige 404. En el servidor de desarrollo la página responde con estado 404 por la regla `**` de SSR, pero se muestra.
 
 ## Logo
 
-- Original: `docs/branding/logo-oficial.png` (1920×1080, transparente). No editar.
-- Web: `public/assets/branding/logo-crt-{320,640,1280}.webp` (recorte de margen y redimensión) y `public/favicon.png`.
-- El texto "CLINICA RACING TEAM" es blanco: **solo sobre fondo oscuro**.
-- Los tonos del archivo no coinciden exactamente con los tokens.
+- Original: `docs/branding/logo-oficial.png` (1920×1080). Copia idéntica del propietario en `branding-source/` (ignorada por Git). No editar.
+- Web: `public/assets/branding/logo-crt-{320,640,1280}.webp` (17, 40 y 94 kB) y `public/favicon.png`.
+- El texto "CLINICA RACING TEAM" es blanco: solo sobre fondo oscuro.
 
-El propietario dispone del original AI, aún no entregado. No vectorizar el PNG.
-
-Pendiente del propietario: entregar el AI o exportar SVG (necesario para animarlo sin redibujar), variante para fondo claro, isotipo legible para favicon y valores de color corporativos.
+Pendiente del propietario: SVG oficial (o AI), variante para fondo claro, isotipo para favicon y colores corporativos.

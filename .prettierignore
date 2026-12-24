@@ -7,3 +7,4 @@ package-lock.json
 src/app/api/generated
 docs/contracts/openapi.json
 branding-source
+public/assets/fonts

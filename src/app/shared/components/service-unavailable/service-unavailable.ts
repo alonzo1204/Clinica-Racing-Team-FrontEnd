@@ -1,21 +1,23 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { PublicApi } from '@api/public.api';
 import { Area, safeReturnUrl } from '@core/auth/return-url';
 import { userMessage } from '@core/http/api-error';
+import { CrtButton } from '@shared/ui/button';
+import { CrtErrorState } from '@shared/ui/error-state';
 
 @Component({
   selector: 'app-service-unavailable',
-  imports: [MatButtonModule],
+  imports: [CrtButton, CrtErrorState],
   template: `
-    <h1>Servicio temporalmente no disponible</h1>
-    <p>No pudimos comprobar tu sesión. Tus datos no se han perdido.</p>
-    <p role="alert">{{ error() }}</p>
-    <button matButton="filled" type="button" [disabled]="loading()" (click)="retry()">
-      {{ loading() ? 'Comprobando…' : 'Reintentar' }}
-    </button>
+    <app-crt-error-state [level]="1" heading="Servicio temporalmente no disponible">
+      <p>No pudimos comprobar tu sesión. Tus datos no se han perdido.</p>
+      <p role="alert">{{ error() }}</p>
+      <button appCrtButton type="button" [loading]="loading()" (click)="retry()">
+        {{ loading() ? 'Comprobando…' : 'Reintentar' }}
+      </button>
+    </app-crt-error-state>
   `,
 })
 export class ServiceUnavailable {

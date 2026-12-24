@@ -1,0 +1,18 @@
+// Self-hosted, Latin subset, SIL OFL 1.1 (licences next to the files in public/assets/fonts).
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-wght.woff2') format('woff2');
+}
+
+@each $weight in 600, 700 {
+  @font-face {
+    font-family: 'Barlow Condensed';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/assets/fonts/barlow-condensed-latin-#{$weight}.woff2') format('woff2');
+  }
+}
