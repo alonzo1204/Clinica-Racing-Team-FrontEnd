@@ -90,7 +90,12 @@
 @if (motorcycles().length) {
   <section id="motocicletas" class="band" appReveal>
     <app-crt-section-heading heading="Motocicletas destacadas" />
-    <app-offer-grid [offers]="motorcycles()" />
+    <ul class="cards">
+      @for (motorcycle of motorcycles(); track motorcycle.id) {
+        <li><app-motorcycle-card [motorcycle]="motorcycle" /></li>
+      }
+    </ul>
+    <a class="cta cta--secondary" routerLink="/motocicletas">Ver el showroom</a>
   </section>
 }
 

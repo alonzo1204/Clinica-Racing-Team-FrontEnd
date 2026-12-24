@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ProductSummary } from '@api/catalog.models';
 import { ContentApi } from '@api/content.api';
+import { MotorcycleSummary } from '@api/motorcycle.models';
 import { BusinessInfoStore } from '@core/content/business-info';
 import { AnimatedLogo } from '@shared/ui/animated-logo';
 import { CrtLoadState } from '@shared/ui/load-state';
@@ -13,7 +14,7 @@ import { whatsappUrl } from '@shared/util/links';
 import { businessData, usePageSeo } from '../page';
 import { ContactDetails, hasContact } from '../parts/contact-details';
 import { Cta } from '../parts/cta';
-import { OfferGrid } from '../parts/offer-grid';
+import { MotorcycleCard } from '../parts/motorcycle-card';
 import { ProductCard } from '../parts/product-card';
 import { ProjectCard } from '../parts/project-card';
 import { SectionBlock } from '../parts/section-block';
@@ -33,7 +34,7 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
     Reveal,
     ContactDetails,
     Cta,
-    OfferGrid,
+    MotorcycleCard,
     ProductCard,
     ProjectCard,
     SectionBlock,
@@ -83,8 +84,25 @@ export class Home {
         : [],
     ),
   );
-  protected readonly motorcycles = computed(
-    () => this.home()?.offers.filter((offer) => offer.kind === 'motorcycle') ?? [],
+  protected readonly motorcycles = computed<readonly MotorcycleSummary[]>(() =>
+    (this.home()?.offers ?? []).flatMap((offer) =>
+      offer.kind === 'motorcycle' && offer.slug
+        ? [
+            {
+              ...offer,
+              slug: offer.slug,
+              brand: null,
+              model: null,
+              variant: null,
+              year: null,
+              condition: null,
+              displacement: null,
+              mileage: null,
+              availability: offer.available ? 'AVAILABLE' : 'UNAVAILABLE',
+            },
+          ]
+        : [],
+    ),
   );
   protected readonly whatsapp = computed(() =>
     whatsappUrl(this.info()?.whatsapp, this.info()?.whatsappMessage),
@@ -98,9 +116,7 @@ export class Home {
     { label: 'Servicios', path: '/servicios' },
     { label: 'Proyectos', path: '/proyectos' },
     { label: 'Productos', path: '/productos' },
-    ...(this.motorcycles().length
-      ? [{ label: 'Motocicletas', path: '/', fragment: 'motocicletas' }]
-      : []),
+    { label: 'Motocicletas', path: '/motocicletas' },
     ...(this.promotions().length
       ? [{ label: 'Promociones', path: '/', fragment: 'promociones' }]
       : []),

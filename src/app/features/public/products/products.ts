@@ -23,7 +23,6 @@ import { LastCatalogView } from './last-view';
   selector: 'app-products',
   imports: [RouterLink, CrtButton, CrtEmptyState, CrtLoadState, CrtSectionHeading, ProductCard],
   templateUrl: './products.html',
-  styleUrl: './products.scss',
 })
 export class Products {
   private readonly api = inject(CatalogApi);

@@ -10,6 +10,8 @@ export const PUBLIC_PAGES = [
   'proyectos/:slug',
   'productos',
   'productos/:slug',
+  'motocicletas',
+  'motocicletas/:slug',
   'galeria',
   'contacto',
 ];

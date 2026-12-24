@@ -111,6 +111,13 @@ export class ContentApi {
     );
   }
 
+  /** Hero photo of the showroom, if one was published. */
+  showroomBanner() {
+    return this.api
+      .publicBannersGet(1, 1, undefined, undefined, 'MOTORCYCLES', 'body', false, this.options())
+      .pipe(map(({ data }) => mapAll(data.items, (dto) => toBanner(this.base, dto))[0] ?? null));
+  }
+
   promotions() {
     return this.api
       .publicPromotionsGet(1, 6, 'body', false, this.options())

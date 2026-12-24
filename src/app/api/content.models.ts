@@ -86,7 +86,7 @@ export interface Banner {
   readonly mobile: ContentImage | null;
 }
 
-/** Featured product or motorcycle. Only products have a detail page so far. */
+/** Featured product or motorcycle. */
 export interface Offer {
   readonly id: string;
   readonly slug: string | null;

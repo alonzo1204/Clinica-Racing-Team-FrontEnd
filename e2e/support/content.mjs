@@ -160,7 +160,7 @@ export function publicContent(res, path, send, query = new URLSearchParams()) {
       services: [service],
       gallery: [project],
       sections: [],
-      featured: [card(products[0])],
+      featured: [card(products[0]), motorcycleCard(motorcycles[0])],
     },
     '/public/products': productList(query),
     '/public/products/brands': page([brand]),
@@ -169,6 +169,15 @@ export function publicContent(res, path, send, query = new URLSearchParams()) {
     '/public/products/producto-de-prueba/related': { items: [card(products[1])] },
     '/public/products/producto-de-prueba-2': products[1],
     '/public/products/producto-de-prueba-2/related': { items: [] },
+    '/public/banners': page([]),
+    '/public/motorcycles': motorcycleList(query),
+    '/public/motorcycles/brands': page([brand]),
+    '/public/motorcycles/models': page([{ id: id(7), brandId: brand.id, name: 'Modelo X' }]),
+    '/public/motorcycles/segments': page([{ segment: 'NAKED' }]),
+    '/public/motorcycles/moto-de-prueba': motorcycles[0],
+    '/public/motorcycles/moto-de-prueba/related': { items: [motorcycleCard(motorcycles[1])] },
+    '/public/motorcycles/moto-de-prueba-2': motorcycles[1],
+    '/public/motorcycles/moto-de-prueba-2/related': { items: [] },
     '/public/services': page([service]),
     '/public/services/servicio-de-prueba': service,
     '/public/gallery': page([project]),
@@ -177,4 +186,61 @@ export function publicContent(res, path, send, query = new URLSearchParams()) {
     '/public/promotions': page([]),
   }[path];
   return data ? send(res, 200, data) : send(res, 404);
+}
+
+const motorcycle = (n, changes = {}) => ({
+  id: `00000000-0000-4000-8000-${String(200 + n).padStart(12, '0')}`,
+  slug: n === 1 ? 'moto-de-prueba' : `moto-de-prueba-${n}`,
+  title: n === 1 ? 'Moto de prueba' : `Moto de prueba ${n}`,
+  code: `MOTO-${n}`,
+  brand,
+  model: { id: id(7), name: 'Modelo X', segment: 'NAKED', variant: null, generation: null },
+  modelYear: 2022,
+  manufactureYear: null,
+  condition: 'USED',
+  mileage: 12500,
+  details: {
+    summary: 'Resumen ficticio.',
+    description: 'Descripción ficticia de la motocicleta.',
+    features: ['Equipo de prueba'],
+  },
+  specifications: { displacementCc: 649, gears: 6, frontBrakes: 'Disco de prueba', abs: true },
+  priceMode: 'FIXED',
+  price: '30000.00',
+  effectivePrice: '30000.00',
+  saving: '0.00',
+  promotion: null,
+  currency: 'PEN',
+  availability: 'AVAILABLE',
+  featured: false,
+  images: [media(1, 'primary', 'Foto frontal'), media(2, 'additional', 'Foto lateral')],
+  url: null,
+  whatsappUrl: null,
+  ...changes,
+});
+export const motorcycles = [
+  motorcycle(1),
+  motorcycle(2, {
+    condition: 'NEW',
+    mileage: null,
+    availability: 'SOLD',
+    priceMode: 'CONSULT',
+    price: null,
+    effectivePrice: null,
+    images: [media(9, 'primary', 'Foto perdida')],
+  }),
+  ...Array.from({ length: 12 }, (_, i) => motorcycle(i + 3)),
+];
+const motorcycleCard = (item) => ({
+  ...card(item),
+  kind: 'motorcycle',
+  title: item.title,
+  code: item.code,
+});
+function motorcycleList(query) {
+  const size = Number(query.get('pageSize') ?? 20);
+  const start = (Number(query.get('page') ?? 1) - 1) * size;
+  const condition = query.get('condition');
+  const found = motorcycles.filter((item) => !condition || item.condition === condition);
+  return { page: 1, pageSize: size, items: found.slice(start, start + size) };
 }

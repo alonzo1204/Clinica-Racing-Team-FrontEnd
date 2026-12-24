@@ -41,10 +41,17 @@ Final report: macroprompt, validations, branch, commit SHA, message, commit URL,
 - Create files and folders only when they have real content.
 - Never edit the official logo. Never run `npm audit fix --force`.
 
+## Cloud backend (Railway)
+
+- Reference backend: `https://clinica-racing-team-backend-production.up.railway.app` (API base `/api/v1`).
+- Treat it as production: read only requests. No seeds, migrations, writes, test accounts or purchases, load tests or `e2e:integration` against it.
+- Configure with `CRT_API_ORIGIN` (dev proxy and SSR); without it, development uses `127.0.0.1:3000`. Never forge `Origin`.
+- Verify with `npm run cloud:check` and record the status codes. A stopped local backend is not a reason to skip integration.
+
 ## Commands
 
 `npm run check` (typecheck, lint, format, unit tests, contract, build), then `npm run e2e`.
-`npm run api:generate` needs Java 17+. The output in `src/app/api/generated` is versioned: never edit it; to consume a new endpoint add its path to a domain in `scripts/openapi/generate.mjs` (core, content or catalog) and regenerate.
+`npm run api:generate` needs Java 17+. The output in `src/app/api/generated` is versioned: never edit it; to consume a new endpoint add its path to a domain in `scripts/openapi/generate.mjs` (core, content, catalog or motorcycles) and regenerate.
 `npm run e2e` uses a stub API; `npm run e2e:integration` needs the real backend and test credentials.
 
 ## References

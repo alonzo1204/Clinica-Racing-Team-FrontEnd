@@ -1,0 +1,118 @@
+<app-crt-load-state [resource]="resource" />
+@if (motorcycle(); as item) {
+  <article class="crt-fade-in">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/motocicletas" [queryParams]="lastView.params">Motocicletas</a></li>
+        <li aria-current="page">{{ item.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="detail">
+      <app-media-gallery
+        class="detail__media detail__media--wide"
+        ratio="4 / 3"
+        label="Imágenes de la motocicleta"
+        [images]="item.images"
+        [name]="item.title"
+      />
+
+      <div class="detail__info crt-stagger">
+        <p class="meta">{{ item.brand }} · {{ item.year }}</p>
+        <h1>{{ item.title }}</h1>
+        <app-availability-badge [value]="item.availability" />
+        <p class="price price--large">
+          @if (item.price) {
+            @if (item.previousPrice) {
+              <s><span class="crt-sr-only">Antes </span>{{ item.previousPrice }}</s>
+            }
+            {{ item.price }}
+          } @else {
+            Consultar precio
+          }
+        </p>
+        @if (item.promotion) {
+          <p class="meta">{{ item.promotion }}</p>
+        }
+        <p>{{ item.summary }}</p>
+        <dl class="facts">
+          @for (fact of headline(); track fact.name) {
+            <div>
+              <dt>{{ fact.name }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+
+      <div class="buy">
+        @if (enquiry(); as url) {
+          <a class="cta" [href]="url" target="_blank" rel="noopener noreferrer"
+            >Consultar por WhatsApp</a
+          >
+        } @else {
+          <a class="cta cta--secondary" routerLink="/contacto">Contacto</a>
+        }
+      </div>
+    </div>
+
+    @if (item.description) {
+      <section class="band" appReveal>
+        <app-crt-section-heading heading="Descripción" />
+        <p class="prose">{{ item.description }}</p>
+      </section>
+    }
+
+    @if (item.specifications.length) {
+      <section class="band">
+        <app-crt-section-heading heading="Ficha técnica" />
+        <app-tech-sheet [groups]="item.specifications" />
+      </section>
+    }
+
+    @if (item.equipment.length) {
+      <section class="band" appReveal>
+        <app-crt-section-heading heading="Equipamiento y accesorios" />
+        <ul class="prose">
+          @for (feature of item.equipment; track $index) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (item.facts.length) {
+      <section class="band" appReveal>
+        <app-crt-section-heading heading="Sobre esta unidad" />
+        <dl class="facts">
+          @for (fact of item.facts; track fact.name) {
+            <div>
+              <dt>{{ fact.name }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+
+    @if (related().length) {
+      <section class="band">
+        <app-crt-section-heading heading="Motocicletas relacionadas" />
+        <ul class="cards">
+          @for (other of related(); track other.id) {
+            <li><app-motorcycle-card [motorcycle]="other" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <p>
+      <a class="cta cta--secondary" routerLink="/motocicletas" [queryParams]="lastView.params"
+        >Volver al showroom</a
+      >
+    </p>
+  </article>
+} @else if (missing()) {
+  <app-not-found />
+}

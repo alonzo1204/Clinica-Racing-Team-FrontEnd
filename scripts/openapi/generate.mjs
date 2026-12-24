@@ -30,8 +30,10 @@ const DOMAINS = {
     '/public/services',
     '/public/gallery',
     '/public/promotions',
+    '/public/banners',
   ],
   catalog: ['/public/products'],
+  motorcycles: ['/public/motorcycles'],
 };
 
 const java = spawnSync('java', ['-version']);

@@ -2,7 +2,7 @@
 
 /** Public routes that exist today. CMS links to anything else are not rendered. */
 const INTERNAL =
-  /^\/(?:(?:servicios|proyectos|productos)(?:\/[a-z0-9-]+)?|galeria|nosotros|contacto|account)?(?:#[\w-]+)?$/;
+  /^\/(?:(?:servicios|proyectos|productos|motocicletas)(?:\/[a-z0-9-]+)?|galeria|nosotros|contacto|account)?(?:#[\w-]+)?$/;
 
 export const isInternalPath = (value: string) => INTERNAL.test(value);
 

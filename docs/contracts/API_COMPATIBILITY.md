@@ -1,14 +1,32 @@
 # Compatibilidad con el backend
 
-| Dato              | Valor                                                                                                           |
-| ----------------- | --------------------------------------------------------------------------------------------------------------- |
-| Commit consultado | `70144c475a55d10e6a302ae6f30d310c0303596c` (`main`, FE-MP-05)                                                   |
-| OpenAPI / API     | 3.1.0 / 0.1.0                                                                                                   |
-| Base path         | `/api/v1`                                                                                                       |
-| Tamaño            | 221 rutas                                                                                                       |
-| SHA-256           | En `contract.lock.json`                                                                                         |
-| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                                            |
-| Estado            | Válido y genera cliente que compila. Autenticación, contenido y catálogo, **sin probar contra el backend real** |
+| Dato              | Valor                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Commit consultado | `70144c475a55d10e6a302ae6f30d310c0303596c` (`main`, sin cambios en FE-MP-06)              |
+| OpenAPI / API     | 3.1.0 / 0.1.0                                                                             |
+| Base path         | `/api/v1`                                                                                 |
+| Tamaño            | 221 rutas                                                                                 |
+| SHA-256           | En `contract.lock.json`                                                                   |
+| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                      |
+| Estado            | Válido y genera cliente que compila. Sin probar contra datos reales: Railway responde 502 |
+
+## Backend en Railway
+
+`https://clinica-racing-team-backend-production.up.railway.app/api/v1`. Comprobado el 2026-12-24 (solo GET):
+
+| Petición                                                                        | Resultado |
+| ------------------------------------------------------------------------------- | --------- |
+| `/health/ready`, `/health/live`, `/public/settings`, `/public/motorcycles`, `/` | 502       |
+
+Cuerpo: `Application failed to respond`, cabecera `x-railway-fallback: true`: el borde de Railway no obtiene respuesta del contenedor. **La versión desplegada no se puede verificar** y no se asume igual a `main`. Sin datos, tampoco se verificaron caché de imágenes, 429, cookies ni CORS.
+
+Revisar en el proyecto de Railway: logs de arranque (`Startup failed. Check environment configuration.` o `PostgreSQL or HTTP initialization failed`), variables y base de datos, y que el puerto público coincida con `PORT`. La imagen ya fija `HOST=0.0.0.0`.
+
+Riesgos a confirmar cuando responda (leídos del código de `70144c4`):
+
+- En producción `CORS_ORIGINS` solo admite HTTPS: desde `http://localhost` el ingreso dará 403. No se falsifica `Origin`.
+- Imágenes públicas con `Cache-Control: no-store` y contadas en el límite global.
+- El backend ya permite `TRUST_PROXY_HOPS` y `CLIENT_IP_SOURCE=x-real-ip`. Con un proxy del frontend delante de Railway, hay que verificar qué IP ve el límite.
 
 ## Esquemas de seguridad
 
@@ -25,7 +43,7 @@ En FE-MP-05 se adoptó `70144c4`: añade `/health/automation` y campos administr
 
 ## Consumido
 
-`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). Catálogo: `/public/products`, `/public/products/{slug}`, `/public/products/{slug}/related`, `/public/products/brands` y `/public/products/categories`. El filtro de generación incluye además `logout-all`, sin uso. Los filtros por dominio están en `scripts/openapi/generate.mjs`.
+`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). Catálogo: `/public/products`, `/public/products/{slug}`, `/public/products/{slug}/related`, `/public/products/brands` y `/public/products/categories`. Motocicletas: `/public/motorcycles`, `/public/motorcycles/{slug}`, `/public/motorcycles/{slug}/related`, `/public/motorcycles/{brands,models,segments}` y `/public/banners` (placement `MOTORCYCLES`). El filtro de generación incluye además `logout-all`, sin uso. Los filtros por dominio están en `scripts/openapi/generate.mjs`.
 
 ## Catálogo: soporte del contrato
 
@@ -40,6 +58,21 @@ En FE-MP-05 se adoptó `70144c4`: añade `/health/automation` y campos administr
 | Garantías, reseñas, información adicional | No existen                                                                                                       |
 
 Precio y orden por precio usan la moneda `APP_CURRENCY` del backend. El `whatsappUrl` del producto no se usa: no incluye la marca ni la consulta de reposición; el mensaje se arma en el frontend con el número publicado.
+
+## Motocicletas: soporte del contrato
+
+| Capacidad         | Soporte                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Filtros usados    | `q`, `brandId`, `modelId`, `segment`, `condition`, `availability`, año, cilindrada, kilometraje y precio (mínimo y máximo) |
+| Sin uso           | `featured` (el inicio usa `/public/home`), `currency`                                                                      |
+| Orden             | recientes; precio, año y kilometraje en ambos sentidos                                                                     |
+| Paginación        | `page`/`pageSize`, **sin total**                                                                                           |
+| Disponibilidad    | `AVAILABLE`, `SOLD`, `UNAVAILABLE`; sin cantidades                                                                         |
+| Relacionados      | Tarjetas compactas sin marca, año, condición ni kilometraje                                                                |
+| Kilometraje       | El contrato no declara la unidad; se muestra en km                                                                         |
+| Visor 360°, video | No existen                                                                                                                 |
+
+El `whatsappUrl` de la API no se usa; el mensaje se arma con el número publicado.
 
 ## Observado en el código del backend (`66690e8`)
 

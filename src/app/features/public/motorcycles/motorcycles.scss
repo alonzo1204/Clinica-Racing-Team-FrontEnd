@@ -1,0 +1,75 @@
+@use 'abstracts/breakpoints' as bp;
+
+.showroom {
+  display: grid;
+  overflow: hidden;
+  margin-bottom: var(--crt-space-6);
+  border-bottom: var(--crt-accent-width) solid var(--crt-accent);
+  background: linear-gradient(115deg, var(--crt-graphite) 60%, var(--crt-carbon-black));
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.showroom--photo {
+  min-height: min(22rem, 60svh);
+
+  .showroom__content {
+    background: linear-gradient(to top, var(--crt-carbon-black), transparent);
+  }
+}
+
+.showroom__content {
+  z-index: 1;
+  align-self: end;
+  padding: var(--crt-space-8) var(--crt-space-4);
+
+  @include bp.from-tablet {
+    padding: var(--crt-space-12) var(--crt-space-8);
+  }
+
+  h1 {
+    margin-block: 0 var(--crt-space-2);
+  }
+}
+
+.showroom__kicker {
+  margin: 0;
+  font: 600 var(--crt-text-sm) var(--crt-font-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--crt-text-muted);
+}
+
+.condition-tabs {
+  display: flex;
+  gap: var(--crt-space-2);
+  margin-bottom: var(--crt-space-4);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--crt-target-size);
+    padding-inline: var(--crt-space-4);
+    border-bottom: var(--crt-accent-width) solid transparent;
+    color: inherit;
+    font: 600 var(--crt-text-md) var(--crt-font-display);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    border-color: var(--crt-accent);
+  }
+}
+
+// Folded at every width: the motorcycles come first.
+.filters:not(.is-open) {
+  display: none;
+}
+
+// Fewer, larger cards than the parts catalogue: the motorcycle is the subject.
+ul.cards--showroom {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}

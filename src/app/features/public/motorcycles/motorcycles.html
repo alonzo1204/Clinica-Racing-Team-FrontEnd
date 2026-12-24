@@ -1,0 +1,205 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a routerLink="/">Inicio</a></li>
+    <li aria-current="page">Motocicletas</li>
+  </ol>
+</nav>
+
+<header class="showroom" [class.showroom--photo]="banner()?.desktop">
+  @if (banner()?.desktop; as desktop) {
+    <app-crt-media
+      class="showroom__media"
+      ratio="auto"
+      sizes="100vw"
+      [image]="desktop"
+      [mobile]="banner()?.mobile ?? null"
+      [priority]="true"
+    />
+  }
+  <div class="showroom__content crt-stagger">
+    <p class="showroom__kicker">Showroom CRT</p>
+    <h1>{{ banner()?.title ?? 'Motocicletas nuevas y usadas' }}</h1>
+    <p class="lead">
+      {{ banner()?.subtitle ?? 'Unidades publicadas por el taller. Consulta por WhatsApp.' }}
+    </p>
+    @if (soundEnabled()) {
+      <button appCrtButton variant="secondary" type="button" (click)="startEngine()">
+        Encender motor (sonido sintético)
+      </button>
+    }
+  </div>
+</header>
+
+<nav class="condition-tabs" aria-label="Condición">
+  <a
+    routerLink="/motocicletas"
+    [queryParams]="conditionParams()"
+    [attr.aria-current]="filters().condition ? null : 'true'"
+    >Todas</a
+  >
+  @for (option of conditions; track option.param) {
+    <a
+      routerLink="/motocicletas"
+      [queryParams]="conditionParams(option.api)"
+      [attr.aria-current]="filters().condition === option.api ? 'true' : null"
+      >{{ option.label }}</a
+    >
+  }
+</nav>
+
+<div class="toolbar">
+  <button
+    appCrtButton
+    variant="secondary"
+    type="button"
+    aria-controls="showroom-filters"
+    [attr.aria-expanded]="filtersOpen()"
+    (click)="filtersOpen.set(!filtersOpen())"
+  >
+    Filtros
+  </button>
+  <label class="toolbar__sort">
+    Ordenar por
+    <select #sort (change)="sortBy(sort.value)">
+      @for (option of sorts; track option.param) {
+        <option [value]="option.param" [selected]="option.param === sortValue()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </label>
+</div>
+
+<!-- A plain GET form: it also works before the page is interactive. -->
+<form
+  id="showroom-filters"
+  class="filters"
+  [class.is-open]="filtersOpen()"
+  role="search"
+  aria-label="Filtrar motocicletas"
+  action="/motocicletas"
+  method="get"
+  (submit)="apply($event)"
+>
+  <input type="hidden" name="orden" [value]="sortValue()" />
+  <input
+    type="hidden"
+    name="condicion"
+    [value]="conditionParams(filters().condition)['condicion'] ?? ''"
+  />
+  <label>
+    Buscar motocicleta
+    <input type="search" name="q" maxlength="100" [value]="filters().q ?? ''" />
+  </label>
+  <label>
+    Marca
+    <select #brandField name="marca" (change)="brand.set(brandField.value)">
+      <option value="">Todas</option>
+      @for (item of facets()?.brands ?? []; track item.id) {
+        <option [value]="item.id" [selected]="item.id === brand()">{{ item.name }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Modelo
+    <select name="modelo">
+      <option value="">Todos</option>
+      @for (item of models(); track item.id) {
+        <option [value]="item.id" [selected]="item.id === filters().modelId">
+          {{ item.label }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    Segmento
+    <select name="segmento">
+      <option value="">Todos</option>
+      @for (item of facets()?.segments ?? []; track item.value) {
+        <option [value]="item.value" [selected]="item.value === segment()">
+          {{ item.label }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    Disponibilidad
+    <select name="disponibilidad">
+      <option value="">Todas</option>
+      @for (option of availability; track option.param) {
+        <option [value]="option.param" [selected]="option.api === filters().availability">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </label>
+  @for (range of ranges; track range.name) {
+    <label>
+      {{ range.label }}
+      <input [name]="range.name" inputmode="numeric" [value]="filters()[range.key] ?? ''" />
+    </label>
+  }
+  <div class="filters__actions">
+    <button appCrtButton type="submit">Aplicar filtros</button>
+    @if (filtered()) {
+      <a class="cta cta--secondary" routerLink="/motocicletas" (click)="filtersOpen.set(false)"
+        >Limpiar</a
+      >
+    }
+  </div>
+</form>
+
+<section aria-labelledby="results-title" [attr.aria-busy]="list.isLoading()">
+  <h2 id="results-title" class="crt-sr-only">Resultados</h2>
+  <app-crt-load-state [resource]="list" />
+  @if (result(); as page) {
+    @if (page.items.length) {
+      <p class="crt-sr-only" role="status">
+        Página {{ filters().page }}: {{ page.items.length }} motocicletas.
+      </p>
+      <ul class="cards cards--showroom crt-stagger">
+        @for (item of page.items; track item.id; let first = $first) {
+          <li><app-motorcycle-card [motorcycle]="item" [priority]="first && !banner()" /></li>
+        }
+      </ul>
+    } @else if (filters().page > 1) {
+      <app-crt-empty-state heading="No hay más motocicletas">
+        <p>
+          <a routerLink="/motocicletas" [queryParams]="pageParams(1)">Volver a la primera página</a>
+        </p>
+      </app-crt-empty-state>
+    } @else if (filtered()) {
+      <app-crt-empty-state heading="Ninguna motocicleta coincide con los filtros">
+        <p><a routerLink="/motocicletas">Ver todas las motocicletas</a></p>
+      </app-crt-empty-state>
+    } @else {
+      <app-crt-empty-state heading="Aún no hay motocicletas publicadas">
+        <p>Escríbenos y te ayudamos a encontrar tu próxima moto.</p>
+        <p><a routerLink="/contacto">Contacto</a></p>
+      </app-crt-empty-state>
+    }
+    @if (filters().page > 1 || page.hasNext) {
+      <nav class="pagination" aria-label="Paginación">
+        @if (filters().page > 1) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/motocicletas"
+            [queryParams]="pageParams(filters().page - 1)"
+            rel="prev"
+            >Anterior</a
+          >
+        }
+        <span>Página {{ filters().page }}</span>
+        @if (page.hasNext) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/motocicletas"
+            [queryParams]="pageParams(filters().page + 1)"
+            rel="next"
+            >Siguiente</a
+          >
+        }
+      </nav>
+    }
+  }
+</section>

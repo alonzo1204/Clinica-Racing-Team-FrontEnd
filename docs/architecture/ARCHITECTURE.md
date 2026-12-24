@@ -6,7 +6,7 @@
 src/app/core/        config, http, auth, experience (preferencias, movimiento, sonido)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
-src/app/api/         adaptadores por dominio y generated/{core,content,catalog} (no editar)
+src/app/api/         adaptadores por dominio y generated/{core,content,catalog,motorcycles} (no editar)
 src/app/shared/      components (login, unavailable) y ui (biblioteca CRT)
 src/app/dev/         showcase, excluido de producción
 src/testing/         utilidades de pruebas
@@ -22,11 +22,11 @@ Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `co
 
 `app.routes.server.ts` define el render:
 
-| Ruta                                                                                                        | Modo                             |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `/`, `/nosotros`, `/productos[/:slug]`, `/servicios[/:slug]`, `/proyectos[/:slug]`, `/galeria`, `/contacto` | Server                           |
-| `/account/**`, `/admin/**`                                                                                  | Client (`X-Robots-Tag: noindex`) |
-| Resto                                                                                                       | Server, estado 404               |
+| Ruta                                                                                                                                 | Modo                             |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| `/`, `/nosotros`, `/productos[/:slug]`, `/motocicletas[/:slug]`, `/servicios[/:slug]`, `/proyectos[/:slug]`, `/galeria`, `/contacto` | Server                           |
+| `/account/**`, `/admin/**`                                                                                                           | Client (`X-Robots-Tag: noindex`) |
+| Resto                                                                                                                                | Server, estado 404               |
 
 El contenido viene del CMS, así que nada se prerenderiza y el build no necesita la API. Un slug inexistente responde 404 y un fallo de carga 503.
 
@@ -57,6 +57,20 @@ Páginas en `features/public/products` con `CatalogApi` y el cliente `catalog`, 
 - Marcas y categorías se piden una vez (máximo 100 de cada una).
 - Las vistas filtradas u ordenadas llevan `noindex`; `?pagina=N` tiene canonical propio.
 - El sitemap incluye hasta 1000 productos.
+
+## Showroom de motocicletas
+
+Páginas en `features/public/motorcycles` con `MotorcycleApi` y el cliente `motorcycles`, en chunks diferidos. Mismo patrón que el catálogo: `motorcycle.query` traduce la URL, `motorcycle.mappers` valida y agrupa la ficha técnica (sin convertir unidades; los grupos vacíos no existen).
+
+- `MotorcycleCard` sirve al listado, relacionados e inicio. El inicio y los relacionados usan tarjetas compactas sin marca, año ni kilometraje.
+- `MediaGallery` (productos y motos) y `TechSheet` son compartidos.
+- Marcas, modelos y segmentos salen solo de unidades publicadas (máximo 100).
+- Hero: banner `MOTORCYCLES` de `/public/banners`; sin banner, encabezado propio.
+- SSR 200/404/503, canonical, JSON-LD (`Motorcycle`, `Offer` solo con precio, `BreadcrumbList`) y hasta 1000 motos en el sitemap.
+
+## Acceso a la API
+
+El navegador siempre usa `/api/v1` en su propio origen. Lo reenvían `proxy.conf.mjs` en desarrollo y el proxy inverso del hosting en producción. SSR llama directamente a `CRT_API_ORIGIN`, solo GET públicos.
 
 **Un cliente por dominio:** cada uno tiene su `DefaultService` y su token `BASE_PATH` (`provideApiBasePaths`). Solo `core` (autenticación y salud) entra en el bundle inicial.
 

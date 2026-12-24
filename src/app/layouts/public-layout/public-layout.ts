@@ -27,7 +27,7 @@ import { whatsappUrl } from '@shared/util/links';
   },
   encapsulation: ViewEncapsulation.None,
   templateUrl: './public-layout.html',
-  styleUrls: ['./public-layout.scss', './public-content.scss'],
+  styleUrls: ['./public-layout.scss', './public-content.scss', './public-showcase.scss'],
 })
 export class PublicLayout {
   private readonly business = inject(BusinessInfoStore);
@@ -40,6 +40,7 @@ export class PublicLayout {
   );
   protected readonly links = [
     { label: 'Inicio', path: '/' },
+    { label: 'Motocicletas', path: '/motocicletas' },
     { label: 'Productos', path: '/productos' },
     { label: 'Servicios', path: '/servicios' },
     { label: 'Proyectos', path: '/proyectos' },

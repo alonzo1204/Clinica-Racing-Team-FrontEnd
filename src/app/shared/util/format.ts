@@ -11,3 +11,13 @@ export function longDate(value: unknown, timeZone = 'America/Lima'): string | nu
   if (Number.isNaN(date.getTime())) return null;
   return new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone }).format(date);
 }
+
+/** A previous price exists only when the backend applied a lower one over a published price. */
+export function prices(dto: { price?: unknown; effectivePrice?: unknown; currency?: unknown }) {
+  const regular = money(dto.price, dto.currency);
+  const effective = money(dto.effectivePrice, dto.currency);
+  return {
+    price: regular && (effective ?? regular),
+    previousPrice: regular && effective && effective !== regular ? regular : null,
+  };
+}

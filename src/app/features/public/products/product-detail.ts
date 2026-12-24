@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { CatalogApi } from '@api/catalog.api';
@@ -6,13 +6,12 @@ import { Product } from '@api/catalog.models';
 import { SITE_ORIGIN } from '@core/config/site-origin';
 import { BusinessInfoStore } from '@core/content/business-info';
 import { CrtBadge } from '@shared/ui/badge';
-import { CrtLightbox } from '@shared/ui/lightbox';
 import { CrtLoadState } from '@shared/ui/load-state';
-import { CrtMedia } from '@shared/ui/media';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { NotFound } from '../not-found/not-found';
 import { usePageSeo, usePageStatus } from '../page';
 import { CompatibilityList } from '../parts/compatibility-list';
+import { MediaGallery } from '../parts/media-gallery';
 import { ProductCard } from '../parts/product-card';
 import { productEnquiry } from '../parts/product-enquiry';
 import { LastCatalogView } from './last-view';
@@ -23,16 +22,14 @@ import { productStructuredData } from './product-structured-data';
   imports: [
     RouterLink,
     CompatibilityList,
+    MediaGallery,
     CrtBadge,
-    CrtLightbox,
     CrtLoadState,
-    CrtMedia,
     CrtSectionHeading,
     NotFound,
     ProductCard,
   ],
   templateUrl: './product-detail.html',
-  styleUrl: './product-detail.scss',
 })
 export class ProductDetail {
   readonly slug = input.required<string>();
@@ -79,11 +76,6 @@ export class ProductDetail {
     });
   });
 
-  protected readonly selected = linkedSignal(() => (this.slug(), 0));
-  protected readonly viewing = signal<number | null>(null);
-  protected readonly picture = computed(
-    () => this.product()?.images[this.selected()] ?? this.product()?.image ?? null,
-  );
   protected readonly enquiry = computed(() => {
     const product = this.product();
     return product && productEnquiry(this.business.info(), this.siteOrigin, product);

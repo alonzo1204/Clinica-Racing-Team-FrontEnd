@@ -26,18 +26,31 @@
       animation: crt-rise var(--crt-duration-base) var(--crt-ease-out);
     }
 
+    // Its own row: nine links do not fit beside the logo and the controls.
     @include bp.from-desktop {
       display: flex;
+      order: 3;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (min-width: 90rem) {
       order: 1;
       width: auto;
       margin-left: auto;
-      flex-direction: row;
     }
   }
 
   @include bp.from-desktop {
     .layout__tools {
       order: 2;
+      margin-left: auto;
+    }
+  }
+
+  @media (min-width: 90rem) {
+    .layout__tools {
       margin-left: 0;
     }
   }

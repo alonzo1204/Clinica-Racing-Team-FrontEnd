@@ -10,6 +10,8 @@ export * from './galleryPublicImagesInner';
 export * from './galleryPublicImagesInnerOneOf';
 export * from './galleryPublicImagesInnerOneOf1';
 export * from './motorcycleListingPublicPromotion';
+export * from './publicBannersGet200Response';
+export * from './publicBannersGet200ResponseData';
 export * from './publicCmsKeyGet200Response';
 export * from './publicGalleryGet200Response';
 export * from './publicGalleryGet200ResponseData';

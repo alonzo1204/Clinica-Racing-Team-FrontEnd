@@ -69,3 +69,12 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - **Identificadores (UUID) en la URL** para marca y categoría, como los exige la API; sin rutas propias de marca o categoría.
 - **12 productos por página**, sin contador de resultados porque la API no lo publica.
 - **Atributos sin definición en la categoría no se muestran.**
+
+## FE-MP-06 (2026-12-24), propuestas para revisión
+
+- **Railway como backend cloud de referencia** (confirmado por el propietario), configurado solo con `CRT_API_ORIGIN`; sin URL de la nube en el build.
+- **`proxy.conf.mjs`** sustituye al JSON para leer esa variable. `changeOrigin` cambia `Host`, no `Origin`.
+- **Cuarto cliente generado** (`motorcycles`); el bundle inicial no crece.
+- **Filtros plegados a todo ancho** en el showroom, para que las motos queden arriba.
+- **Navegación en fila propia** entre 64 y 90 rem: nueve enlaces no caben junto al logo y los controles.
+- **Encendido de motor solo con el sonido activado**, etiquetado como sintético.

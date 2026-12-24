@@ -1,4 +1,4 @@
-import { money } from '@shared/util/format';
+import { prices } from '@shared/util/format';
 import {
   AttributeDefinition,
   Brand,
@@ -29,22 +29,6 @@ const IDENTIFIERS: Record<string, string> = {
   EAN: 'EAN',
   OTHER: 'Otro código',
 };
-
-interface PriceDto {
-  price?: unknown;
-  effectivePrice?: unknown;
-  currency?: unknown;
-}
-
-/** A previous price exists only when the backend applied a lower one over a published price. */
-function prices(dto: PriceDto) {
-  const regular = money(dto.price, dto.currency);
-  const effective = money(dto.effectivePrice, dto.currency);
-  return {
-    price: regular && (effective ?? regular),
-    previousPrice: regular && effective && effective !== regular ? regular : null,
-  };
-}
 
 export function toProduct(base: string, dto: ProductPublic): Product | null {
   const slug = text(dto.slug);

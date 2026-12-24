@@ -178,6 +178,8 @@ for (const [name, width, height] of [
       '/nosotros',
       '/productos',
       '/productos/producto-de-prueba',
+      '/motocicletas',
+      '/motocicletas/moto-de-prueba',
       '/servicios',
       '/proyectos',
       '/galeria',
@@ -211,7 +213,8 @@ for (const [path, selector] of [
   ['/servicios', 'app-service-card'],
   ['/nosotros', 'app-section-block'],
   ['/servicios/servicio-de-prueba', 'article'],
-  ['/productos/producto-de-prueba', '.product'],
+  ['/productos/producto-de-prueba', '.detail'],
+  ['/motocicletas/moto-de-prueba', '.detail'],
 ]) {
   test(`${path} hydrates without redrawing the server rendered content`, async ({ page }) => {
     await page.addInitScript((target) => {

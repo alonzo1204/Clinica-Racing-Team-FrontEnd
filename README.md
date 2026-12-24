@@ -2,7 +2,7 @@
 
 Sitio público, portal de clientes y panel administrativo de Clínica Racing Team (Angular 22, SSR híbrido).
 
-Estado: **web pública con contenido del CMS (FE-MP-04)**. Showcase de desarrollo en `/dev/design-system`. Accesos en `/admin/login` y `/account/login`. Todavía no hay catálogo, sorteos ni pagos.
+Estado: **web pública con contenido del CMS, catálogo de productos y showroom de motocicletas (FE-MP-06)**. Accesos en `/admin/login` y `/account/login`. Todavía no hay sorteos ni pagos.
 
 ## Requisitos
 
@@ -13,7 +13,7 @@ Estado: **web pública con contenido del CMS (FE-MP-04)**. Showcase de desarroll
 
 ```bash
 npm ci
-npm start                      # http://localhost:4200, proxy /api -> localhost:3000
+npm start                      # http://localhost:4200, proxy /api -> CRT_API_ORIGIN o 127.0.0.1:3000
 npm run build                  # build de producción
 NG_ALLOWED_HOSTS=localhost PORT=4000 npm run serve:ssr
 ```
@@ -28,6 +28,19 @@ npx playwright install chromium   # una sola vez
 npm run e2e                    # requiere build previo
 npm run api:generate           # regenera el cliente OpenAPI (versionado; requiere Java)
 ```
+
+## Backend en la nube (Railway)
+
+API de referencia: `https://clinica-racing-team-backend-production.up.railway.app/api/v1`. Es producción: solo lecturas.
+
+```bash
+npm run cloud:check            # GET limitados: salud, contenido, catálogo y una imagen
+CRT_API_ORIGIN=https://clinica-racing-team-backend-production.up.railway.app npm start
+```
+
+En PowerShell: `$env:CRT_API_ORIGIN='https://clinica-racing-team-backend-production.up.railway.app'; npm start`. El navegador sigue pidiendo `/api` a su propio origen y el proxy lo reenvía con TLS verificado. En desarrollo local contra Railway no se espera que funcione el ingreso: el backend en producción solo admite orígenes HTTPS.
+
+En el hosting del frontend: definir `CRT_API_ORIGIN`, `PUBLIC_SITE_ORIGIN` y `NG_ALLOWED_HOSTS`, y configurar el proxy inverso para que `/api` vaya a Railway (el servidor Node responde 404 a `/api`). El origen del frontend debe estar en `CORS_ORIGINS` del backend.
 
 ## Integración local con el backend
 
@@ -48,7 +61,7 @@ También admite `CRT_CUSTOMER_EMAIL` y `CRT_CUSTOMER_PASSWORD`. Para abrir la ap
 | `apiBaseUrl`            | `src/environments/` (build) | URL de la API. Pública.              |
 | `NG_ALLOWED_HOSTS`      | runtime SSR                 | Hosts aceptados, separados por coma. |
 | `PORT`                  | runtime SSR                 | Puerto (4000 por defecto).           |
-| `CRT_API_ORIGIN`        | runtime SSR                 | Origen de la API para renderizar.    |
+| `CRT_API_ORIGIN`        | runtime SSR y `npm start`   | Origen de la API.                    |
 | `PUBLIC_SITE_ORIGIN`    | runtime SSR                 | Dominio para canonical y sitemap.    |
 | `CRT_SSR_CACHE_SECONDS` | runtime SSR                 | Caché de lecturas públicas (30).     |
 

@@ -2,6 +2,7 @@
 export const STATIC_PATHS = [
   '/',
   '/nosotros',
+  '/motocicletas',
   '/productos',
   '/servicios',
   '/proyectos',
@@ -27,6 +28,7 @@ const MAX_PAGES = 10;
 export async function detailPaths(apiOrigin: string | null, fetcher: typeof fetch = fetch) {
   if (!apiOrigin) return [];
   const sources = [
+    ['motorcycles', '/motocicletas'],
     ['products', '/productos'],
     ['services', '/servicios'],
     ['gallery', '/proyectos'],

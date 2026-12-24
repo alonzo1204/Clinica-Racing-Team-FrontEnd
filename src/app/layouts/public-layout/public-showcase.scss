@@ -1,0 +1,166 @@
+@use 'abstracts/breakpoints' as bp;
+
+.public {
+  // Product and motorcycle pages: photographs beside the facts that decide an enquiry.
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--crt-space-4);
+
+    @include bp.from-desktop {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-rows: auto 1fr;
+      gap: var(--crt-space-4) var(--crt-space-8);
+    }
+  }
+
+  // Capped on small screens so the name shows above the enquiry bar without scrolling.
+  .detail__media {
+    width: min(100%, 38svh);
+    margin-inline: auto;
+
+    @include bp.from-desktop {
+      width: 100%;
+      grid-row: span 2;
+    }
+  }
+
+  // A motorcycle is wider than tall, so it can take more of a small screen.
+  .detail__media--wide {
+    width: min(100%, 55svh);
+
+    @include bp.from-desktop {
+      width: 100%;
+    }
+  }
+
+  .detail__info .facts {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  }
+
+  .detail__info > * {
+    margin-block: 0 var(--crt-space-3);
+  }
+
+  .detail h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .price--large {
+    display: block;
+    margin-top: var(--crt-space-3);
+    font-size: var(--crt-text-xl);
+  }
+
+  // Within reach of the thumb on phones. Sticky, so it never covers the end of the page.
+  .buy {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    padding-block: var(--crt-space-3);
+    border-top: var(--crt-border-width) solid var(--crt-border);
+    background: var(--crt-carbon-black);
+
+    @include bp.from-desktop {
+      position: static;
+      align-self: start;
+      justify-items: start;
+      border: 0;
+      background: none;
+    }
+  }
+
+  // Toolbar, filter form and pagination of the product and motorcycle lists.
+  app-products,
+  app-motorcycles {
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--crt-space-3);
+      margin-bottom: var(--crt-space-4);
+    }
+
+    .toolbar__filters {
+      @include bp.from-tablet {
+        display: none;
+      }
+    }
+
+    .toolbar__sort {
+      margin-left: auto;
+    }
+
+    label,
+    .field {
+      display: grid;
+      gap: var(--crt-space-1);
+      font-size: var(--crt-text-sm);
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: var(--crt-target-size);
+      padding: var(--crt-space-2) var(--crt-space-3);
+      border: var(--crt-border-width) solid var(--crt-border-strong);
+      border-radius: var(--crt-radius-sm);
+      background: var(--crt-surface-raised);
+      color: var(--crt-text);
+      font: 400 var(--crt-text-md) var(--crt-font-body);
+    }
+
+    .filters {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+      gap: var(--crt-space-3);
+      margin-bottom: var(--crt-space-8);
+      padding: var(--crt-space-4);
+      border: var(--crt-border-width) solid var(--crt-border);
+      border-radius: var(--crt-radius-md);
+
+      &.is-open {
+        display: grid;
+      }
+
+      @include bp.from-tablet {
+        display: grid;
+      }
+    }
+
+    .filters__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--crt-space-2);
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--crt-space-4);
+      margin-block: var(--crt-space-6);
+    }
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--crt-space-3);
+    margin: 0;
+
+    dt {
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

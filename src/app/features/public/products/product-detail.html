@@ -16,43 +16,15 @@
       </ol>
     </nav>
 
-    <div class="product">
-      <div class="gallery">
-        <button
-          type="button"
-          class="gallery__main"
-          [disabled]="!item.images.length"
-          (click)="viewing.set(selected())"
-        >
-          <app-crt-media
-            ratio="1"
-            fit="contain"
-            sizes="(min-width: 64rem) 36rem, 100vw"
-            [image]="picture()"
-            [priority]="true"
-          />
-          <span class="crt-sr-only">Ampliar imagen de {{ item.name }}</span>
-        </button>
-        @if (item.images.length > 1) {
-          <ul class="gallery__thumbs" aria-label="Imágenes del producto">
-            @for (image of item.images; track image.id; let index = $index) {
-              <li>
-                <button
-                  type="button"
-                  [attr.aria-pressed]="index === selected()"
-                  [attr.aria-label]="'Ver imagen ' + (index + 1) + ': ' + image.alt"
-                  (click)="selected.set(index)"
-                >
-                  <app-crt-media ratio="1" fit="contain" sizes="5rem" [image]="image" />
-                </button>
-              </li>
-            }
-          </ul>
-        }
-        <app-crt-lightbox [images]="item.images" [showGrid]="false" [(index)]="viewing" />
-      </div>
+    <div class="detail">
+      <app-media-gallery
+        class="detail__media"
+        label="Imágenes del producto"
+        [images]="item.images"
+        [name]="item.name"
+      />
 
-      <div class="info">
+      <div class="detail__info">
         @if (item.brand) {
           <p class="meta">{{ item.brand }}</p>
         }

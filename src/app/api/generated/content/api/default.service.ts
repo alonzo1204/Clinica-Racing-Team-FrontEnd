@@ -17,6 +17,8 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
+import { PublicBannersGet200Response } from '../model/publicBannersGet200Response';
+// @ts-ignore
 import { PublicCmsKeyGet200Response } from '../model/publicCmsKeyGet200Response';
 // @ts-ignore
 import { PublicGalleryGet200Response } from '../model/publicGalleryGet200Response';
@@ -47,6 +49,111 @@ export class DefaultService extends BaseService {
 
     constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string|string[], @Optional() configuration?: Configuration) {
         super(basePath, configuration);
+    }
+
+    /**
+     * Published banners
+     * @endpoint get /public/banners
+     * @param page 
+     * @param pageSize 
+     * @param q 
+     * @param featured 
+     * @param placement 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public publicBannersGet(page?: number, pageSize?: number, q?: string, featured?: 'true' | 'false', placement?: 'HOME_HERO' | 'HOME_SECONDARY' | 'SERVICES' | 'PRODUCTS' | 'MOTORCYCLES' | 'RAFFLES', observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<PublicBannersGet200Response>;
+    public publicBannersGet(page?: number, pageSize?: number, q?: string, featured?: 'true' | 'false', placement?: 'HOME_HERO' | 'HOME_SECONDARY' | 'SERVICES' | 'PRODUCTS' | 'MOTORCYCLES' | 'RAFFLES', observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<PublicBannersGet200Response>>;
+    public publicBannersGet(page?: number, pageSize?: number, q?: string, featured?: 'true' | 'false', placement?: 'HOME_HERO' | 'HOME_SECONDARY' | 'SERVICES' | 'PRODUCTS' | 'MOTORCYCLES' | 'RAFFLES', observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<PublicBannersGet200Response>>;
+    public publicBannersGet(page?: number, pageSize?: number, q?: string, featured?: 'true' | 'false', placement?: 'HOME_HERO' | 'HOME_SECONDARY' | 'SERVICES' | 'PRODUCTS' | 'MOTORCYCLES' | 'RAFFLES', observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+
+        let localVarQueryParameters = new OpenApiHttpParams(this.encoder);
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'page',
+            <any>page,
+            QueryParamStyle.Form,
+            true,
+        );
+
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'pageSize',
+            <any>pageSize,
+            QueryParamStyle.Form,
+            true,
+        );
+
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'q',
+            <any>q,
+            QueryParamStyle.Form,
+            true,
+        );
+
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'featured',
+            <any>featured,
+            QueryParamStyle.Form,
+            true,
+        );
+
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'placement',
+            <any>placement,
+            QueryParamStyle.Form,
+            true,
+        );
+
+
+        let localVarHeaders = this.defaultHeaders;
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/public/banners`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<PublicBannersGet200Response>('get', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                params: localVarQueryParameters.toHttpParams(),
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
     }
 
     /**
