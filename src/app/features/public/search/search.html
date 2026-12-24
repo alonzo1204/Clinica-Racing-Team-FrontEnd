@@ -1,0 +1,127 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a routerLink="/">Inicio</a></li>
+    <li aria-current="page">Buscar</li>
+  </ol>
+</nav>
+
+<app-crt-section-heading [level]="1" heading="Buscar" />
+
+<!-- A plain GET form: it also works before the page is interactive. -->
+<form
+  class="filters is-open"
+  role="search"
+  aria-label="Buscar en el sitio"
+  action="/buscar"
+  method="get"
+  (submit)="submit($event)"
+>
+  <label>
+    Producto, moto, código o servicio
+    <input type="search" name="q" [attr.maxlength]="maxLength" [value]="term()" />
+  </label>
+  <div class="filters__actions">
+    <button appCrtButton type="submit">Buscar</button>
+  </div>
+</form>
+
+@if (short()) {
+  <p class="notice">Escribe al menos 2 caracteres para buscar.</p>
+} @else {
+  <section aria-labelledby="results-title" [attr.aria-busy]="results.isLoading()">
+    <h2 id="results-title">Resultados para «{{ term() }}»</h2>
+    <app-crt-load-state [resource]="results" />
+    @if (result(); as data) {
+      @if (data.items.length) {
+        <p class="crt-sr-only" role="status">
+          Página {{ page() }}: {{ data.items.length }} resultados.
+        </p>
+        @for (group of groups(); track group.kind) {
+          <section class="band" [attr.data-kind]="group.kind">
+            <h3>{{ group.label }}</h3>
+            @switch (group.kind) {
+              @case ('product') {
+                <ul class="cards">
+                  @for (hit of group.hits; track hit.id) {
+                    <li><app-product-card [product]="product(hit)" /></li>
+                  }
+                </ul>
+                <a routerLink="/productos" [queryParams]="{ q: term() }"
+                  >Buscar en el catálogo de productos</a
+                >
+              }
+              @case ('motorcycle') {
+                <ul class="cards">
+                  @for (hit of group.hits; track hit.id) {
+                    <li><app-motorcycle-card [motorcycle]="motorcycle(hit)" /></li>
+                  }
+                </ul>
+                <a routerLink="/motocicletas" [queryParams]="{ q: term() }"
+                  >Buscar en el showroom</a
+                >
+              }
+              @case ('brand') {
+                <ul>
+                  @for (hit of group.hits; track hit.id) {
+                    <li>
+                      {{ hit.title }}:
+                      <a routerLink="/productos" [queryParams]="{ marca: hit.id }"
+                        >productos<span class="crt-sr-only"> de {{ hit.title }}</span></a
+                      >
+                      ·
+                      <a routerLink="/motocicletas" [queryParams]="{ marca: hit.id }"
+                        >motocicletas<span class="crt-sr-only"> de {{ hit.title }}</span></a
+                      >
+                    </li>
+                  }
+                </ul>
+              }
+              @default {
+                <ul>
+                  @for (hit of group.hits; track hit.id) {
+                    <li>
+                      <a [routerLink]="hit.target.path" [queryParams]="hit.target.query">{{
+                        hit.title
+                      }}</a>
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          </section>
+        }
+      } @else {
+        <app-crt-empty-state [heading]="page() > 1 ? 'No hay más resultados' : 'Sin resultados'">
+          <p>Prueba con otra palabra, una marca o el código del repuesto.</p>
+          <p>
+            <a routerLink="/productos">Ver el catálogo</a> ·
+            <a routerLink="/motocicletas">Ver motocicletas</a>
+          </p>
+        </app-crt-empty-state>
+      }
+      @if (page() > 1 || data.hasNext) {
+        <nav class="pagination" aria-label="Paginación">
+          @if (page() > 1) {
+            <a
+              class="cta cta--secondary"
+              routerLink="/buscar"
+              [queryParams]="pageParams(page() - 1)"
+              rel="prev"
+              >Anterior</a
+            >
+          }
+          <span>Página {{ page() }}</span>
+          @if (data.hasNext) {
+            <a
+              class="cta cta--secondary"
+              routerLink="/buscar"
+              [queryParams]="pageParams(page() + 1)"
+              rel="next"
+              >Siguiente</a
+            >
+          }
+        </nav>
+      }
+    }
+  </section>
+}

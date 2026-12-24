@@ -10,6 +10,8 @@ import { Reveal } from '@shared/ui/reveal';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { NotFound } from '../not-found/not-found';
 import { usePageSeo, usePageStatus } from '../page';
+import { CampaignTerms } from '../parts/campaign-terms';
+import { PriceBlock } from '../parts/price-block';
 import { AvailabilityBadge } from '../parts/availability-badge';
 import { MediaGallery } from '../parts/media-gallery';
 import { MotorcycleCard } from '../parts/motorcycle-card';
@@ -23,7 +25,9 @@ import { motorcycleStructuredData } from './motorcycle-structured-data';
   imports: [
     RouterLink,
     AvailabilityBadge,
+    CampaignTerms,
     CrtLoadState,
+    PriceBlock,
     CrtSectionHeading,
     MediaGallery,
     MotorcycleCard,
@@ -81,6 +85,15 @@ export class MotorcycleDetail {
     const item = this.motorcycle();
     return item && motorcycleEnquiry(this.business.info(), this.siteOrigin, item);
   });
+
+  private checked: string | null = null;
+
+  /** A campaign reached its end: ask once for the price that applies now. */
+  protected recheck(): void {
+    if (this.checked === this.slug()) return;
+    this.checked = this.slug();
+    this.resource.reload();
+  }
 
   constructor() {
     usePageStatus(this.resource);

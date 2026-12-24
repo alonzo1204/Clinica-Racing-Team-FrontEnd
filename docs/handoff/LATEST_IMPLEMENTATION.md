@@ -1,16 +1,15 @@
-# Última implementación: FE-MP-06
+# Última implementación: FE-MP-07
 
-- Rutas: `/motocicletas`, `/motocicletas/:slug`.
-- `MotorcycleApi` con mappers validados; filtros y página en la URL; las peticiones obsoletas se cancelan.
-- `MotorcycleCard`, `TechSheet`, `MediaGallery` (también en productos; sustituye código duplicado).
-- Inicio: destacadas con `MotorcycleCard` desde `/public/home`, sin pedir el inventario. `OfferGrid` eliminado.
-- SSR 200/404/503, canonical, JSON-LD y motos en el sitemap.
-- Cloud: `proxy.conf.mjs` con `CRT_API_ORIGIN` y `npm run cloud:check`.
-- Cabecera: navegación en fila propia entre 64 y 90 rem.
-- Cliente generado en `core`, `content`, `catalog` y `motorcycles`. Contrato `70144c4`. Sin dependencias nuevas.
+- Rutas: `/buscar?q=…&pagina=…` (noindex, datos solo en el navegador) y `/promociones` (SSR, canonical, migas, sitemap).
+- Buscador: panel `<dialog>` con patrón combobox, carga diferida (`@defer`), 300 ms de espera, mínimo 2 caracteres, cancelación, caché de 60 s en memoria, 429 sin reintento.
+- Resultados agrupados por dominio en el orden del backend: productos, motocicletas, servicios, categorías, marcas y modelos.
+- Promociones: `PromotionCard` (inicio y página), `CampaignTerms` en los detalles, `CrtCountdown` (reutilizable en sorteos).
+- `PriceBlock`: un único componente de precio (antes, actual, ahorro, campaña) en tarjetas y detalles.
+- Catálogo: banner `PRODUCTS`; catálogo y showroom enlazan a las promociones.
+- Cliente generado `search`. Sin dependencias nuevas.
 
-Endpoints, filtros y estado de Railway: [API_COMPATIBILITY.md](../contracts/API_COMPATIBILITY.md). Diseño: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md).
+Endpoints y límites del contrato: [API_COMPATIBILITY.md](../contracts/API_COMPATIBILITY.md). Diseño: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md).
 
 ```text
-feat(frontend): implement premium motorcycle marketplace and Railway integration [FE-MP-06]
+feat(frontend): implement smart search and racing promotions [FE-MP-07]
 ```

@@ -22,18 +22,15 @@
         <p class="meta">{{ item.brand }} · {{ item.year }}</p>
         <h1>{{ item.title }}</h1>
         <app-availability-badge [value]="item.availability" />
-        <p class="price price--large">
-          @if (item.price) {
-            @if (item.previousPrice) {
-              <s><span class="crt-sr-only">Antes </span>{{ item.previousPrice }}</s>
-            }
-            {{ item.price }}
-          } @else {
-            Consultar precio
-          }
-        </p>
-        @if (item.promotion) {
-          <p class="meta">{{ item.promotion }}</p>
+        <app-price-block
+          [large]="true"
+          [price]="item.price"
+          [previousPrice]="item.previousPrice"
+          [saving]="item.saving"
+          [promotion]="item.campaign ? null : item.promotion"
+        />
+        @if (item.campaign; as campaign) {
+          <app-campaign-terms [campaign]="campaign" (expired)="recheck()" />
         }
         <p>{{ item.summary }}</p>
         <dl class="facts">

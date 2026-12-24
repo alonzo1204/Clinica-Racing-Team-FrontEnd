@@ -9,6 +9,23 @@
   <p class="lead">Elige, consulta y compra por WhatsApp. Sin registro ni pagos en línea.</p>
 </app-crt-section-heading>
 
+@if (banner(); as promo) {
+  <aside class="band" [attr.aria-label]="promo.title">
+    @if (promo.desktop) {
+      <app-crt-media ratio="21 / 9" sizes="100vw" [image]="promo.desktop" [mobile]="promo.mobile" />
+    }
+    <h2>{{ promo.title }}</h2>
+    @if (promo.subtitle) {
+      <p class="lead">{{ promo.subtitle }}</p>
+    }
+    @if (promo.cta; as cta) {
+      <app-cta [link]="cta" />
+    }
+  </aside>
+}
+
+<p><a routerLink="/promociones">Ver promociones vigentes</a></p>
+
 <div class="toolbar">
   <button
     appCrtButton

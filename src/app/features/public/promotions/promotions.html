@@ -1,0 +1,61 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a routerLink="/">Inicio</a></li>
+    <li aria-current="page">Promociones</li>
+  </ol>
+</nav>
+
+<app-crt-section-heading [level]="1" heading="Promociones">
+  <p class="lead">Campañas que se están aplicando ahora en repuestos y motocicletas.</p>
+</app-crt-section-heading>
+
+<section aria-labelledby="campaigns-title" [attr.aria-busy]="campaigns.isLoading()">
+  <h2 id="campaigns-title" class="crt-sr-only">Campañas vigentes</h2>
+  @if (!result() || campaigns.error()) {
+    <app-crt-load-state [resource]="campaigns" />
+  }
+  @if (result(); as data) {
+    @if (data.items.length) {
+      <ul class="cards" appReveal>
+        @for (item of data.items; track item.id) {
+          <li><app-promotion-card [promotion]="item" (expired)="recheck($event)" /></li>
+        }
+      </ul>
+      <p class="meta">
+        El precio con descuento aparece en cada producto o motocicleta a la que se aplica.
+      </p>
+    } @else {
+      <app-crt-empty-state heading="No hay promociones vigentes">
+        <p>Vuelve pronto o revisa lo que tenemos publicado.</p>
+      </app-crt-empty-state>
+    }
+    @if (page() > 1 || data.hasNext) {
+      <nav class="pagination" aria-label="Paginación">
+        @if (page() > 1) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/promociones"
+            [queryParams]="page() > 2 ? { pagina: page() - 1 } : {}"
+            rel="prev"
+            >Anterior</a
+          >
+        }
+        <span>Página {{ page() }}</span>
+        @if (data.hasNext) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/promociones"
+            [queryParams]="{ pagina: page() + 1 }"
+            rel="next"
+            >Siguiente</a
+          >
+        }
+      </nav>
+    }
+  }
+</section>
+
+<div class="actions">
+  <a class="cta cta--secondary" routerLink="/productos">Ver el catálogo</a>
+  <a class="cta cta--secondary" routerLink="/motocicletas">Ver motocicletas</a>
+</div>

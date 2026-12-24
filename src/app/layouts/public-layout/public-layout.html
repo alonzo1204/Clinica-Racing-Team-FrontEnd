@@ -11,6 +11,19 @@
     />
   </a>
   <div class="layout__tools">
+    <a
+      class="search-toggle"
+      href="/buscar"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      (click)="openSearch($event)"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 5 5" />
+      </svg>
+      <span class="search-toggle__label">Buscar</span>
+    </a>
     <app-experience-controls />
     <button
       #toggle
@@ -36,6 +49,9 @@
     <a routerLink="/account">Mi cuenta</a>
   </nav>
 </header>
+@defer (when searchOpen()) {
+  <app-search-panel [(open)]="searchOpen" />
+}
 <main #content id="content" class="layout__main" tabindex="-1">
   <router-outlet />
 </main>

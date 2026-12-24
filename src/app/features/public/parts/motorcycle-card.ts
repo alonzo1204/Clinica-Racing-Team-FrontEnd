@@ -7,10 +7,11 @@ import { CrtCard } from '@shared/ui/card';
 import { CrtMedia } from '@shared/ui/media';
 import { AvailabilityBadge } from './availability-badge';
 import { CONDITION_LABEL, motorcycleEnquiry } from './motorcycle-enquiry';
+import { PriceBlock } from './price-block';
 
 @Component({
   selector: 'app-motorcycle-card',
-  imports: [RouterLink, AvailabilityBadge, CrtCard, CrtMedia],
+  imports: [RouterLink, AvailabilityBadge, CrtCard, CrtMedia, PriceBlock],
   template: `
     @let item = motorcycle();
     <app-crt-card interactive>
@@ -42,19 +43,12 @@ import { CONDITION_LABEL, motorcycleEnquiry } from './motorcycle-enquiry';
         </ul>
       }
       <app-availability-badge [value]="item.availability" />
-      <p class="price">
-        @if (item.price) {
-          @if (item.previousPrice) {
-            <s><span class="crt-sr-only">Antes </span>{{ item.previousPrice }}</s>
-          }
-          {{ item.price }}
-        } @else {
-          Consultar precio
-        }
-      </p>
-      @if (item.promotion) {
-        <p class="meta">{{ item.promotion }}</p>
-      }
+      <app-price-block
+        [price]="item.price"
+        [previousPrice]="item.previousPrice"
+        [saving]="item.saving"
+        [promotion]="item.promotion"
+      />
       <div class="card-actions">
         <a class="cta" [routerLink]="['/motocicletas', item.slug]"
           >Ver detalle<span class="crt-sr-only"> de {{ item.title }}</span></a

@@ -11,21 +11,34 @@ import {
   sortParam,
   toQueryParams,
 } from '@api/catalog.query';
+import { ContentApi } from '@api/content.api';
 import { CrtButton } from '@shared/ui/button';
 import { CrtEmptyState } from '@shared/ui/empty-state';
 import { CrtLoadState } from '@shared/ui/load-state';
+import { CrtMedia } from '@shared/ui/media';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { usePageSeo, usePageStatus } from '../page';
+import { Cta } from '../parts/cta';
 import { ProductCard } from '../parts/product-card';
 import { LastCatalogView } from './last-view';
 
 @Component({
   selector: 'app-products',
-  imports: [RouterLink, CrtButton, CrtEmptyState, CrtLoadState, CrtSectionHeading, ProductCard],
+  imports: [
+    RouterLink,
+    CrtButton,
+    CrtEmptyState,
+    CrtLoadState,
+    CrtMedia,
+    CrtSectionHeading,
+    Cta,
+    ProductCard,
+  ],
   templateUrl: './products.html',
 })
 export class Products {
   private readonly api = inject(CatalogApi);
+  private readonly content = inject(ContentApi);
   private readonly router = inject(Router);
   private readonly lastView = inject(LastCatalogView);
   private readonly params = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
@@ -50,6 +63,13 @@ export class Products {
   private readonly facetsResource = rxResource({ stream: () => this.api.facets() });
   protected readonly facets = computed(() =>
     this.facetsResource.hasValue() ? this.facetsResource.value() : null,
+  );
+
+  private readonly bannerResource = rxResource({
+    stream: () => this.content.banner('PRODUCTS'),
+  });
+  protected readonly banner = computed(() =>
+    this.bannerResource.hasValue() ? this.bannerResource.value() : null,
   );
 
   /** Category chosen in the form, before the filters are applied. */

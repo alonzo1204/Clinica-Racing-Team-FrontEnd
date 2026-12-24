@@ -71,9 +71,11 @@
     }
   }
 
-  // Toolbar, filter form and pagination of the product and motorcycle lists.
+  // Toolbar, filter form and pagination of the public lists.
   app-products,
-  app-motorcycles {
+  app-motorcycles,
+  app-promotions,
+  app-search {
     .toolbar {
       display: flex;
       flex-wrap: wrap;

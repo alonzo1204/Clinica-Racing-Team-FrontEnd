@@ -37,7 +37,7 @@
 
 <nav class="shortcuts" aria-label="Accesos destacados">
   @for (item of shortcuts(); track item.label) {
-    <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+    <a [routerLink]="item.path">{{ item.label }}</a>
   }
 </nav>
 
@@ -104,20 +104,10 @@
     <app-crt-section-heading heading="Promociones vigentes" />
     <ul class="cards">
       @for (promotion of promotions(); track promotion.id) {
-        <li class="point">
-          <h3>{{ promotion.name }}</h3>
-          @if (promotion.benefit) {
-            <p class="price">{{ promotion.benefit }}</p>
-          }
-          @if (promotion.description) {
-            <p>{{ promotion.description }}</p>
-          }
-          @if (promotion.endsOn) {
-            <p class="meta">Hasta el {{ promotion.endsOn }}</p>
-          }
-        </li>
+        <li><app-promotion-card [promotion]="promotion" (expired)="recheck($event)" /></li>
       }
     </ul>
+    <a class="cta cta--secondary" routerLink="/promociones">Todas las promociones</a>
   </section>
 }
 

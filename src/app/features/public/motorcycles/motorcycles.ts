@@ -75,7 +75,9 @@ export class Motorcycles {
   protected readonly facets = computed(() =>
     this.facetsResource.hasValue() ? this.facetsResource.value() : null,
   );
-  private readonly bannerResource = rxResource({ stream: () => this.content.showroomBanner() });
+  private readonly bannerResource = rxResource({
+    stream: () => this.content.banner('MOTORCYCLES'),
+  });
   protected readonly banner = computed(() =>
     this.bannerResource.hasValue() ? this.bannerResource.value() : null,
   );

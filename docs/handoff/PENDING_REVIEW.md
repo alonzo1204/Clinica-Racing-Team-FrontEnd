@@ -1,5 +1,12 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-07
+
+- Aprobar el botón de búsqueda (solo icono en pantallas angostas) y el diseño de promociones con datos reales.
+- Falta en la API: productos o motos, imagen, slug y banner de cada promoción (no hay detalle ni asociados).
+- La búsqueda no incluye promociones ni sorteos, ni devuelve descripción o total; una marca no dice si vende productos o motos.
+- No hay ubicación de banner para `/promociones`.
+
 ## Bloqueo: Railway responde 502
 
 Revisar en Railway los logs de arranque, variables, base de datos y puerto del dominio (detalle en [API_COMPATIBILITY.md](../contracts/API_COMPATIBILITY.md)). Después: `npm run cloud:check` y revisar contenido, catálogo, motos, imágenes, SSR, caché y WhatsApp con datos reales.

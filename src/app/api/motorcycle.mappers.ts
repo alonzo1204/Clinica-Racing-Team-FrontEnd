@@ -1,5 +1,5 @@
 import { money, prices } from '@shared/util/format';
-import { image } from './content.mappers';
+import { image, toCampaign } from './content.mappers';
 import { ContentImage } from './content.models';
 import { CommercialCard } from './generated/motorcycles/model/commercialCard';
 import { MotorcycleListingPublic } from './generated/motorcycles/model/motorcycleListingPublic';
@@ -179,6 +179,7 @@ export function toMotorcycle(base: string, dto: MotorcycleListingPublic): Motorc
     mileage: measure(mileage, 'km'),
     ...current,
     promotion: text(dto.promotion?.name),
+    campaign: current.previousPrice ? toCampaign(dto.promotion) : null,
     availability: availability(dto.availability),
     image: images[0] ?? null,
     images,

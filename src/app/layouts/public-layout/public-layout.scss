@@ -1,6 +1,49 @@
 @use 'abstracts/breakpoints' as bp;
 
 .public {
+  .search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--crt-space-2);
+    min-width: var(--crt-target-size);
+    min-height: var(--crt-target-size);
+    border: var(--crt-border-width) solid var(--crt-border-strong);
+    border-radius: var(--crt-radius-sm);
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+  }
+
+  // Icon only where the header has one row for everything; the text stays for screen readers.
+  .search-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    @include bp.from-desktop {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+  }
+
+  @include bp.from-desktop {
+    .search-toggle {
+      padding-inline: var(--crt-space-3);
+    }
+  }
+
   .menu-toggle {
     min-height: var(--crt-target-size);
     padding-inline: var(--crt-space-3);

@@ -4,6 +4,7 @@ export const STATIC_PATHS = [
   '/nosotros',
   '/motocicletas',
   '/productos',
+  '/promociones',
   '/servicios',
   '/proyectos',
   '/galeria',

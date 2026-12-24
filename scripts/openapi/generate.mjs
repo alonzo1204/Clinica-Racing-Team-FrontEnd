@@ -34,6 +34,7 @@ const DOMAINS = {
   ],
   catalog: ['/public/products'],
   motorcycles: ['/public/motorcycles'],
+  search: ['/public/search'],
 };
 
 const java = spawnSync('java', ['-version']);

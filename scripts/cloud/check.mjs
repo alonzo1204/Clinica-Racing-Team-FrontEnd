@@ -49,5 +49,8 @@ for (const resource of ['products', 'motorcycles']) {
   image ??= item.images?.[0]?.mediaId;
 }
 await get('/public/motorcycles/brands');
+await get('/public/promotions?pageSize=1');
+// Two characters: the backend never records demand for a term this short.
+await get('/public/search?q=zz&pageSize=1');
 if (image) await get(`/public/media/${image}/thumbnail`);
 process.exit(failures ? 1 : 0);

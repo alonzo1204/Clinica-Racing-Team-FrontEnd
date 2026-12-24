@@ -4,11 +4,16 @@ import { BASE_PATH as CATALOG_BASE_PATH } from './generated/catalog/variables';
 import { BASE_PATH as CONTENT_BASE_PATH } from './generated/content/variables';
 import { BASE_PATH as CORE_BASE_PATH } from './generated/core/variables';
 import { BASE_PATH as MOTORCYCLES_BASE_PATH } from './generated/motorcycles/variables';
+import { BASE_PATH as SEARCH_BASE_PATH } from './generated/search/variables';
 
 /** Each generated client has its own token: all of them follow the configured API address. */
 export const provideApiBasePaths = () =>
   makeEnvironmentProviders(
-    [CORE_BASE_PATH, CONTENT_BASE_PATH, CATALOG_BASE_PATH, MOTORCYCLES_BASE_PATH].map(
-      (provide) => ({ provide, useFactory: () => inject(API_BASE_URL) }),
-    ),
+    [
+      CORE_BASE_PATH,
+      CONTENT_BASE_PATH,
+      CATALOG_BASE_PATH,
+      MOTORCYCLES_BASE_PATH,
+      SEARCH_BASE_PATH,
+    ].map((provide) => ({ provide, useFactory: () => inject(API_BASE_URL) })),
   );

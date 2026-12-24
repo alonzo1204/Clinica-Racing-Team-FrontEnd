@@ -96,6 +96,13 @@ const product = (n, changes = {}) => ({
   whatsappUrl: null,
   ...changes,
 });
+const campaign = {
+  id: id(8),
+  name: 'Campaña de prueba',
+  description: 'Descripción ficticia de la campaña.',
+  startsAt: '2020-01-01T00:00:00Z',
+  endsAt: '2099-01-01T00:00:00Z',
+};
 const products = [
   product(1),
   product(2, {
@@ -105,7 +112,8 @@ const products = [
     effectivePrice: null,
     images: [media(9, 'primary', 'Foto perdida')],
   }),
-  ...Array.from({ length: 12 }, (_, i) => product(i + 3)),
+  product(3, { effectivePrice: '80.00', saving: '20.00', promotion: campaign }),
+  ...Array.from({ length: 11 }, (_, i) => product(i + 4)),
 ];
 const definition = {
   key: 'material',
@@ -142,6 +150,27 @@ function productList(query) {
   );
   return { page: 1, pageSize: size, items: found.slice(start, start + size) };
 }
+
+const hit = (kind, item, changes = {}) => ({
+  ...card(item),
+  kind,
+  title: item.name ?? item.title,
+  ...changes,
+});
+const search = () => [
+  hit('product', products[0]),
+  hit('motorcycle', motorcycles[0]),
+  hit(
+    'service',
+    { ...products[0], id: id(1), slug: service.slug, name: service.name },
+    {
+      code: null,
+      price: null,
+      effectivePrice: null,
+      mediaId: null,
+    },
+  ),
+];
 
 /** Returns `false` when the path is not a public read. */
 export function publicContent(res, path, send, query = new URLSearchParams()) {
@@ -183,7 +212,12 @@ export function publicContent(res, path, send, query = new URLSearchParams()) {
     '/public/gallery': page([project]),
     '/public/gallery/proyecto-de-prueba': project,
     '/public/cms/ABOUT_US': about,
-    '/public/promotions': page([]),
+    '/public/promotions': page([
+      { ...campaign, discountType: 'PERCENTAGE', value: '20.00', currency: null },
+    ]),
+    '/public/products/producto-de-prueba-3': products[2],
+    '/public/products/producto-de-prueba-3/related': { items: [] },
+    '/public/search': page(search()),
   }[path];
   return data ? send(res, 200, data) : send(res, 404);
 }

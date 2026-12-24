@@ -1,0 +1,112 @@
+@use 'abstracts/breakpoints' as bp;
+
+// The whole screen on phones: the field stays at the top, clear of the keyboard.
+dialog {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--crt-space-4);
+  border: 0;
+  border-top: var(--crt-accent-width) solid var(--crt-accent);
+  background: var(--crt-surface-raised);
+  color: var(--crt-text);
+  overscroll-behavior: contain;
+
+  @include bp.from-tablet {
+    width: min(calc(100% - 2rem), 40rem);
+    height: fit-content;
+    max-height: 80vh;
+    margin: 10vh auto auto;
+    border-radius: var(--crt-radius-md);
+    box-shadow: var(--crt-shadow-2);
+  }
+
+  &[open] {
+    animation: crt-fade var(--crt-duration-fast) var(--crt-ease-out);
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 65%);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--crt-target-size);
+  margin-top: var(--crt-space-3);
+  padding: var(--crt-space-2) var(--crt-space-3);
+  border: var(--crt-border-width) solid var(--crt-border-strong);
+  border-radius: var(--crt-radius-sm);
+  background: transparent;
+  color: inherit;
+  // Below 16px iOS zooms the page on focus.
+  font: 400 max(1rem, var(--crt-text-md)) var(--crt-font-body);
+}
+
+.status,
+.group,
+.detail {
+  color: var(--crt-text-muted);
+  font-size: var(--crt-text-sm);
+}
+
+.group {
+  margin: var(--crt-space-3) 0 var(--crt-space-1);
+  font-family: var(--crt-font-display);
+  text-transform: uppercase;
+}
+
+[role='option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--crt-space-3);
+  min-height: var(--crt-target-size);
+  padding: var(--crt-space-2);
+  border-left: var(--crt-accent-width) solid transparent;
+  color: inherit;
+  text-decoration: none;
+  animation: crt-fade var(--crt-duration-fast) var(--crt-ease-out);
+
+  &:hover,
+  &[aria-selected='true'] {
+    border-left-color: var(--crt-accent);
+    background: color-mix(in srgb, currentColor var(--crt-state-hover), transparent);
+  }
+}
+
+app-crt-media {
+  flex: 0 0 3.5rem;
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.all {
+  display: flex;
+  align-items: center;
+  min-height: var(--crt-target-size);
+  margin-top: var(--crt-space-3);
+  color: inherit;
+  overflow-wrap: anywhere;
+}

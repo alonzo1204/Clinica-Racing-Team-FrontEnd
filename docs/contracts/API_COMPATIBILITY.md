@@ -2,7 +2,7 @@
 
 | Dato              | Valor                                                                                     |
 | ----------------- | ----------------------------------------------------------------------------------------- |
-| Commit consultado | `70144c475a55d10e6a302ae6f30d310c0303596c` (`main`, sin cambios en FE-MP-06)              |
+| Commit consultado | `70144c475a55d10e6a302ae6f30d310c0303596c` (`main`, sin cambios en FE-MP-07)              |
 | OpenAPI / API     | 3.1.0 / 0.1.0                                                                             |
 | Base path         | `/api/v1`                                                                                 |
 | Tamaño            | 221 rutas                                                                                 |
@@ -44,6 +44,22 @@ En FE-MP-05 se adoptó `70144c4`: añade `/health/automation` y campos administr
 ## Consumido
 
 `/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). Catálogo: `/public/products`, `/public/products/{slug}`, `/public/products/{slug}/related`, `/public/products/brands` y `/public/products/categories`. Motocicletas: `/public/motorcycles`, `/public/motorcycles/{slug}`, `/public/motorcycles/{slug}/related`, `/public/motorcycles/{brands,models,segments}` y `/public/banners` (placement `MOTORCYCLES`). El filtro de generación incluye además `logout-all`, sin uso. Los filtros por dominio están en `scripts/openapi/generate.mjs`.
+
+FE-MP-07 añade `/public/search`, `/public/promotions` paginado y `/public/banners` (placement `PRODUCTS`).
+
+## Búsqueda y promociones: soporte del contrato
+
+| Capacidad       | Soporte                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Búsqueda global | `q` (2 a 80), `page`, `pageSize`; ordenada por relevancia, **sin total** ni filtro por dominio                    |
+| Dominios        | producto, motocicleta, servicio, categoría, marca y modelo. No: promociones ni sorteos                            |
+| Cada resultado  | título, slug, código; precio, ahorro, campaña, disponibilidad e imagen solo en productos y motos; sin descripción |
+| Sugerencias     | Solo marcas y modelos; sin uso                                                                                    |
+| Promociones     | nombre, descripción, fechas, tipo, valor y moneda. Sin slug, imagen ni elementos asociados                        |
+| Vigencia        | El backend solo lista campañas publicadas, en fecha y aplicadas a algo visible                                    |
+| Banners         | Sin ubicación para promociones; el backend oculta el banner de una campaña no vigente                             |
+
+Leído del código de `70144c4`: una búsqueda sin resultados se registra como demanda solo si todas sus palabras están en un vocabulario fijo. El límite global por IP también cuenta el autocompletado.
 
 ## Catálogo: soporte del contrato
 

@@ -11,7 +11,7 @@ Cada etapa es un macroprompt implementado con Claude Code (Sonnet u Opus según 
 | FE-MP-04 | Public Website & CMS                 | Implementado, en revisión             |
 | FE-MP-05 | Product Catalog                      | Implementado, en revisión             |
 | FE-MP-06 | Motorcycle Marketplace               | Implementado, en revisión             |
-| FE-MP-07 | Search & Promotions                  | Pendiente                             |
+| FE-MP-07 | Search & Promotions                  | Implementado, en revisión             |
 | FE-MP-08 | Admin Content & Catalog              | Pendiente                             |
 | FE-MP-09 | Customer Portal & Verification       | Pendiente (incluye ingreso social)    |
 | FE-MP-10 | Public Raffles                       | Pendiente                             |

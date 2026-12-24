@@ -10,6 +10,8 @@ import { CrtLoadState } from '@shared/ui/load-state';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { NotFound } from '../not-found/not-found';
 import { usePageSeo, usePageStatus } from '../page';
+import { CampaignTerms } from '../parts/campaign-terms';
+import { PriceBlock } from '../parts/price-block';
 import { CompatibilityList } from '../parts/compatibility-list';
 import { MediaGallery } from '../parts/media-gallery';
 import { ProductCard } from '../parts/product-card';
@@ -24,7 +26,9 @@ import { productStructuredData } from './product-structured-data';
     CompatibilityList,
     MediaGallery,
     CrtBadge,
+    CampaignTerms,
     CrtLoadState,
+    PriceBlock,
     CrtSectionHeading,
     NotFound,
     ProductCard,
@@ -80,6 +84,15 @@ export class ProductDetail {
     const product = this.product();
     return product && productEnquiry(this.business.info(), this.siteOrigin, product);
   });
+
+  private checked: string | null = null;
+
+  /** A campaign reached its end: ask once for the price that applies now. */
+  protected recheck(): void {
+    if (this.checked === this.slug()) return;
+    this.checked = this.slug();
+    this.resource.reload();
+  }
 
   constructor() {
     usePageStatus(this.resource);

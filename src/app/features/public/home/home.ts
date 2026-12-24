@@ -17,6 +17,7 @@ import { Cta } from '../parts/cta';
 import { MotorcycleCard } from '../parts/motorcycle-card';
 import { ProductCard } from '../parts/product-card';
 import { ProjectCard } from '../parts/project-card';
+import { PromotionCard } from '../parts/promotion-card';
 import { SectionBlock } from '../parts/section-block';
 import { ServiceCard } from '../parts/service-card';
 
@@ -37,6 +38,7 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
     MotorcycleCard,
     ProductCard,
     ProjectCard,
+    PromotionCard,
     SectionBlock,
     ServiceCard,
   ],
@@ -50,11 +52,13 @@ export class Home {
   /** The hero never waits for these: it renders with what is already known. */
   protected readonly content = rxResource({ stream: () => this.api.home() });
   private readonly campaigns = rxResource({ stream: () => this.api.promotions() });
+  /** Campaigns already checked again, so a skewed clock cannot cause a request loop. */
+  private readonly checked = new Set<string>();
 
   protected readonly home = computed(() => (this.content.hasValue() ? this.content.value() : null));
   protected readonly info = computed(() => this.home()?.info ?? this.business.info());
   protected readonly promotions = computed(() =>
-    this.campaigns.hasValue() ? this.campaigns.value() : [],
+    this.campaigns.hasValue() ? this.campaigns.value().items : [],
   );
   protected readonly banner = computed(
     () => this.home()?.banners.find((item) => item.placement === 'HOME_HERO') ?? null,
@@ -117,9 +121,7 @@ export class Home {
     { label: 'Proyectos', path: '/proyectos' },
     { label: 'Productos', path: '/productos' },
     { label: 'Motocicletas', path: '/motocicletas' },
-    ...(this.promotions().length
-      ? [{ label: 'Promociones', path: '/', fragment: 'promociones' }]
-      : []),
+    ...(this.promotions().length ? [{ label: 'Promociones', path: '/promociones' }] : []),
     { label: 'Contacto', path: '/contacto' },
   ]);
   protected readonly empty = computed(() => {
@@ -134,6 +136,12 @@ export class Home {
       !this.promotions().length
     );
   });
+
+  protected recheck(id: string): void {
+    if (this.checked.has(id)) return;
+    this.checked.add(id);
+    this.campaigns.reload();
+  }
 
   constructor() {
     usePageSeo(() => ({

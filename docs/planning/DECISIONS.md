@@ -70,6 +70,15 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - **12 productos por página**, sin contador de resultados porque la API no lo publica.
 - **Atributos sin definición en la categoría no se muestran.**
 
+## FE-MP-07 (2026-12-24), propuestas para revisión
+
+- **Autocompletado con `/public/search`**: `/public/search/suggestions` solo trae marcas y modelos.
+- **Panel con `<dialog>` nativo** y `@defer`, sin CDK; el botón es un enlace a `/buscar` si no hay JavaScript.
+- **`/buscar` consulta solo en el navegador**: los buscadores no gastan el límite de peticiones.
+- **Sin detalle de promoción** ni productos asociados: el contrato no los publica.
+- **La cuenta regresiva no decide vigencia**: al llegar a cero vuelve a preguntar a la API una vez.
+- **El porcentaje de ahorro es informativo**; importe y precio final son los del backend.
+
 ## FE-MP-06 (2026-12-24), propuestas para revisión
 
 - **Railway como backend cloud de referencia** (confirmado por el propietario), configurado solo con `CRT_API_ORIGIN`; sin URL de la nube en el build.

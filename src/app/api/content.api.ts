@@ -15,7 +15,15 @@ import {
   toSection,
   toService,
 } from './content.mappers';
-import { BusinessInfo, HomeContent, Project, Section, Service } from './content.models';
+import {
+  Banner,
+  BusinessInfo,
+  HomeContent,
+  Project,
+  PromotionPage,
+  Section,
+  Service,
+} from './content.models';
 import { DefaultService } from './generated/content/api/default.service';
 
 export type SectionKey =
@@ -111,17 +119,21 @@ export class ContentApi {
     );
   }
 
-  /** Hero photo of the showroom, if one was published. */
-  showroomBanner() {
+  /** First published banner of a page, if there is one. */
+  banner(placement: 'MOTORCYCLES' | 'PRODUCTS'): Observable<Banner | null> {
     return this.api
-      .publicBannersGet(1, 1, undefined, undefined, 'MOTORCYCLES', 'body', false, this.options())
+      .publicBannersGet(1, 1, undefined, undefined, placement, 'body', false, this.options())
       .pipe(map(({ data }) => mapAll(data.items, (dto) => toBanner(this.base, dto))[0] ?? null));
   }
 
-  promotions() {
-    return this.api
-      .publicPromotionsGet(1, 6, 'body', false, this.options())
-      .pipe(map(({ data }) => mapAll(data.items, toPromotion)));
+  /** Campaigns the backend is applying right now. */
+  promotions(page = 1, pageSize = 6): Observable<PromotionPage> {
+    return this.api.publicPromotionsGet(page, pageSize, 'body', false, this.options()).pipe(
+      map(({ data }) => ({
+        items: mapAll(data.items, toPromotion),
+        hasNext: data.items.length === pageSize,
+      })),
+    );
   }
 
   /** A slow backend must not hold the server rendered response. */

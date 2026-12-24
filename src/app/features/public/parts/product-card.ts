@@ -6,11 +6,12 @@ import { BusinessInfoStore } from '@core/content/business-info';
 import { CrtBadge } from '@shared/ui/badge';
 import { CrtCard } from '@shared/ui/card';
 import { CrtMedia } from '@shared/ui/media';
+import { PriceBlock } from './price-block';
 import { productEnquiry } from './product-enquiry';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, CrtBadge, CrtCard, CrtMedia],
+  imports: [RouterLink, CrtBadge, CrtCard, CrtMedia, PriceBlock],
   template: `
     @let item = product();
     <app-crt-card interactive>
@@ -24,19 +25,12 @@ import { productEnquiry } from './product-enquiry';
       <app-crt-badge [tone]="item.available ? 'success' : 'danger'">{{
         item.available ? 'Disponible' : 'Agotado'
       }}</app-crt-badge>
-      <p class="price">
-        @if (item.price) {
-          @if (item.previousPrice) {
-            <s><span class="crt-sr-only">Antes </span>{{ item.previousPrice }}</s>
-          }
-          {{ item.price }}
-        } @else {
-          Consultar precio
-        }
-      </p>
-      @if (item.promotion) {
-        <p class="meta">{{ item.promotion }}</p>
-      }
+      <app-price-block
+        [price]="item.price"
+        [previousPrice]="item.previousPrice"
+        [saving]="item.saving"
+        [promotion]="item.promotion"
+      />
       <div class="card-actions">
         <a class="cta" [routerLink]="['/productos', item.slug]"
           >Ver detalle<span class="crt-sr-only"> de {{ item.name }}</span></a

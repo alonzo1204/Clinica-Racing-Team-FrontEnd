@@ -6,7 +6,7 @@
 src/app/core/        config, http, auth, experience (preferencias, movimiento, sonido)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
-src/app/api/         adaptadores por dominio y generated/{core,content,catalog,motorcycles} (no editar)
+src/app/api/         adaptadores por dominio y generated/{core,content,catalog,motorcycles,search} (no editar)
 src/app/shared/      components (login, unavailable) y ui (biblioteca CRT)
 src/app/dev/         showcase, excluido de producción
 src/testing/         utilidades de pruebas
@@ -67,6 +67,10 @@ Páginas en `features/public/motorcycles` con `MotorcycleApi` y el cliente `moto
 - Marcas, modelos y segmentos salen solo de unidades publicadas (máximo 100).
 - Hero: banner `MOTORCYCLES` de `/public/banners`; sin banner, encabezado propio.
 - SSR 200/404/503, canonical, JSON-LD (`Motorcycle`, `Offer` solo con precio, `BreadcrumbList`) y hasta 1000 motos en el sitemap.
+
+## Búsqueda y promociones
+
+`SearchApi` (cliente `search`) alimenta el panel de `features/public/search`, diferido desde la cabecera, y la página `/buscar`. `search.mappers` decide el destino de cada resultado y agrupa sin reordenar. `features/public/promotions` usa `ContentApi.promotions`. Para reutilizar: `CrtCountdown` (`shared/ui`), `PriceBlock`, `PromotionCard` y `CampaignTerms` (`features/public/parts`).
 
 ## Acceso a la API
 

@@ -1,0 +1,105 @@
+<dialog #dialog aria-labelledby="search-title" (close)="close()">
+  <div class="head">
+    <h2 id="search-title">Buscar</h2>
+    <button appCrtButton variant="secondary" type="button" (click)="close()">Cerrar</button>
+  </div>
+  <label for="search-input" class="crt-sr-only">Buscar productos, motos y servicios</label>
+  <input
+    #field
+    id="search-input"
+    type="search"
+    role="combobox"
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="search"
+    aria-autocomplete="list"
+    aria-controls="search-options"
+    [attr.aria-expanded]="count() > 0"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.maxlength]="maxLength"
+    placeholder="Producto, moto, código o servicio"
+    [value]="value()"
+    (input)="type(field.value)"
+    (keydown)="keydown($event)"
+  />
+
+  <p class="status" role="status">
+    @switch (status()) {
+      @case ('idle') {
+        Escribe al menos 2 caracteres.
+      }
+      @case ('loading') {
+        Buscando…
+      }
+      @case ('done') {
+        @if (count()) {
+          {{ count() }} sugerencias. Usa las flechas para recorrerlas.
+        } @else {
+          Sin resultados para «{{ term() }}».
+        }
+      }
+    }
+  </p>
+  @if (message()) {
+    <div class="failure">
+      <p role="alert">{{ message() }}</p>
+      <button appCrtButton type="button" (click)="retry()">Reintentar</button>
+    </div>
+  }
+
+  <div id="search-options" class="options" role="listbox" aria-label="Sugerencias">
+    @for (group of groups(); track group.kind) {
+      <div role="group" [attr.aria-label]="group.label">
+        <p class="group" aria-hidden="true">{{ group.label }}</p>
+        @for (hit of group.hits; track hit.id) {
+          <a
+            role="option"
+            tabindex="-1"
+            [id]="optionId(hit)"
+            [attr.aria-selected]="optionId(hit) === activeId()"
+            [routerLink]="hit.target.path"
+            [queryParams]="hit.target.query"
+            (click)="close()"
+          >
+            @if (hit.image) {
+              <app-crt-media
+                fit="contain"
+                ratio="1 / 1"
+                sizes="3.5rem"
+                [image]="{
+                  id: hit.image.id,
+                  url: hit.image.url,
+                  srcset: hit.image.srcset,
+                  alt: '',
+                }"
+              />
+            }
+            <span class="text">
+              <span class="title">{{ hit.title }}</span>
+              @if (hit.kind === 'product' || hit.kind === 'motorcycle') {
+                <span class="detail">
+                  @if (hit.code) {
+                    {{ hit.code }} ·
+                  }
+                  {{ hit.price ?? 'Consultar precio' }}
+                  @if (hit.previousPrice) {
+                    <s><span class="crt-sr-only">Antes </span>{{ hit.previousPrice }}</s>
+                  }
+                  @if (hit.promotion) {
+                    · {{ hit.promotion }}
+                  }
+                </span>
+              }
+            </span>
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+  @if (term().length >= 2) {
+    <a class="all" routerLink="/buscar" [queryParams]="{ q: term() }" (click)="close()"
+      >Ver todos los resultados de «{{ term() }}»</a
+    >
+  }
+</dialog>

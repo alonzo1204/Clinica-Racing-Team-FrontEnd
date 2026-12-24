@@ -20,6 +20,12 @@ app.use(['/account', '/admin'], (_req, res, next) => {
   next();
 });
 
+/** Internal search results must not be indexed, whatever the term. */
+app.use('/buscar', (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
+  next();
+});
+
 /** Built from configuration, so they precede the static copy in public/. */
 app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(robotsTxt(originFrom(process.env['PUBLIC_SITE_ORIGIN'])));

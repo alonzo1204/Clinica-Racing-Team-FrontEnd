@@ -1,8 +1,9 @@
-import { money, longDate } from '@shared/util/format';
+import { money, longDate, prices } from '@shared/util/format';
 import { httpsUrl, isInternalPath, phoneDigits } from '@shared/util/links';
 import {
   Banner,
   BusinessInfo,
+  Campaign,
   ContentImage,
   Link,
   Offer,
@@ -219,8 +220,6 @@ export function toBanner(base: string, dto: BannerPublic): Banner | null {
 export function toOffer(base: string, dto: CommercialCard): Offer | null {
   const title = text(dto.title);
   if (!title || (dto.kind !== 'product' && dto.kind !== 'motorcycle')) return null;
-  const price = money(dto.price, dto.currency);
-  const effective = money(dto.effectivePrice, dto.currency);
   return {
     id: String(dto.id),
     slug: text(dto.slug),
@@ -228,16 +227,28 @@ export function toOffer(base: string, dto: CommercialCard): Offer | null {
     kind: dto.kind,
     available: dto.availability === 'AVAILABLE',
     title,
-    price: effective ?? price,
-    previousPrice: effective && price && effective !== price ? price : null,
+    ...prices(dto),
     promotion: text(dto.promotion?.name),
     image: image(base, dto.mediaId, title),
   };
 }
 
+export function toCampaign(
+  dto: { name?: unknown; description?: unknown; endsAt?: unknown } | null | undefined,
+): Campaign | null {
+  const name = text(dto?.name);
+  const endsAt = instant(dto?.endsAt);
+  return name && endsAt ? { name, description: text(dto?.description), endsAt } : null;
+}
+
+const instant = (value: unknown) =>
+  typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null;
+
 export function toPromotion(dto: PromotionDto): Promotion | null {
   const name = text(dto.name);
-  if (!name) return null;
+  const endsAt = instant(dto.endsAt);
+  // A campaign without a real end date cannot be shown as current.
+  if (!name || !endsAt) return null;
   const amount = money(dto.value, dto.currency);
   const percentage = /^\d+(\.\d+)?$/.test(dto.value) ? Number(dto.value) : null;
   return {
@@ -250,7 +261,8 @@ export function toPromotion(dto: PromotionDto): Promotion | null {
           ? null
           : `${percentage}% de descuento`
         : amount && `${amount} de descuento`,
-    endsOn: longDate(dto.endsAt),
+    startsOn: longDate(dto.startsAt),
+    endsAt,
   };
 }
 

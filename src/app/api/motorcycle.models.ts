@@ -1,4 +1,4 @@
-import { ContentImage, SeoFields } from './content.models';
+import { Campaign, ContentImage, SeoFields } from './content.models';
 
 export type MotorcycleAvailability = 'AVAILABLE' | 'SOLD' | 'UNAVAILABLE';
 
@@ -19,6 +19,7 @@ export interface MotorcycleSummary {
   /** `null`: the price is given on request. */
   readonly price: string | null;
   readonly previousPrice: string | null;
+  readonly saving: string | null;
   readonly promotion: string | null;
   readonly availability: MotorcycleAvailability;
   readonly image: ContentImage | null;
@@ -53,6 +54,7 @@ export interface Motorcycle extends MotorcycleSummary {
     readonly color: string | null;
   };
   readonly seo: SeoFields;
+  readonly campaign: Campaign | null;
 }
 
 export interface MotorcycleModel {

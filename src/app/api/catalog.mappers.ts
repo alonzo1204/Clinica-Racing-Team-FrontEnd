@@ -8,7 +8,7 @@ import {
   ProductIdentifier,
   ProductSummary,
 } from './catalog.models';
-import { image, mapAll } from './content.mappers';
+import { image, mapAll, toCampaign } from './content.mappers';
 import { ContentImage } from './content.models';
 import { BrandPublic } from './generated/catalog/model/brandPublic';
 import { CategoryPublic } from './generated/catalog/model/categoryPublic';
@@ -52,6 +52,7 @@ export function toProduct(base: string, dto: ProductPublic): Product | null {
     categoryId: text(dto.category?.id),
     ...current,
     promotion: text(dto.promotion?.name),
+    campaign: current.previousPrice ? toCampaign(dto.promotion) : null,
     available: dto.availability === 'AVAILABLE',
     image: images[0] ?? null,
     images,

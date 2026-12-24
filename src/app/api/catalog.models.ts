@@ -1,4 +1,4 @@
-import { ContentImage, SeoFields } from './content.models';
+import { Campaign, ContentImage, SeoFields } from './content.models';
 
 /** What a product card shows. Published values only; `null` means "not published". */
 export interface ProductSummary {
@@ -12,6 +12,7 @@ export interface ProductSummary {
   /** `null`: the price is given on request. */
   readonly price: string | null;
   readonly previousPrice: string | null;
+  readonly saving: string | null;
   readonly promotion: string | null;
   readonly available: boolean;
   readonly image: ContentImage | null;
@@ -45,6 +46,7 @@ export interface Product extends ProductSummary {
   /** Current price as published (`"120.00"`) for structured data. */
   readonly offer: { readonly amount: string; readonly currency: string } | null;
   readonly seo: SeoFields;
+  readonly campaign: Campaign | null;
 }
 
 export interface AttributeDefinition {

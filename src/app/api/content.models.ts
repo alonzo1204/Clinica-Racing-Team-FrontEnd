@@ -96,6 +96,7 @@ export interface Offer {
   readonly title: string;
   readonly price: string | null;
   readonly previousPrice: string | null;
+  readonly saving: string | null;
   readonly promotion: string | null;
   readonly image: ContentImage | null;
 }
@@ -105,7 +106,21 @@ export interface Promotion {
   readonly name: string;
   readonly description: string | null;
   readonly benefit: string | null;
-  readonly endsOn: string | null;
+  readonly startsOn: string | null;
+  /** ISO instant published by the backend. */
+  readonly endsAt: string;
+}
+
+/** Campaign applied to one product or motorcycle. */
+export interface Campaign {
+  readonly name: string;
+  readonly description: string | null;
+  readonly endsAt: string;
+}
+
+export interface PromotionPage {
+  readonly items: readonly Promotion[];
+  readonly hasNext: boolean;
 }
 
 export interface HomeContent {
