@@ -5,6 +5,7 @@ export const STATIC_PATHS = [
   '/motocicletas',
   '/productos',
   '/promociones',
+  '/sorteos',
   '/servicios',
   '/proyectos',
   '/galeria',
@@ -30,6 +31,7 @@ export async function detailPaths(apiOrigin: string | null, fetcher: typeof fetc
   if (!apiOrigin) return [];
   const sources = [
     ['motorcycles', '/motocicletas'],
+    ['raffles', '/sorteos'],
     ['products', '/productos'],
     ['services', '/servicios'],
     ['gallery', '/proyectos'],

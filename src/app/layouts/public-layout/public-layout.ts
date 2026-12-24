@@ -45,6 +45,7 @@ export class PublicLayout {
     { label: 'Inicio', path: '/' },
     { label: 'Motocicletas', path: '/motocicletas' },
     { label: 'Productos', path: '/productos' },
+    { label: 'Sorteos', path: '/sorteos' },
     { label: 'Promociones', path: '/promociones' },
     { label: 'Servicios', path: '/servicios' },
     { label: 'Proyectos', path: '/proyectos' },

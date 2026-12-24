@@ -1,0 +1,151 @@
+<app-crt-load-state [resource]="resource" />
+
+@if (raffle(); as item) {
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a routerLink="/">Inicio</a></li>
+      <li><a routerLink="/sorteos">Sorteos</a></li>
+      <li aria-current="page">{{ item.name }}</li>
+    </ol>
+  </nav>
+
+  <article class="crt-fade-in">
+    <app-crt-section-heading [level]="1" [heading]="item.name">
+      <p class="lead">{{ item.summary }}</p>
+    </app-crt-section-heading>
+
+    <div class="hero">
+      <app-crt-media
+        [image]="item.images[0] ?? null"
+        [priority]="true"
+        sizes="(min-width: 64rem) 40rem, 100vw"
+      />
+      <div class="facts">
+        <p>
+          <app-crt-badge [tone]="item.state === 'OPEN' ? 'success' : 'neutral'">
+            {{ view()?.state }}
+          </app-crt-badge>
+        </p>
+        @if (item.price) {
+          <p class="price">{{ item.price }} <span class="meta">por boleto</span></p>
+        }
+        <app-raffle-timing [raffle]="item" (expired)="recheck()" />
+
+        <!-- Online purchase does not exist yet: no button pretends otherwise. -->
+        @if (item.eligible) {
+          <p>La compra de boletos en línea aún no está disponible.</p>
+          @if (view()?.enquiry; as url) {
+            <a class="cta" [href]="url" target="_blank" rel="noopener noreferrer"
+              >Consultar por WhatsApp</a
+            >
+          }
+        } @else if (item.state !== 'COMPLETED') {
+          <p>En este momento no se admiten participaciones.</p>
+        }
+      </div>
+    </div>
+
+    @if (winners().length) {
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Resultados publicados</h2>
+        <ul class="results">
+          @for (winner of winners(); track $index) {
+            <li>
+              <strong>Premio {{ winner.prize }}{{ winner.name ? ': ' + winner.name : '' }}</strong>
+              <span class="ticket">Número ganador {{ winner.ticket }}</span>
+              @if (winner.drawnOn) {
+                <span class="meta">Registrado el {{ winner.drawnOn }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    } @else if (item.state === 'COMPLETED' && !results.isLoading()) {
+      <p role="status">Los resultados aún no están publicados.</p>
+    }
+
+    <h2>Sobre el sorteo</h2>
+    <p class="prose">{{ item.description }}</p>
+
+    @if (prizeList().length) {
+      <section aria-labelledby="prizes-title">
+        <h2 id="prizes-title">Premios</h2>
+        <ol class="cards">
+          @for (prize of prizeList(); track prize.id) {
+            <li>
+              @if (prize.images[0]; as picture) {
+                <app-crt-media [image]="picture" />
+              }
+              <h3>{{ prize.position }}. {{ prize.name }}</h3>
+              <p>{{ prize.description }}</p>
+              @if (prize.referenceValue) {
+                <p class="meta">Valor referencial: {{ prize.referenceValue }}</p>
+              }
+              @if (prize.deliveryConditions) {
+                <p class="meta">Entrega: {{ prize.deliveryConditions }}</p>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    @if (item.images.length > 1) {
+      <h2>Galería</h2>
+      <app-crt-lightbox [images]="item.images" [(index)]="viewing" />
+    }
+
+    <h2>Fechas y datos</h2>
+    <dl>
+      <dt>Inicio de venta</dt>
+      <dd>{{ view()?.opens }}</dd>
+      <dt>Cierre de venta</dt>
+      <dd>{{ view()?.closes }}</dd>
+      <dt>Sorteo</dt>
+      <dd>{{ view()?.draw }}</dd>
+      @if (item.capacity) {
+        <dt>Boletos del sorteo</dt>
+        <dd>{{ item.capacity }}</dd>
+      }
+      <dt>Cómo se define el ganador</dt>
+      <dd>
+        {{
+          item.winnerMode === 'EXTERNAL_RESULT'
+            ? 'A partir de un resultado externo que el organizador registra.'
+            : 'Mediante un sorteo interno del organizador.'
+        }}
+      </dd>
+      <dt>Organiza</dt>
+      <dd>{{ view()?.organizer }}</dd>
+    </dl>
+    @if (item.streamUrl) {
+      <p>
+        <a [href]="item.streamUrl" target="_blank" rel="noopener noreferrer"
+          >Ver la transmisión<span class="crt-sr-only"> (se abre en otra pestaña)</span></a
+        >
+      </p>
+    }
+
+    @if (legal(); as terms) {
+      <details>
+        <summary>{{ terms.title }}</summary>
+        <p class="meta">
+          Versión {{ terms.version }}
+          @if (terms.publishedOn) {
+            · publicada el {{ terms.publishedOn }}
+          }
+        </p>
+        @for (section of terms.sections; track $index) {
+          <h3>{{ section.heading }}</h3>
+          <p class="prose">{{ section.body }}</p>
+        }
+      </details>
+    }
+
+    <div class="actions">
+      <a class="cta cta--secondary" routerLink="/sorteos">Todos los sorteos</a>
+    </div>
+  </article>
+} @else if (missing()) {
+  <app-not-found />
+}

@@ -172,6 +172,87 @@ const search = () => [
   ),
 ];
 
+const day = 86_400_000;
+const raffle = (n, slug, name, state, changes = {}) => ({
+  id: `00000000-0000-4000-8000-${String(300 + n).padStart(12, '0')}`,
+  slug,
+  name,
+  state,
+  effectiveState: state,
+  eligible: state === 'OPEN',
+  publishAt: new Date(Date.now() - 10 * day).toISOString(),
+  opensAt: new Date(Date.now() - 5 * day).toISOString(),
+  closesAt: new Date(Date.now() + 5 * day).toISOString(),
+  drawAt: new Date(Date.now() + 6 * day).toISOString(),
+  timeZone: 'America/Lima',
+  currentTermsId: null,
+  code: `SORTEO-${n}`,
+  summary: 'Resumen ficticio del sorteo.',
+  description: 'Descripción ficticia del sorteo.',
+  featured: n === 1,
+  unitPrice: '10.00',
+  currency: 'PEN',
+  capacity: 500,
+  winnerMode: 'INTERNAL_DRAW',
+  images: [media(1, 'primary', 'Premio de prueba')],
+  seo: {},
+  streamUrl: null,
+  ...changes,
+});
+const raffles = () => [
+  raffle(1, 'sorteo-de-prueba', 'Sorteo de prueba', 'OPEN'),
+  raffle(2, 'sorteo-finalizado', 'Sorteo finalizado', 'COMPLETED', {
+    winnerMode: 'EXTERNAL_RESULT',
+  }),
+];
+
+function raffleData(path, query) {
+  const now = new Date().toISOString();
+  if (path === '/public/raffles') {
+    const items = raffles()
+      .filter((item) => !query.get('state') || item.effectiveState === query.get('state'))
+      .filter((item) => query.get('featured') !== 'true' || item.featured);
+    return { serverTime: now, ...page(items) };
+  }
+  const [, slug, section] = path.match(/^\/public\/raffles\/([a-z0-9-]+)(?:\/(\w+))?$/) ?? [];
+  const found = raffles().find((item) => item.slug === slug);
+  if (!found) return undefined;
+  if (!section) return { serverTime: now, ...found };
+  if (section === 'prizes') {
+    return page([
+      {
+        id: found.id,
+        position: 1,
+        name: 'Moto de premio ficticia',
+        description: 'Premio ficticio.',
+        deliveryConditions: 'Recojo en el taller de prueba.',
+        referenceValue: '1000.00',
+        currency: 'PEN',
+        images: [],
+      },
+    ]);
+  }
+  if (section === 'terms') {
+    return {
+      id: found.id,
+      version: 2,
+      title: 'Bases de prueba',
+      content: [{ heading: 'Participación', body: 'Texto legal ficticio.' }],
+      contentHash: 'a'.repeat(64),
+      publishedAt: now,
+    };
+  }
+  if (section === 'results') {
+    return {
+      items:
+        found.effectiveState === 'COMPLETED'
+          ? [{ prize: 1, ticket: '000123', drawnAt: now, participant: 'NO-DEBE-VERSE' }]
+          : [],
+    };
+  }
+  return undefined;
+}
+
 /** Returns `false` when the path is not a public read. */
 export function publicContent(res, path, send, query = new URLSearchParams()) {
   const file = path.match(/^\/public\/media\/([^/]+)\/(thumbnail|medium|large)$/);
@@ -181,6 +262,8 @@ export function publicContent(res, path, send, query = new URLSearchParams()) {
     res.writeHead(200, { 'Content-Type': 'image/webp' });
     return res.end(picture);
   }
+  const raffle = path.startsWith('/public/raffles') ? raffleData(path, query) : undefined;
+  if (raffle) return send(res, 200, raffle);
   const data = {
     '/public/settings': settings,
     '/public/home': {

@@ -155,6 +155,10 @@ Todas bajo `/customer`. Sin endpoints OAuth ni edición de perfil.
 | `POST /auth/verification/request` | Sí     | `SMS_OTP` solo para propósitos `PHONE_*` |
 | `POST /auth/verification/confirm` | Sí     | Los `*_CHANGE` revocan las sesiones      |
 
+## Sorteos públicos (FE-MP-10)
+
+`GET /public/raffles`, `/{slug}`, `/{slug}/prizes`, `/{slug}/terms`, `/{slug}/results`. El listado filtra por `SCHEDULED`, `OPEN`, `PAUSED` y `SALES_CLOSED`. No publica disponibilidad ni modo de asignación.
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

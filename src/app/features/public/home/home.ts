@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ProductSummary } from '@api/catalog.models';
 import { ContentApi } from '@api/content.api';
+import { RaffleApi } from '@api/raffle.api';
 import { MotorcycleSummary } from '@api/motorcycle.models';
 import { BusinessInfoStore } from '@core/content/business-info';
 import { AnimatedLogo } from '@shared/ui/animated-logo';
@@ -18,6 +19,7 @@ import { MotorcycleCard } from '../parts/motorcycle-card';
 import { ProductCard } from '../parts/product-card';
 import { ProjectCard } from '../parts/project-card';
 import { PromotionCard } from '../parts/promotion-card';
+import { RaffleCard } from '../parts/raffle-card';
 import { SectionBlock } from '../parts/section-block';
 import { ServiceCard } from '../parts/service-card';
 
@@ -39,6 +41,7 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
     ProductCard,
     ProjectCard,
     PromotionCard,
+    RaffleCard,
     SectionBlock,
     ServiceCard,
   ],
@@ -48,6 +51,14 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
 export class Home {
   private readonly api = inject(ContentApi);
   private readonly business = inject(BusinessInfoStore);
+  private readonly raffleApi = inject(RaffleApi);
+  /** Only raffles the backend marks as featured; a failure just hides the block. */
+  private readonly featured = rxResource({
+    stream: () => this.raffleApi.list({ featured: true, pageSize: 3 }),
+  });
+  protected readonly raffles = computed(() =>
+    this.featured.hasValue() ? this.featured.value().items : [],
+  );
 
   /** The hero never waits for these: it renders with what is already known. */
   protected readonly content = rxResource({ stream: () => this.api.home() });
@@ -133,7 +144,8 @@ export class Home {
       !home.sections.length &&
       !home.offers.length &&
       !this.secondary().length &&
-      !this.promotions().length
+      !this.promotions().length &&
+      !this.raffles().length
     );
   });
 

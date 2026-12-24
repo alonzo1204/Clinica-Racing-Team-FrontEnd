@@ -15,6 +15,7 @@ describe('home page', () => {
   async function answer(home: unknown) {
     (await next('/public/home')).flush(ok(home));
     (await next('/public/promotions?page=1&pageSize=6')).flush(ok({ items: [] }));
+    (await next('/public/raffles?page=1&pageSize=3&featured=true')).flush(ok({ items: [] }));
     (await next('/public/settings')).flush(ok(emptyHome.settings));
     await settle();
   }
@@ -49,6 +50,7 @@ describe('home page', () => {
     const fixture = await render();
     fail(await next('/public/home'), 500);
     (await next('/public/promotions?page=1&pageSize=6')).flush(ok({ items: [] }));
+    (await next('/public/raffles?page=1&pageSize=3&featured=true')).flush(ok({ items: [] }));
     (await next('/public/settings')).flush(ok(emptyHome.settings));
     await settle();
     await fixture.whenStable();

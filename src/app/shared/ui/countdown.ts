@@ -34,7 +34,7 @@ export function remainingLabel(ms: number): string {
   selector: 'app-crt-countdown',
   template: `
     @if (endsOn(); as date) {
-      <span class="date">Termina el {{ date }}</span>
+      <span class="date">{{ heading() }} {{ date }}</span>
       @if (left(); as ms) {
         @if (ms > 0) {
           <span class="left" role="timer">Quedan {{ label() }}</span>
@@ -66,6 +66,8 @@ export function remainingLabel(ms: number): string {
 export class CrtCountdown {
   /** ISO 8601 instant with its offset. */
   readonly endsAt = input.required<string>();
+  /** What happens at that instant. */
+  readonly heading = input('Termina el');
   /** Once per end instant. */
   readonly expired = output();
 

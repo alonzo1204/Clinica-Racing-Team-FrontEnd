@@ -14,7 +14,7 @@ Cada etapa es un macroprompt implementado con Claude Code (Sonnet u Opus según 
 | FE-MP-07 | Search & Promotions                  | Implementado, en revisión             |
 | FE-MP-08 | Admin Content & Catalog              | Implementado, en revisión             |
 | FE-MP-09 | Customer Portal & Verification       | Implementado; social bloqueado        |
-| FE-MP-10 | Public Raffles                       | Pendiente                             |
+| FE-MP-10 | Public Raffles                       | Implementado, en revisión             |
 | FE-MP-11 | Raffle Checkout                      | Pendiente                             |
 | FE-MP-12 | Private Tickets & Purchases          | Pendiente                             |
 | FE-MP-13 | Admin Raffle Management              | Pendiente                             |

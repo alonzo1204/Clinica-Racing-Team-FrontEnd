@@ -23,6 +23,13 @@ const DOMAINS = {
     '/customer/auth/logout',
     '/customer/profile',
   ],
+  raffles: [
+    '/public/raffles',
+    '/public/raffles/{slug}',
+    '/public/raffles/{slug}/prizes',
+    '/public/raffles/{slug}/terms',
+    '/public/raffles/{slug}/results',
+  ],
   account: [
     '/customer/auth/register',
     '/customer/auth/activate',

@@ -99,6 +99,18 @@
   </section>
 }
 
+@if (raffles().length) {
+  <section class="band" appReveal>
+    <app-crt-section-heading heading="Sorteos destacados" />
+    <ul class="cards">
+      @for (raffle of raffles(); track raffle.id) {
+        <li><app-raffle-card [raffle]="raffle" /></li>
+      }
+    </ul>
+    <a class="cta cta--secondary" routerLink="/sorteos">Todos los sorteos</a>
+  </section>
+}
+
 @if (promotions().length) {
   <section id="promociones" class="band" appReveal>
     <app-crt-section-heading heading="Promociones vigentes" />

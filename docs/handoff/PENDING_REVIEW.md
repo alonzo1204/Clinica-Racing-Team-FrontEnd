@@ -1,5 +1,12 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-10
+
+- Aprobar el diseño con premios y fotos reales.
+- Falta en la API: boletos vendidos o disponibles, modo de asignación, método y evidencia del sorteo, filtro de finalizados, total de resultados, banner y búsqueda de sorteos.
+- El total de boletos (`capacity`) se muestra: confirmar que es público a propósito.
+- Las bases se muestran como las publica el organizador; no se añade ningún texto legal.
+
 ## Revisar de FE-MP-09
 
 - **Ingreso social (Google, Facebook, Apple): bloqueado**, el backend no tiene endpoints OAuth. No hay botones.

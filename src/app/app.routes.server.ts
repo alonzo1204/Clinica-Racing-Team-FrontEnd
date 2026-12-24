@@ -13,6 +13,8 @@ export const PUBLIC_PAGES = [
   'motocicletas',
   'motocicletas/:slug',
   'promociones',
+  'sorteos',
+  'sorteos/:slug',
   'buscar',
   'galeria',
   'contacto',

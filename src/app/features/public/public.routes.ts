@@ -45,6 +45,11 @@ export const PUBLIC_ROUTES: Routes = [
         path: 'promociones',
         loadComponent: () => import('./promotions/promotions').then((m) => m.Promotions),
       },
+      { path: 'sorteos', loadComponent: () => import('./raffles/raffles').then((m) => m.Raffles) },
+      {
+        path: 'sorteos/:slug',
+        loadComponent: () => import('./raffles/raffle-detail').then((m) => m.RaffleDetail),
+      },
       { path: 'buscar', loadComponent: () => import('./search/search').then((m) => m.Search) },
       { path: 'galeria', loadComponent: () => import('./gallery/gallery').then((m) => m.Gallery) },
       { path: 'contacto', loadComponent: () => import('./contact/contact').then((m) => m.Contact) },
