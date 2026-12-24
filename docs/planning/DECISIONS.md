@@ -100,3 +100,4 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - Sin botones de ingreso social mientras el backend no lo soporte.
 - Las llamadas con sesión de la cuenta renuevan el token antes y no reintentan ante 401, porque 401 también significa código erróneo.
 - Cliente generado `account` aparte para no crecer el bundle inicial.
+- `.gitleaksignore` solo admite huellas de falsos positivos revisados, sin desactivar reglas.

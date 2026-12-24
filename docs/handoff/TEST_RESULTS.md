@@ -20,6 +20,10 @@ El fallo era de la prueba (escribía antes de que cargara `/account/registro`).
 
 Sin backend real: registro, envío de códigos, SMS, cookies y revocación **no están probados**.
 
+## CI
+
+El primer CI de FE-MP-09 (`cf5a3fb`) falló en `secrets`: falso positivo de gitleaks sobre una contraseña inventada de `e2e/account.spec.ts`. Se ignora solo esa huella en `.gitleaksignore`. Análisis local con gitleaks 8.30.1: sin hallazgos.
+
 ## Bundle
 
 Inicial 389.53 kB (antes 389.36); transferencia 102.99 kB. Presupuestos sin cambios.

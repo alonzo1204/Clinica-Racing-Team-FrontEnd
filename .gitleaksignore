@@ -1,0 +1,2 @@
+# False positive: made-up password typed into the e2e stub (FE-MP-09). One entry per finding.
+cf5a3fb5d6780cdf8959f7f7671f398b66e58317:e2e/account.spec.ts:generic-api-key:59
