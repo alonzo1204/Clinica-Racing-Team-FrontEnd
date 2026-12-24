@@ -8,4 +8,4 @@ Compra como cliente o invitado, pago manual con comprobante, estados del servido
 
 Siguiente: nada automático. FE-MP-12 espera al propietario.
 
-[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md) · [Ejecución](AUTONOMOUS_RUN.md)
+[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md) · [Informe de la ejecución](AUTONOMOUS_RUN_REPORT.md)
