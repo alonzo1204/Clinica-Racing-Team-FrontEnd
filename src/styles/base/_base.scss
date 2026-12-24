@@ -1,0 +1,77 @@
+@use 'abstracts/breakpoints' as bp;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--crt-font-body);
+  line-height: 1.5;
+  background: var(--crt-carbon-black);
+}
+
+h1 {
+  font-family: var(--crt-font-display);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--crt-performance-green);
+  outline-offset: 2px;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--crt-surface);
+  color: var(--crt-text);
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  gap: var(--crt-space-4);
+  padding: var(--crt-space-2) var(--crt-space-4);
+  background: var(--crt-header);
+  color: var(--crt-ice-white);
+  border-bottom: 3px solid var(--crt-racing-red);
+}
+
+.layout__brand img {
+  display: block;
+  height: auto;
+}
+
+.layout__main {
+  flex: 1;
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding: var(--crt-space-4);
+
+  @include bp.from-tablet {
+    padding: var(--crt-space-8);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--crt-space-2);
+  top: -5rem;
+  padding: var(--crt-space-2) var(--crt-space-4);
+  background: var(--crt-ice-white);
+  color: var(--crt-carbon-black);
+  z-index: 1;
+
+  &:focus {
+    top: var(--crt-space-2);
+  }
+}

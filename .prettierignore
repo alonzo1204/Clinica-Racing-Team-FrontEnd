@@ -1,0 +1,9 @@
+dist
+.angular
+coverage
+playwright-report
+test-results
+package-lock.json
+src/app/api/generated
+docs/contracts/openapi.json
+branding-source

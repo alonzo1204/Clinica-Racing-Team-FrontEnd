@@ -134,3 +134,18 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Angular
+.angular/
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local branding drop folder (originals are versioned in docs/branding)
+branding-source/
+
+# Generated API client (npm run api:generate)
+src/app/api/generated/

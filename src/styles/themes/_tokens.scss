@@ -1,0 +1,37 @@
+// Preliminary CRT tokens. See docs/architecture/DESIGN_SYSTEM.md before changing.
+:root {
+  --crt-racing-red: #ed0712;
+  --crt-performance-green: #009b39;
+  --crt-carbon-black: #101114;
+  --crt-graphite: #202329;
+  --crt-titanium-silver: #a6adb7;
+  --crt-ice-white: #f5f5f7;
+
+  --crt-font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --crt-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --crt-space-1: 0.25rem;
+  --crt-space-2: 0.5rem;
+  --crt-space-4: 1rem;
+  --crt-space-6: 1.5rem;
+  --crt-space-8: 2rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --crt-surface: var(--crt-carbon-black);
+  --crt-surface-raised: var(--crt-graphite);
+  --crt-text: var(--crt-ice-white);
+  --crt-text-muted: var(--crt-titanium-silver);
+  --crt-header: var(--crt-carbon-black);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --crt-surface: var(--crt-ice-white);
+  --crt-surface-raised: #fff;
+  --crt-text: var(--crt-carbon-black);
+  --crt-text-muted: #4a505a;
+  // The official wordmark is white, so the header stays dark.
+  --crt-header: var(--crt-carbon-black);
+}
