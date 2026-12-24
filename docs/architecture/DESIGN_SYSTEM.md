@@ -27,6 +27,10 @@ Tipografías: Barlow Condensed (títulos) e Inter (texto), aún no autohospedada
 
 Obligatorio además: foco visible, enlace para saltar al contenido, teclado completo, objetivos táctiles de 24px o más.
 
+## Angular Material
+
+Tema en `themes/_material.scss`, sobrescrito con los tokens CRT. Las etiquetas enfocadas y los botones de texto usan el color de texto, no rojo.
+
 ## Logo
 
 - Original: `docs/branding/logo-oficial.png` (1920×1080, transparente). No editar.
@@ -34,4 +38,6 @@ Obligatorio además: foco visible, enlace para saltar al contenido, teclado comp
 - El texto "CLINICA RACING TEAM" es blanco: **solo sobre fondo oscuro**.
 - Los tonos del archivo no coinciden exactamente con los tokens.
 
-Pendiente del propietario: SVG/AI oficial (necesario para animarlo sin redibujar), variante para fondo claro, isotipo legible para favicon y valores de color corporativos.
+El propietario dispone del original AI, aún no entregado. No vectorizar el PNG.
+
+Pendiente del propietario: entregar el AI o exportar SVG (necesario para animarlo sin redibujar), variante para fondo claro, isotipo legible para favicon y valores de color corporativos.

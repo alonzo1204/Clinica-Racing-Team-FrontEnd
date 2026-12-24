@@ -52,7 +52,10 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npm run api:generate
-      - run: npx tsc -p tsconfig.api.json
+      - name: Versioned client matches the contract
+        run: |
+          git status --porcelain -- src/app/api/generated
+          test -z "$(git status --porcelain -- src/app/api/generated)"
 
   secrets:
     runs-on: ubuntu-latest

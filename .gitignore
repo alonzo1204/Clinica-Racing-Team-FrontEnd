@@ -146,6 +146,3 @@ playwright/.cache/
 
 # Local branding drop folder (originals are versioned in docs/branding)
 branding-source/
-
-# Generated API client (npm run api:generate)
-src/app/api/generated/

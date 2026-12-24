@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { CustomerSession } from '@core/auth/customer-session';
+import { SessionBar } from '../session-bar';
 
 @Component({
   selector: 'app-customer-layout',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, SessionBar],
   host: { class: 'layout', 'data-theme': 'dark' },
   template: `
     <a class="skip-link" href="#content" (click)="$event.preventDefault(); content.focus()"
@@ -19,10 +21,13 @@ import { RouterLink, RouterOutlet } from '@angular/router';
         />
       </a>
       <span class="layout__area">Mi cuenta</span>
+      <app-session-bar area="/account" [session]="session" />
     </header>
     <main #content id="content" class="layout__main" tabindex="-1">
       <router-outlet />
     </main>
   `,
 })
-export class CustomerLayout {}
+export class CustomerLayout {
+  protected readonly session = inject(CustomerSession);
+}

@@ -1,14 +1,15 @@
-# Última implementación: FE-MP-01
+# Última implementación: FE-MP-02
 
-- Angular 22.3.4 (CLI/build/SSR 22.3.2), Material/CDK 22.3.5, TypeScript 6.0.3 strict + strictTemplates, Vitest 5.1.2, Playwright 1.66.1, ESLint 10.17.0 (angular-eslint 22.9.0), Prettier 3.10.3.
-- Áreas `/`, `/account`, `/admin` con lazy loading; home prerender, privadas CSR, 404 SSR.
-- `API_BASE_URL`, entornos, proxy de desarrollo, aliases, presupuestos.
-- Tokens y temas base; logo web derivado del PNG oficial.
-- Snapshot OpenAPI, validación y generación de cliente reproducible.
-- CI (`quality`, `api-client`, `secrets`) y documentación.
+- Cliente generado filtrado por ruta, versionado, con adaptadores `AdminAuthApi`, `CustomerAuthApi`, `PublicApi`.
+- Interceptores de errores, autenticación y resiliencia.
+- `AdminSession` y `CustomerSession` (refresh single-flight, Web Locks entre pestañas), guards y `permissionGuard`.
+- Pantallas de login, acceso denegado, sesión expirada y servicio no disponible (Material + tokens CRT).
+- Gateway de prueba para E2E y prueba de integración real opcional.
 
-Commit sugerido:
+Detalle: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md). Sin dependencias nuevas.
+
+Incluye además la política de entrega automática por Git. Commit:
 
 ```text
-feat(frontend): initialize Angular foundation and immersive experience architecture [FE-MP-01]
+feat(frontend): implement typed API client and secure authentication [FE-MP-02]
 ```

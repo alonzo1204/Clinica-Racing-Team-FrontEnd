@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
+import { customerAuthGuard, customerGuestGuard } from '@core/auth/guards';
 
-// Scaffolding only: no authentication, guards or data until FE-MP-02.
 export const CUSTOMER_ROUTES: Routes = [
   {
     path: '',
@@ -9,8 +9,21 @@ export const CUSTOMER_ROUTES: Routes = [
     children: [
       {
         path: '',
+        pathMatch: 'full',
         title: 'Mi cuenta · CRT',
+        canActivate: [customerAuthGuard],
         loadComponent: () => import('./account-home/account-home').then((m) => m.AccountHome),
+      },
+      {
+        path: 'login',
+        title: 'Ingresar · CRT',
+        canActivate: [customerGuestGuard],
+        loadComponent: () => import('./login/login').then((m) => m.CustomerLogin),
+      },
+      {
+        path: 'unavailable',
+        title: 'Servicio no disponible · CRT',
+        loadComponent: () => import('./unavailable/unavailable').then((m) => m.CustomerUnavailable),
       },
       { path: '**', redirectTo: '' },
     ],

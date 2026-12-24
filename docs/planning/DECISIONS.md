@@ -13,8 +13,20 @@
 - **LF en todo el repositorio** (`.gitattributes`) para que la huella del contrato y Prettier coincidan en Windows y CI.
 - **Secretos:** gitleaks en CI, sobre todo el historial.
 
+## FE-MP-02 (2026-12-24), propuestas para revisión
+
+- **Cliente generado versionado.** El equipo de desarrollo no tiene Java, así que no se puede garantizar generarlo en cada entorno. El job `api-client` del CI lo regenera y falla si difiere.
+- **Generación filtrada por ruta** (`openapi-generator.config.yaml`) y poda de modelos sin uso. El contrato no se modifica.
+- **Servicio y store unificados** en `AuthSession`, para no duplicar la lógica de concurrencia entre áreas.
+- **Web Locks + BroadcastChannel** entre pestañas, sin compartir tokens.
+- **Mutaciones sin repetición** tras 401.
+- **Aviso de presupuesto inicial de 350 a 400 kB** (error sigue en 500): HTTP y sesiones están en la raíz porque el interceptor es global. Inicial actual 353 kB (93 kB transferidos).
+
+## Entrega por Git (2026-12-24, instrucción del propietario)
+
+Cada FE-MP termina con commit y push automáticos, desde FE-MP-02. Sustituye la regla anterior de entrega manual. Condiciones en [CLAUDE.md](../../CLAUDE.md).
+
 ## Abiertas
 
 - Hosting, dominio y proxy inverso.
 - URL absoluta de API para peticiones hechas desde SSR (FE-MP-02/04).
-- Versionado del cliente generado (FE-MP-02).

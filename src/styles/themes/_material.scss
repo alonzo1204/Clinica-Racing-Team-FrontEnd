@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$red-palette,
+        theme-type: color-scheme,
+      ),
+      typography: 'Inter, system-ui, sans-serif',
+      density: 0,
+    )
+  );
+}
+
+// CRT tokens over Material's system tokens. White on Racing Red is 4.5:1.
+.layout {
+  --mat-sys-primary: var(--crt-racing-red);
+  --mat-sys-on-primary: #fff;
+  --mat-sys-surface: var(--crt-surface);
+  --mat-sys-on-surface: var(--crt-text);
+  --mat-sys-on-surface-variant: var(--crt-text-muted);
+
+  // Red small text fails contrast on dark surfaces: labels and text buttons use the text color.
+  --mat-form-field-outlined-focus-label-text-color: var(--crt-text);
+  --mat-button-text-label-text-color: var(--crt-text);
+  --mat-button-outlined-label-text-color: var(--crt-ice-white);
+}

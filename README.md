@@ -2,7 +2,7 @@
 
 Sitio público, portal de clientes y panel administrativo de Clínica Racing Team (Angular 22, SSR híbrido).
 
-Estado: **base técnica (FE-MP-01)**. Todavía no hay funcionalidades comerciales.
+Estado: **API y autenticación (FE-MP-02)**. Accesos en `/admin/login` y `/account/login`. Todavía no hay funcionalidades comerciales.
 
 ## Requisitos
 
@@ -26,8 +26,20 @@ En PowerShell: `$env:NG_ALLOWED_HOSTS='localhost'; $env:PORT='4000'; npm run ser
 npm run check                  # typecheck, lint, formato, unit, contrato, build
 npx playwright install chromium   # una sola vez
 npm run e2e                    # requiere build previo
-npm run api:generate           # cliente OpenAPI (no versionado)
+npm run api:generate           # regenera el cliente OpenAPI (versionado; requiere Java)
 ```
+
+## Integración local con el backend
+
+1. Arrancar el backend (puerto 3000) con `CORS_ORIGINS=http://localhost:4200`.
+2. `npm start` y abrir `http://localhost:4200/admin/login`. El proxy reenvía `/api` en el mismo origen, así que las cookies `__Host-` funcionan en `localhost` sin HTTPS (verificado en Chromium).
+3. Prueba opcional con cuentas de prueba propias:
+
+```bash
+CRT_ADMIN_EMAIL=... CRT_ADMIN_PASSWORD=... npm run e2e:integration
+```
+
+También admite `CRT_CUSTOMER_EMAIL` y `CRT_CUSTOMER_PASSWORD`. Para abrir la app desde otro equipo o nombre de host hace falta HTTPS y añadir ese origen a `CORS_ORIGINS`.
 
 ## Configuración
 
@@ -43,5 +55,6 @@ npm run api:generate           # cliente OpenAPI (no versionado)
 
 ## Revisión y protección de ramas (propuesta, no configurada en GitHub)
 
-- Una rama por etapa (`feat/fe-mp-XX`), pull request hacia `main`, revisión externa de cada commit.
+- Cada etapa termina con commit y push automáticos (política en [CLAUDE.md](CLAUDE.md)) y revisión externa del commit.
+- Mientras `main` no esté protegida se publica en `main`. Si se protege: rama `feat/fe-mp-XX` y pull request.
 - En `main`: exigir PR, checks `quality`, `api-client` y `secrets`, rama actualizada, sin force push ni borrado.

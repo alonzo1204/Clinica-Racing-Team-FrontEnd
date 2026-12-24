@@ -1,0 +1,52 @@
+<h1>{{ heading() }}</h1>
+
+@if (expired) {
+  <p class="notice" role="status">Tu sesión expiró. Ingresa nuevamente.</p>
+}
+
+<!-- Always in the DOM so screen readers announce updates. -->
+<p #alert class="error" role="alert" tabindex="-1">{{ error() }}</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <mat-form-field appearance="outline">
+    <mat-label>Correo electrónico</mat-label>
+    <input
+      #email
+      matInput
+      type="email"
+      name="username"
+      autocomplete="username"
+      formControlName="email"
+      required
+    />
+    <mat-error>Ingresa un correo válido.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Contraseña</mat-label>
+    <input
+      #password
+      matInput
+      [type]="showPassword() ? 'text' : 'password'"
+      name="password"
+      autocomplete="current-password"
+      formControlName="password"
+      required
+    />
+    <button
+      matSuffix
+      matButton
+      type="button"
+      aria-label="Mostrar contraseña"
+      [attr.aria-pressed]="showPassword()"
+      (click)="showPassword.set(!showPassword())"
+    >
+      {{ showPassword() ? 'Ocultar' : 'Ver' }}
+    </button>
+    <mat-error>Ingresa tu contraseña.</mat-error>
+  </mat-form-field>
+
+  <button matButton="filled" type="submit" [disabled]="loading()" disabledInteractive>
+    {{ loading() ? 'Ingresando…' : 'Ingresar' }}
+  </button>
+</form>

@@ -1,0 +1,12 @@
+# Only the operations the app consumes. The contract itself is never edited.
+# Each entry is a path filter; add the paths a new stage needs.
+openapiNormalizer:
+  FILTER: 'path:/health|/admin/auth/login|/admin/auth/refresh|/admin/auth/me|/admin/auth/logout|/customer/auth/login|/customer/auth/refresh|/customer/auth/logout|/customer/profile'
+globalProperties:
+  apis: ''
+  models: ''
+  supportingFiles: ''
+additionalProperties:
+  ngVersion: '22.0.0'
+  providedIn: root
+  stringEnums: false

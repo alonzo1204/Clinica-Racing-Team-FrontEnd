@@ -1,24 +1,42 @@
-import { expect, test } from '@playwright/test';
+import { expect, Page, test } from '@playwright/test';
 
-const areas = [
-  { path: '/', heading: 'Clínica Racing Team' },
-  { path: '/account', heading: 'Mi cuenta' },
-  { path: '/admin', heading: 'Administración' },
-];
+function collectErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    // Chromium logs every 401 as a console error; the anonymous refresh is expected.
+    if (message.type() === 'error' && !message.text().includes('401')) errors.push(message.text());
+  });
+  return errors;
+}
 
-for (const { path, heading } of areas) {
-  test(`${path} renders without page errors`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
-    });
+test('/ renders without page errors and without session requests', async ({ page }) => {
+  const errors = collectErrors(page);
+  const apiCalls: string[] = [];
+  page.on('request', (r) => r.url().includes('/api/') && apiCalls.push(r.url()));
 
-    const response = await page.goto(path);
+  const response = await page.goto('/');
 
-    expect(response?.status()).toBe(200);
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clínica Racing Team');
+  await page.waitForLoadState('networkidle');
+  expect(apiCalls).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+for (const { path, heading } of [
+  { path: '/account', heading: 'Ingresa a tu cuenta' },
+  { path: '/admin', heading: 'Acceso administrativo' },
+]) {
+  test(`${path} redirects to an accessible login`, async ({ page }) => {
+    const errors = collectErrors(page);
+
+    await page.goto(path);
+
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    await expect(page).toHaveURL(`${path}/login?returnUrl=${encodeURIComponent(path)}`);
     await expect(page.getByRole('img', { name: /Clínica Racing Team/ })).toBeVisible();
+    await expect(page.getByLabel('Correo electrónico')).toBeFocused();
     expect(errors).toEqual([]);
   });
 }
@@ -29,12 +47,15 @@ test('public home is prerendered', async ({ request }) => {
   expect(html).toContain('Sitio en construcción');
 });
 
-for (const path of ['/account', '/admin']) {
-  test(`${path} is client rendered and not indexable`, async ({ request }) => {
+for (const path of ['/account', '/account/login', '/admin', '/admin/login']) {
+  test(`${path} is client rendered, not indexable and carries no session`, async ({ request }) => {
     const response = await request.get(path);
+    const html = await response.text();
 
     expect(response.headers()['x-robots-tag']).toContain('noindex');
-    expect(await response.text()).not.toContain('<h1');
+    expect(html).not.toContain('<h1');
+    expect(html).not.toContain('accessToken');
+    expect(html).not.toContain('ng-state');
   });
 }
 

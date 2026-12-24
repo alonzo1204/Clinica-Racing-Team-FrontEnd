@@ -1,7 +1,0 @@
-/* Type checks the generated API client, which nothing imports yet. */
-{
-  "extends": "./tsconfig.app.json",
-  "compilerOptions": { "noEmit": true },
-  "include": ["src/app/api/generated/**/*.ts"],
-  "exclude": []
-}

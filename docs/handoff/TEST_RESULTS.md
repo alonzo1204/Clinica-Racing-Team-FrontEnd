@@ -1,17 +1,17 @@
-# Pruebas: FE-MP-01 (2026-12-24, Windows 11, Node 24.19.0, npm 11.17.0)
+# Pruebas: FE-MP-02 (2026-12-24, Windows 11, Node 24.19.0)
 
-| Verificación                                   | Resultado                                                       |
-| ---------------------------------------------- | --------------------------------------------------------------- |
-| `npm run typecheck`                            | OK                                                              |
-| `npm run lint`                                 | OK                                                              |
-| `npm run format:check`                         | OK                                                              |
-| `npm test`                                     | 11/11 (2 archivos)                                              |
-| `npm run api:validate`                         | OpenAPI 3.1.0 válido, 208 rutas, 0 avisos                       |
-| `npm run build`                                | OK, inicial 273.29 kB (74.64 kB transferidos), 1 ruta prerender |
-| `npm run e2e` (Chromium)                       | 7/7                                                             |
-| `npm audit`                                    | 0 vulnerabilidades                                              |
-| `npm run api:generate` (JRE 21 temporal)       | OK; el cliente compila con `tsc`                                |
-| gitleaks 8.30.1 (árbol de trabajo e historial) | Sin hallazgos                                                   |
-| `npm ci --dry-run`                             | OK                                                              |
+| Verificación                                                      | Resultado                                                      |
+| ----------------------------------------------------------------- | -------------------------------------------------------------- |
+| `npm run api:generate` (JRE 21 temporal)                          | OK, 14 modelos; segunda ejecución sin diferencias              |
+| `npm run check` (typecheck, lint, formato, unit, contrato, build) | OK                                                             |
+| Unitarias (Vitest)                                                | 69/69 (5 archivos)                                             |
+| Build production                                                  | Inicial 352.99 kB (93.31 kB transferidos), sin avisos          |
+| E2E con **respuestas simuladas** (Chromium)                       | 16/16                                                          |
+| **Integración real** (`npm run e2e:integration`)                  | **No ejecutada**: 2 pruebas omitidas por falta de credenciales |
+| `npm audit`                                                       | 0 vulnerabilidades                                             |
+| gitleaks 8.30.1                                                   | Sin hallazgos                                                  |
+| `npm ci --dry-run`                                                | OK                                                             |
 
-No ejecutado: workflow de GitHub Actions, `npm ci` limpio, build en Linux, medición de LCP/INP/CLS, auditoría de accesibilidad.
+El gateway de E2E imita Origin, CSRF, cookies y rotación según el código del backend. Demuestra que Chromium acepta las cookies `__Host-` `Secure` en `http://localhost`; no demuestra compatibilidad con el backend.
+
+No ejecutado: CI remoto de estos cambios, build en Linux, Firefox/Safari, auditoría automática de accesibilidad, métricas de rendimiento.

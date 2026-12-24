@@ -10,8 +10,25 @@ Angular 22 standalone app for Clínica Racing Team. UI copy is Spanish; code and
 4. Before finishing, update the four files in `docs/handoff/` (keep them short).
 5. Record only tests actually run, with their real result.
 6. Document blockers and technical decisions (`docs/planning/DECISIONS.md`).
-7. Deliver the commit message text.
-8. Never commit or push on your own.
+7. Deliver through Git automatically (see Git delivery).
+
+## Git delivery
+
+Standing owner authorization (2026-12-24): finish every FE-MP by committing and pushing.
+
+1. Complete the work, run the validations, update the four handoff files.
+2. Check `git status`, `git diff`, the active branch and the remote.
+3. Make sure there are no secrets or stray files; stage only this macroprompt's changes.
+4. Commit with the message the macroprompt gives, push to the matching remote branch.
+5. Verify the remote has the commit; check GitHub Actions once if available (no polling).
+
+- Never push with blocking build, test or security errors.
+- Never force push, delete branches or overwrite the owner's changes.
+- Respect branch protection. If `main` is protected, push a feature branch and open a pull request when access allows.
+- If GitHub authentication fails, report it; never ask for or store credentials.
+- Never modify the backend or disable security controls.
+
+Final report: macroprompt, validations, branch, commit SHA, message, commit URL, push status, CI status (passed, failed, running, unavailable), blockers and pending items.
 
 ## Rules
 
@@ -19,6 +36,7 @@ Angular 22 standalone app for Clínica Racing Team. UI copy is Spanish; code and
 - Never load `docs/contracts/openapi.json` whole; query it with a script.
 - No secrets anywhere: everything in `src/environments` is public.
 - Browser-only APIs must be SSR safe (`afterNextRender`, `isPlatformBrowser`).
+- Access tokens stay in memory. Components use sessions or `@api` adapters, never `DefaultService`.
 - Aliases: `@env`, `@core`, `@api`, `@shared`, `@layouts`, `@features`.
 - Create files and folders only when they have real content.
 - Never edit the official logo. Never run `npm audit fix --force`.
@@ -26,7 +44,8 @@ Angular 22 standalone app for Clínica Racing Team. UI copy is Spanish; code and
 ## Commands
 
 `npm run check` (typecheck, lint, format, unit tests, contract, build), then `npm run e2e`.
-`npm run api:generate` needs Java 17+.
+`npm run api:generate` needs Java 17+. The output in `src/app/api/generated` is versioned: never edit it; to consume a new endpoint add its path to `openapi-generator.config.yaml` and regenerate.
+`npm run e2e` uses a stub API; `npm run e2e:integration` needs the real backend and test credentials.
 
 ## References
 

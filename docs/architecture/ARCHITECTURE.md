@@ -3,15 +3,15 @@
 ## Estructura
 
 ```text
-src/app/core/        singletons transversales (hoy: config)
+src/app/core/        config, http (interceptores, errores), auth (sesiones, guards)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
-src/app/api/         cliente generado (ignorado por Git)
+src/app/api/         adaptadores por dominio y generated/ (versionado, no editar)
+src/app/shared/      login-form, service-unavailable
+src/testing/         utilidades de pruebas
 src/styles/          abstracts, base, themes (tokens)
 src/environments/    configuración pública de build
 ```
-
-Se añaden `core/{auth,guards,interceptors,services}` y `shared/` cuando exista contenido.
 
 Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `core` y `shared` no importan `features`. Las áreas no se importan entre sí.
 
@@ -29,10 +29,53 @@ Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `co
 
 Contenido estático nuevo: Prerender. Contenido que depende de datos (catálogo, sorteos): Server.
 
-## Límites actuales
+## HTTP
 
-Las áreas privadas son scaffolding sin datos. No hay autenticación, guards ni llamadas HTTP. La autorización real la impone siempre el backend.
+Interceptores, de fuera hacia dentro:
+
+1. `errorInterceptor`: todo fallo sale como `ApiError` (network, timeout, validation, authentication, authorization, not-found, conflict, rate-limit, server) sin detalle del backend.
+2. `authInterceptor`: solo para URL bajo `API_BASE_URL` del mismo origen. Elige token por prefijo (`/admin`, `/customer`), añade CSRF a mutaciones y omite cookies en endpoints públicos.
+3. `resilienceInterceptor`: timeout de 15 s por intento (`TIMEOUT_MS`) y hasta 2 reintentos solo en GET/HEAD ante red, timeout o 502/503/504 (`MAX_RETRIES`). Nunca en mutaciones ni 429.
+
+## Sesiones
+
+`AuthSession` es la base; `AdminSession` y `CustomerSession` son instancias independientes (servicio y store a la vez), con adaptadores `AdminAuthApi` y `CustomerAuthApi`.
+
+Estados: `initializing`, `anonymous`, `authenticated`, `refreshing`, `expired`, `unavailable`.
+
+| Momento                    | Comportamiento                                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------------------- |
+| Ruta privada sin sesión    | El guard llama a `restore()`: refresh + perfil. 401 lleva al login; otro fallo, a `unavailable` |
+| Token a punto de vencer    | Se renueva antes de enviar (margen 20 s)                                                        |
+| 401                        | Un solo refresh compartido; GET/HEAD se repiten una vez, las mutaciones no                      |
+| Refresh 401                | Sesión `expired`, se cancelan sus peticiones, redirección al login                              |
+| Refresh con red, 429 o 5xx | La sesión se conserva                                                                           |
+| Logout                     | Si el servidor no responde, la sesión se conserva y se avisa                                    |
+
+Un contador de época descarta respuestas tardías tras login o cierre.
+
+### Varias pestañas
+
+Como reutilizar un refresh rotado revoca la familia, login, refresh y logout se serializan con **Web Locks** por área. Cada pestaña mantiene su token en memoria; al usar uno invalidado recibe 401 y renueva. `BroadcastChannel` avisa solo `login` y `logout`, nunca tokens.
+
+Residual: si se pierde la respuesta de un refresh (cierre de pestaña, corte o timeout), el siguiente intento cuenta como reutilización y obliga a ingresar de nuevo. Sin Web Locks no hay serialización entre pestañas.
+
+## Guards y permisos
+
+`adminAuthGuard`, `customerAuthGuard`, sus variantes para invitados y `permissionGuard(código)`. Los permisos salen de `/admin/auth/me`; no se usan roles. Son solo navegación: autoriza el servidor.
+
+| Ruta                         | Requiere          |
+| ---------------------------- | ----------------- |
+| `/admin`, `/admin/forbidden` | sesión admin      |
+| `/account`                   | sesión de cliente |
+| login y `unavailable`        | nada              |
+
+Ninguna ruta actual exige un permiso concreto; cada módulo futuro declarará el suyo.
+
+## SSR
+
+Las áreas privadas son CSR; `restore()` no corre en servidor; la web pública no inyecta sesiones; la caché de transferencia excluye `/admin` y `/customer`.
 
 ## Presupuestos
 
-Inicial: aviso 350 kB, error 500 kB. Estilo por componente: 4 kB / 8 kB.
+Inicial: aviso 400 kB, error 500 kB. Estilo por componente: 4 kB / 8 kB.
