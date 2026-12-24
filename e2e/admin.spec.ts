@@ -57,12 +57,12 @@ test('creates, edits, publishes and archives a service', async ({ page }) => {
   });
 
   await expect(title(page)).toHaveText('Editar servicio');
-  await page.getByRole('button', { name: 'Publicar' }).click();
-  await dialog(page).getByRole('button', { name: 'Publicar' }).click();
+  await page.getByRole('button', { name: 'Publicar', exact: true }).click();
+  await dialog(page).getByRole('button', { name: 'Publicar', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Publicado.' })).toBeVisible();
   await page.getByRole('button', { name: 'Despublicar' }).click();
   await dialog(page).getByRole('button', { name: 'Despublicar' }).click();
-  await expect(page.getByRole('button', { name: 'Publicar' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Publicar', exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Archivar' }).click();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
