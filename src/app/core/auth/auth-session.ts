@@ -120,6 +120,20 @@ export abstract class AuthSession<Profile> {
     this.channel?.postMessage('logout');
   }
 
+  /**
+   * Drops a session the server has already revoked (password or contact change, revoke all),
+   * in this tab and in the others.
+   */
+  discard(): void {
+    this.end('anonymous');
+    this.channel?.postMessage('logout');
+  }
+
+  /** Reads the profile again after it changed on the server. */
+  async reloadProfile(): Promise<void> {
+    await this.loadProfile().catch(() => undefined);
+  }
+
   private needsRefresh(): boolean {
     return !this.token || Date.now() >= this.token.expiresAt - EXPIRY_MARGIN_MS;
   }

@@ -94,3 +94,9 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - **Controles nativos** en formularios densos; sin más módulos de Material.
 - **Sin cifras en el panel de inicio**: la API no publica totales.
 - **Vista previa orientativa** con interpolación de texto; no hay HTML en el CMS.
+
+## FE-MP-09 (2026-12-24), propuestas para revisión
+
+- Sin botones de ingreso social mientras el backend no lo soporte.
+- Las llamadas con sesión de la cuenta renuevan el token antes y no reintentan ante 401, porque 401 también significa código erróneo.
+- Cliente generado `account` aparte para no crecer el bundle inicial.

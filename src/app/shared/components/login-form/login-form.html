@@ -1,7 +1,10 @@
 <app-crt-section-heading [level]="1" [heading]="heading()" />
 
-@if (expired) {
+@if (expired()) {
   <app-crt-alert>Tu sesión expiró. Ingresa nuevamente.</app-crt-alert>
+}
+@if (updated()) {
+  <app-crt-alert>Cambio guardado. Ingresa de nuevo con tus datos actuales.</app-crt-alert>
 }
 
 <!-- Always in the DOM so screen readers announce updates. -->
@@ -54,3 +57,5 @@
     {{ loading() ? 'Ingresando…' : 'Ingresar' }}
   </button>
 </form>
+
+<ng-content />

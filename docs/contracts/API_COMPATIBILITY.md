@@ -142,6 +142,19 @@ La subida de archivos usa `HttpClient` directamente: el método generado envía 
 
 La web pública muestra lo publicado por sus endpoints `/public`; el panel no duplica datos ni calcula precios. Las fechas se editan en la zona del navegador y se envían en UTC (el contrato no publica `APP_TIMEZONE`).
 
+## Cuenta de cliente (FE-MP-09)
+
+Todas bajo `/customer`. Sin endpoints OAuth ni edición de perfil.
+
+| Operación                         | Sesión | Notas                                    |
+| --------------------------------- | ------ | ---------------------------------------- |
+| `POST /auth/register`, `/forgot`  | No     | 202 siempre                              |
+| `POST /auth/activate`, `/recover` | No     | 401 si el código no vale                 |
+| `POST /auth/change-password`      | Sí     | Revoca todas las sesiones                |
+| `POST /auth/revoke-all`           | Sí     | Cierra todas las sesiones                |
+| `POST /auth/verification/request` | Sí     | `SMS_OTP` solo para propósitos `PHONE_*` |
+| `POST /auth/verification/confirm` | Sí     | Los `*_CHANGE` revocan las sesiones      |
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

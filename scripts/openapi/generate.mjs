@@ -23,6 +23,15 @@ const DOMAINS = {
     '/customer/auth/logout',
     '/customer/profile',
   ],
+  account: [
+    '/customer/auth/register',
+    '/customer/auth/activate',
+    '/customer/auth/forgot',
+    '/customer/auth/recover',
+    '/customer/auth/revoke-all',
+    '/customer/auth/change-password',
+    '/customer/auth/verification',
+  ],
   content: [
     '/public/home',
     '/public/settings',

@@ -31,6 +31,8 @@ import { SessionBar } from '../session-bar';
             [routerLinkActiveOptions]="{ exact: true }"
             >Resumen</a
           >
+          <a routerLink="/account/verificacion" routerLinkActive="is-active">Verificación</a>
+          <a routerLink="/account/seguridad" routerLinkActive="is-active">Seguridad</a>
         </nav>
       }
       <div class="layout__tools">

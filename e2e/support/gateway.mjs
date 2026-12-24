@@ -120,6 +120,14 @@ function api(req, res, url, body) {
     return setTimeout(() => issue(res, realm, session.family), 150);
   }
 
+  // Account endpoints that need no session. The only code the stub accepts is 123456.
+  if (realm === 'customer' && /\/auth\/(register|forgot)$/.test(path)) {
+    return send(res, 202, { accepted: true });
+  }
+  if (realm === 'customer' && /\/auth\/(activate|recover)$/.test(path)) {
+    return body.proof === '123456' ? send(res, 200, { accepted: true }) : send(res, 401);
+  }
+
   const access = req.headers.authorization?.replace('Bearer ', '');
   const session = refreshTokens.get(accessTokens.get(access));
   if (!session || session.realm !== realm || session.rotated || session.revoked) {
@@ -128,6 +136,24 @@ function api(req, res, url, body) {
   if (path === config.me) {
     const permissions = fullAccess.has(session.family) ? FULL_PERMISSIONS : [];
     return send(res, 200, realm === 'admin' ? { ...config.profile, permissions } : config.profile);
+  }
+  const revokeFamily = () => {
+    for (const s of refreshTokens.values()) if (s.family === session.family) s.revoked = true;
+  };
+  if (path === '/customer/auth/change-password') {
+    if (body.currentPassword !== password) return send(res, 401);
+    revokeFamily();
+    return send(res, 200, { accepted: true });
+  }
+  if (path === '/customer/auth/verification/request') return send(res, 202, { accepted: true });
+  if (path === '/customer/auth/verification/confirm') {
+    if (body.proof !== '123456') return send(res, 401);
+    if (body.purpose.endsWith('CHANGE')) revokeFamily();
+    return send(res, 200, { accepted: true });
+  }
+  if (path === '/customer/auth/revoke-all') {
+    revokeFamily();
+    return send(res, 200, { accepted: true });
   }
   if (path === `/${realm}/auth/logout`) {
     for (const s of refreshTokens.values()) if (s.family === session.family) s.revoked = true;

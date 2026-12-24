@@ -1,0 +1,68 @@
+<h1>Verificación y contacto</h1>
+<p class="error" role="alert">{{ error() }}</p>
+<p role="status">{{ notice() }}</p>
+
+@if (pending()) {
+  <form (submit)="$event.preventDefault(); confirm()" novalidate>
+    <app-proof-field [control]="proof" [numeric]="isPhone() || numeric()" (resend)="request()" />
+    <p class="actions">
+      <button appCrtButton type="submit" [loading]="busy()">Confirmar código</button>
+      <button appCrtButton variant="secondary" type="button" (click)="cancel()">
+        Cambiar datos o canal
+      </button>
+    </p>
+  </form>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="request()" novalidate>
+    <div class="field">
+      <label for="purpose">¿Qué quieres hacer?</label>
+      <select id="purpose" formControlName="purpose">
+        <option value="EMAIL_VERIFICATION">Verificar mi correo</option>
+        <option value="PHONE_VERIFICATION">Verificar mi teléfono</option>
+        <option value="EMAIL_CHANGE">Cambiar mi correo</option>
+        <option value="PHONE_CHANGE">Cambiar mi teléfono</option>
+      </select>
+    </div>
+    @if (purpose() === 'EMAIL_CHANGE') {
+      <div class="field">
+        <label for="newEmail">Correo nuevo</label>
+        <input id="newEmail" type="email" autocomplete="email" formControlName="newEmail" />
+        @if (form.controls.newEmail.touched && form.controls.newEmail.invalid) {
+          <p class="error">Ingresa un correo válido.</p>
+        }
+      </div>
+    }
+    @if (purpose() === 'PHONE_CHANGE') {
+      <div class="field">
+        <label for="newPhone">Teléfono nuevo</label>
+        <input id="newPhone" type="tel" autocomplete="tel" formControlName="newPhone" />
+        @if (form.controls.newPhone.touched && form.controls.newPhone.invalid) {
+          <p class="error">Usa el formato internacional, por ejemplo +51999888777.</p>
+        }
+      </div>
+    }
+    @if (isChange()) {
+      <div class="field">
+        <label for="currentPassword">Contraseña actual</label>
+        <input
+          id="currentPassword"
+          type="password"
+          autocomplete="current-password"
+          formControlName="currentPassword"
+        />
+        @if (form.controls.currentPassword.touched && form.controls.currentPassword.invalid) {
+          <p class="error">Escribe tu contraseña actual.</p>
+        }
+      </div>
+      <p class="hint">Al confirmar el cambio se cierran todas tus sesiones.</p>
+    }
+    @if (needsPhone()) {
+      <p>No tienes un teléfono registrado: elige «Cambiar mi teléfono» para añadirlo.</p>
+    } @else {
+      @if (!isPhone()) {
+        <app-channel-choice [control]="form.controls.channel" />
+      }
+      <button appCrtButton type="submit" [loading]="busy()">Enviar código</button>
+    }
+  </form>
+}

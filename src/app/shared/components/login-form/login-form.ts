@@ -1,12 +1,14 @@
 import {
   afterNextRender,
   Component,
+  computed,
   ElementRef,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroupDirective, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -39,13 +41,16 @@ export class LoginForm {
   readonly session = input.required<{ login(credentials: Credentials): Promise<void> }>();
 
   private readonly router = inject(Router);
-  private readonly query = inject(ActivatedRoute).snapshot.queryParamMap;
+  private readonly route = inject(ActivatedRoute);
+  /** Followed live: the reason can change while this page is already open. */
+  private readonly query = toSignal(this.route.queryParamMap, { requireSync: true });
   private readonly emailInput = viewChild.required<ElementRef<HTMLInputElement>>('email');
   private readonly passwordInput = viewChild.required<ElementRef<HTMLInputElement>>('password');
   private readonly formView = viewChild.required(FormGroupDirective);
   private readonly alert = viewChild.required<ElementRef<HTMLElement>>('alert');
 
-  protected readonly expired = this.query.get('reason') === 'expired';
+  protected readonly expired = computed(() => this.query().get('reason') === 'expired');
+  protected readonly updated = computed(() => this.query().get('reason') === 'updated');
   protected readonly loading = signal(false);
   protected readonly error = signal('');
   protected readonly showPassword = signal(false);
@@ -71,7 +76,7 @@ export class LoginForm {
     this.error.set('');
     try {
       await this.session().login(this.form.getRawValue());
-      const target = safeReturnUrl(this.query.get('returnUrl'), this.area());
+      const target = safeReturnUrl(this.query().get('returnUrl'), this.area());
       await this.router.navigateByUrl(target, { replaceUrl: true });
     } catch (error) {
       this.error.set(

@@ -1,5 +1,13 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-09
+
+- **Ingreso social (Google, Facebook, Apple): bloqueado**, el backend no tiene endpoints OAuth. No hay botones.
+- Probar con un backend aislado: entrega de correos y SMS, caducidad, límites, cookies y revocación.
+- Falta en la API: editar perfil, lista de sesiones, disponibilidad de canales, vigencia e intentos restantes del código, y términos en el registro.
+- La espera de 60 s para reenviar y los 5 min de vigencia están fijos en el frontend según el backend `70144c4`.
+- Una cuenta ya existente al activar responde igual que un código erróneo.
+
 ## Revisar de FE-MP-08
 
 - **Probar el panel contra un backend real aislado** (cuentas de prueba autorizadas): formas de respuesta, reglas de publicación, subida de imágenes y 409.
@@ -62,7 +70,7 @@ Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, ho
 
 ## Fuera de alcance por ahora
 
-Registro, recuperación, OTP e ingreso social (FE-MP-09). Cambio de contraseña, sesiones y `logout-all` de admin sin pantalla.
+Ingreso social (sin soporte del backend). Cambio de contraseña, sesiones y `logout-all` de admin sin pantalla.
 
 ## Propietario
 

@@ -1,0 +1,107 @@
+<h1>Crear cuenta</h1>
+<p class="error" role="alert">{{ error() }}</p>
+
+@switch (step()) {
+  @case ('request') {
+    <form [formGroup]="start" (ngSubmit)="request()" novalidate>
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" autocomplete="email" formControlName="email" />
+        @if (start.controls.email.touched && start.controls.email.invalid) {
+          <p class="error">Ingresa un correo válido.</p>
+        }
+      </div>
+      <app-channel-choice [control]="start.controls.channel" />
+      <button appCrtButton type="submit" [loading]="busy()">Enviarme el código</button>
+    </form>
+  }
+  @case ('activate') {
+    <p role="status">
+      Si <strong>{{ start.controls.email.value }}</strong> puede usarse para una cuenta nueva,
+      recibirás un código en unos minutos.
+    </p>
+    <form [formGroup]="details" (ngSubmit)="activate()" novalidate>
+      <app-proof-field
+        [control]="details.controls.proof"
+        [numeric]="start.controls.channel.value === 'EMAIL_OTP'"
+        (resend)="request()"
+      />
+      <div class="field">
+        <label for="firstName">Nombres</label>
+        <input id="firstName" type="text" autocomplete="given-name" formControlName="firstName" />
+        @if (details.controls.firstName.touched && details.controls.firstName.invalid) {
+          <p class="error">Escribe tus nombres (solo letras).</p>
+        }
+      </div>
+      <div class="field">
+        <label for="lastName">Apellidos</label>
+        <input id="lastName" type="text" autocomplete="family-name" formControlName="lastName" />
+        @if (details.controls.lastName.touched && details.controls.lastName.invalid) {
+          <p class="error">Escribe tus apellidos (solo letras).</p>
+        }
+      </div>
+      <div class="field">
+        <label for="country">País (código de 2 letras)</label>
+        <input id="country" type="text" maxlength="2" formControlName="country" />
+      </div>
+      <div class="field">
+        <label for="phone">Teléfono (opcional)</label>
+        <input id="phone" type="tel" autocomplete="tel" formControlName="phone" />
+        <p class="hint">Formato internacional, por ejemplo +51999888777.</p>
+        @if (details.controls.phone.touched && details.controls.phone.invalid) {
+          <p class="error">Revisa el teléfono.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="documentType">Documento (opcional)</label>
+        <select id="documentType" formControlName="documentType">
+          <option value="">Sin documento</option>
+          <option value="DNI">DNI</option>
+          <option value="CE">Carné de extranjería</option>
+          <option value="PASSPORT">Pasaporte</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="documentNumber">Número de documento</label>
+        <input
+          id="documentNumber"
+          type="text"
+          autocomplete="off"
+          formControlName="documentNumber"
+        />
+        @if (details.controls.documentNumber.touched && details.errors?.['document']) {
+          <p class="error">{{ details.errors?.['document'] }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Contraseña (mínimo 12 caracteres)</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="new-password"
+          formControlName="password"
+        />
+        @if (details.controls.password.touched && details.controls.password.invalid) {
+          <p class="error">Usa entre 12 y 128 caracteres.</p>
+        }
+      </div>
+      <div class="field">
+        <label for="confirmation">Repite la contraseña</label>
+        <input
+          id="confirmation"
+          type="password"
+          autocomplete="new-password"
+          formControlName="confirmation"
+        />
+        @if (details.controls.confirmation.touched && details.errors?.['mismatch']) {
+          <p class="error">Las contraseñas no coinciden.</p>
+        }
+      </div>
+      <button appCrtButton type="submit" [loading]="busy()">Crear cuenta</button>
+    </form>
+  }
+  @default {
+    <p role="status">Tu cuenta está creada.</p>
+  }
+}
+<p><a routerLink="/account/login">Ir a ingresar</a></p>
