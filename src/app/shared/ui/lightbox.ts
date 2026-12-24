@@ -11,7 +11,7 @@ import { CrtButton } from './button';
   imports: [CrtButton],
   template: `
     <ul class="grid">
-      @for (image of images(); track $index) {
+      @for (image of showGrid() ? images() : []; track $index) {
         <li>
           <button type="button" class="thumb" (click)="show($index)">
             <img
@@ -67,6 +67,8 @@ import { CrtButton } from './button';
 export class CrtLightbox {
   readonly images = input.required<readonly ContentImage[]>();
   readonly index = model<number | null>(null);
+  /** `false` when the page draws its own thumbnails and only needs the viewer. */
+  readonly showGrid = input(true);
 
   protected readonly zoomed = signal(false);
   protected readonly current = () => {

@@ -1,7 +1,5 @@
-# Only the operations the app consumes. The contract itself is never edited.
-# Each entry is a path filter; add the paths a new stage needs.
-openapiNormalizer:
-  FILTER: 'path:/health|/admin/auth/login|/admin/auth/refresh|/admin/auth/me|/admin/auth/logout|/customer/auth/login|/customer/auth/refresh|/customer/auth/logout|/customer/profile|/public/home|/public/settings|/public/cms|/public/services|/public/gallery|/public/promotions'
+# Shared generator options. The paths consumed by each client are listed per domain in
+# scripts/openapi/generate.mjs. The contract itself is never edited.
 globalProperties:
   apis: ''
   models: ''

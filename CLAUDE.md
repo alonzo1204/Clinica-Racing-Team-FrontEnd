@@ -44,7 +44,7 @@ Final report: macroprompt, validations, branch, commit SHA, message, commit URL,
 ## Commands
 
 `npm run check` (typecheck, lint, format, unit tests, contract, build), then `npm run e2e`.
-`npm run api:generate` needs Java 17+. The output in `src/app/api/generated` is versioned: never edit it; to consume a new endpoint add its path to `openapi-generator.config.yaml` and regenerate.
+`npm run api:generate` needs Java 17+. The output in `src/app/api/generated` is versioned: never edit it; to consume a new endpoint add its path to a domain in `scripts/openapi/generate.mjs` (core, content or catalog) and regenerate.
 `npm run e2e` uses a stub API; `npm run e2e:integration` needs the real backend and test credentials.
 
 ## References

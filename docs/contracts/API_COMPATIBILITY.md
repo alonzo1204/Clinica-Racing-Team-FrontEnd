@@ -1,14 +1,14 @@
 # Compatibilidad con el backend
 
-| Dato              | Valor                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------- |
-| Commit consultado | `c941608b0fbfb77cb1ab9155517f512bab6f797c` (`main`, FE-MP-04)                                                 |
-| OpenAPI / API     | 3.1.0 / 0.1.0                                                                                                 |
-| Base path         | `/api/v1`                                                                                                     |
-| Tamaño            | 220 rutas, 275 operaciones, 118 schemas                                                                       |
-| SHA-256           | En `contract.lock.json`                                                                                       |
-| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                                          |
-| Estado            | Válido y genera cliente que compila. Autenticación y contenido público, **sin probar contra el backend real** |
+| Dato              | Valor                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| Commit consultado | `70144c475a55d10e6a302ae6f30d310c0303596c` (`main`, FE-MP-05)                                                   |
+| OpenAPI / API     | 3.1.0 / 0.1.0                                                                                                   |
+| Base path         | `/api/v1`                                                                                                       |
+| Tamaño            | 221 rutas                                                                                                       |
+| SHA-256           | En `contract.lock.json`                                                                                         |
+| Snapshot          | `openapi.json` (copia exacta) + `contract.lock.json`                                                            |
+| Estado            | Válido y genera cliente que compila. Autenticación, contenido y catálogo, **sin probar contra el backend real** |
 
 ## Esquemas de seguridad
 
@@ -21,11 +21,25 @@
 | `guestSession`    | `Authorization: Guest <token>`       |
 | `purchaseGrant`   | `Authorization: Purchase <grant>`    |
 
-En FE-MP-04 se adoptó `c941608` (MP-16 integrado en `main`): solo cambian nulabilidad de `accessToken` y rutas administrativas de operaciones.
+En FE-MP-05 se adoptó `70144c4`: añade `/health/automation` y campos administrativos de finanzas. Nada de lo consumido cambia.
 
 ## Consumido
 
-`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). El filtro de generación incluye además `logout-all` y `health`/`live`, sin uso.
+`/health/ready`, `/{admin,customer}/auth/{login,refresh,logout}`, `/admin/auth/me`, `/customer/profile`. Contenido público: `/public/{home,settings,promotions}`, `/public/services[/{slug}]`, `/public/gallery[/{slug}]`, `/public/cms/{key}` y `/public/media/{id}/{variant}` (URL de imagen). Catálogo: `/public/products`, `/public/products/{slug}`, `/public/products/{slug}/related`, `/public/products/brands` y `/public/products/categories`. El filtro de generación incluye además `logout-all`, sin uso. Los filtros por dominio están en `scripts/openapi/generate.mjs`.
+
+## Catálogo: soporte del contrato
+
+| Capacidad                                 | Soporte                                                                                                          |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Filtros                                   | `q`, `categoryId`, `brandId`, `availability`, `minPrice`/`maxPrice`, un `attribute`+`value` (requiere categoría) |
+| Orden                                     | recientes, nombre, precio ascendente y descendente                                                               |
+| Paginación                                | `page`/`pageSize`, **sin total**                                                                                 |
+| Precio                                    | `CONSULT` sin precio; `effectivePrice` para promociones                                                          |
+| Filtro por compatibilidad de moto         | No existe                                                                                                        |
+| Categoría padre                           | El filtro es exacto: no incluye subcategorías                                                                    |
+| Garantías, reseñas, información adicional | No existen                                                                                                       |
+
+Precio y orden por precio usan la moneda `APP_CURRENCY` del backend. El `whatsappUrl` del producto no se usa: no incluye la marca ni la consulta de reposición; el mensaje se arma en el frontend con el número publicado.
 
 ## Observado en el código del backend (`66690e8`)
 

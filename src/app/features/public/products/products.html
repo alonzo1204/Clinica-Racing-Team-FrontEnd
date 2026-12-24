@@ -1,0 +1,198 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a routerLink="/">Inicio</a></li>
+    <li aria-current="page">Productos</li>
+  </ol>
+</nav>
+
+<app-crt-section-heading [level]="1" heading="Productos y repuestos">
+  <p class="lead">Elige, consulta y compra por WhatsApp. Sin registro ni pagos en línea.</p>
+</app-crt-section-heading>
+
+<div class="toolbar">
+  <button
+    appCrtButton
+    variant="secondary"
+    type="button"
+    class="toolbar__filters"
+    aria-controls="catalog-filters"
+    [attr.aria-expanded]="filtersOpen()"
+    (click)="filtersOpen.set(!filtersOpen())"
+  >
+    Filtros
+  </button>
+  <label class="toolbar__sort">
+    Ordenar por
+    <select #sort (change)="sortBy(sort.value)">
+      @for (option of sorts; track option.param) {
+        <option [value]="option.param" [selected]="option.param === sortValue()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </label>
+</div>
+
+<!-- A plain GET form: it also works before the page is interactive. -->
+<form
+  id="catalog-filters"
+  class="filters"
+  [class.is-open]="filtersOpen()"
+  role="search"
+  aria-label="Filtrar productos"
+  action="/productos"
+  method="get"
+  (submit)="apply($event)"
+>
+  <input type="hidden" name="orden" [value]="sortValue()" />
+  <label>
+    Buscar en el catálogo
+    <input type="search" name="q" maxlength="100" [value]="filters().q ?? ''" />
+  </label>
+  <label>
+    Categoría
+    <select
+      #categoryField
+      name="categoria"
+      (change)="category.set(categoryField.value); attributeKey.set('')"
+    >
+      <option value="">Todas</option>
+      @for (item of facets()?.categories ?? []; track item.id) {
+        <option [value]="item.id" [selected]="item.id === category()">{{ item.name }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Marca
+    <select name="marca">
+      <option value="">Todas</option>
+      @for (item of facets()?.brands ?? []; track item.id) {
+        <option [value]="item.id" [selected]="item.id === filters().brandId">
+          {{ item.name }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    Disponibilidad
+    <select name="disponibilidad">
+      <option value="">Todas</option>
+      @for (option of availability; track option.param) {
+        <option [value]="option.param" [selected]="option.api === filters().availability">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    Precio mínimo
+    <input name="precioMin" inputmode="decimal" [value]="filters().minPrice ?? ''" />
+  </label>
+  <label>
+    Precio máximo
+    <input name="precioMax" inputmode="decimal" [value]="filters().maxPrice ?? ''" />
+  </label>
+  @if (attributes().length) {
+    <label>
+      Característica
+      <select #attributeField name="atributo" (change)="attributeKey.set(attributeField.value)">
+        <option value="">Cualquiera</option>
+        @for (item of attributes(); track item.key) {
+          <option [value]="item.key" [selected]="item.key === attributeKey()">
+            {{ item.name }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+  @if (attribute(); as selected) {
+    <div class="field">
+      <label for="filter-value">
+        {{ selected.name }}{{ selected.unit ? ' (' + selected.unit + ')' : '' }}
+      </label>
+      @if (selected.type === 'BOOLEAN') {
+        <select id="filter-value" name="valor">
+          <option value="true" [selected]="filters().value === 'true'">Sí</option>
+          <option value="false" [selected]="filters().value === 'false'">No</option>
+        </select>
+      } @else if (selected.options.length) {
+        <select id="filter-value" name="valor">
+          @for (option of selected.options; track option) {
+            <option [value]="option" [selected]="option === filters().value">{{ option }}</option>
+          }
+        </select>
+      } @else {
+        <input
+          id="filter-value"
+          name="valor"
+          maxlength="240"
+          [attr.inputmode]="selected.type === 'NUMBER' ? 'decimal' : null"
+          [value]="filters().value ?? ''"
+        />
+      }
+    </div>
+  }
+  <div class="filters__actions">
+    <button appCrtButton type="submit">Aplicar filtros</button>
+    @if (filtered()) {
+      <a class="cta cta--secondary" routerLink="/productos" (click)="filtersOpen.set(false)"
+        >Limpiar</a
+      >
+    }
+  </div>
+</form>
+
+<section aria-labelledby="results-title" [attr.aria-busy]="products.isLoading()">
+  <h2 id="results-title" class="crt-sr-only">Resultados</h2>
+  <app-crt-load-state [resource]="products" />
+  @if (result(); as page) {
+    @if (page.items.length) {
+      <p class="crt-sr-only" role="status">
+        Página {{ filters().page }}: {{ page.items.length }} productos.
+      </p>
+      <ul class="cards">
+        @for (product of page.items; track product.id; let first = $first) {
+          <li><app-product-card [product]="product" [priority]="first" /></li>
+        }
+      </ul>
+    } @else if (filters().page > 1) {
+      <app-crt-empty-state heading="No hay más productos">
+        <p>
+          <a routerLink="/productos" [queryParams]="pageParams(1)">Volver a la primera página</a>
+        </p>
+      </app-crt-empty-state>
+    } @else if (filtered()) {
+      <app-crt-empty-state heading="Ningún producto coincide con los filtros">
+        <p><a routerLink="/productos">Ver todo el catálogo</a></p>
+      </app-crt-empty-state>
+    } @else {
+      <app-crt-empty-state heading="Aún no hay productos publicados">
+        <p>Escríbenos y te ayudamos a encontrar tu repuesto.</p>
+        <p><a routerLink="/contacto">Contacto</a></p>
+      </app-crt-empty-state>
+    }
+    @if (filters().page > 1 || page.hasNext) {
+      <nav class="pagination" aria-label="Paginación">
+        @if (filters().page > 1) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/productos"
+            [queryParams]="pageParams(filters().page - 1)"
+            rel="prev"
+            >Anterior</a
+          >
+        }
+        <span>Página {{ filters().page }}</span>
+        @if (page.hasNext) {
+          <a
+            class="cta cta--secondary"
+            routerLink="/productos"
+            [queryParams]="pageParams(filters().page + 1)"
+            rel="next"
+            >Siguiente</a
+          >
+        }
+      </nav>
+    }
+  }
+</section>

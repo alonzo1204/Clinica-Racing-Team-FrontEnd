@@ -1,5 +1,5 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
   provideClientHydration,
   withEventReplay,
@@ -11,8 +11,8 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
 } from '@angular/router';
-import { BASE_PATH } from '@api/generated/variables';
-import { API_BASE_URL } from '@core/config/api-base-url';
+import { provideApiBasePaths } from '@api/base-paths';
+
 import { handleViewTransition } from '@core/experience/view-transitions';
 import { apiPath } from '@core/http/api-url';
 import { authInterceptor } from '@core/http/auth.interceptor';
@@ -46,6 +46,6 @@ export const appConfig: ApplicationConfig = {
       // Order matters: errors (outermost), then auth, then timeout and retry per attempt.
       withInterceptors([errorInterceptor, authInterceptor, resilienceInterceptor]),
     ),
-    { provide: BASE_PATH, useFactory: () => inject(API_BASE_URL) },
+    provideApiBasePaths(),
   ],
 };

@@ -1,0 +1,104 @@
+@use 'abstracts/breakpoints' as bp;
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--crt-space-4);
+
+  @include bp.from-desktop {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--crt-space-4) var(--crt-space-8);
+  }
+}
+
+// Capped on small screens so the product name shows above the enquiry bar without scrolling.
+.gallery {
+  width: min(100%, 38svh);
+  margin-inline: auto;
+
+  @include bp.from-desktop {
+    width: auto;
+    grid-row: span 2;
+  }
+}
+
+.gallery button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: var(--crt-border-width) solid var(--crt-border);
+  background: none;
+  cursor: pointer;
+}
+
+.gallery__main:not(:disabled) {
+  cursor: zoom-in;
+}
+
+.gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--crt-space-2);
+  margin: var(--crt-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    width: 5rem;
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--crt-accent);
+    outline: 1px solid var(--crt-accent);
+  }
+}
+
+.info > * {
+  margin-block: 0 var(--crt-space-3);
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+.price--large {
+  display: block;
+  margin-top: var(--crt-space-3);
+  font-size: var(--crt-text-xl);
+}
+
+// Within reach of the thumb on phones. Sticky, so it never covers the end of the page.
+.buy {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  padding-block: var(--crt-space-3);
+  border-top: var(--crt-border-width) solid var(--crt-border);
+  background: var(--crt-carbon-black);
+
+  @include bp.from-desktop {
+    position: static;
+    align-self: start;
+    justify-items: start;
+    border: 0;
+    background: none;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--crt-space-3);
+  margin: 0;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

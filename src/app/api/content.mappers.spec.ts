@@ -25,7 +25,7 @@ describe('public content mapping', () => {
   it('renders calls to action only towards existing pages or https', () => {
     expect(link({ label: 'Ir', url: '/servicios/x' })?.internal).toBe(true);
     expect(link({ label: 'Ir', url: 'https://example.test/' })?.internal).toBe(false);
-    expect(link({ label: 'Ir', url: '/productos' })).toBeNull();
+    expect(link({ label: 'Ir', url: '/carrito' })).toBeNull();
     expect(link({ label: 'Ir', url: '//evil.test' })).toBeNull();
     expect(link({ label: 'Ir', url: 'javascript:alert(1)' })).toBeNull();
   });

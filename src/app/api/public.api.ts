@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
-import { DefaultService } from './generated/api/default.service';
+import { DefaultService } from './generated/core/api/default.service';
 
 /** Anonymous endpoints. The interceptor sends neither tokens nor cookies here. */
 @Injectable({ providedIn: 'root' })

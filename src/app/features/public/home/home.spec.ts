@@ -42,7 +42,7 @@ describe('home page', () => {
 
     expect(root.textContent).toContain('Pronto publicaremos');
     expect(headings(root)).toEqual(['Contacto']);
-    expect(root.querySelector('.shortcuts')?.textContent).not.toContain('Productos');
+    expect(root.querySelector('#productos')).toBeNull();
   });
 
   it('keeps the page usable and offers a retry when the API fails', async () => {

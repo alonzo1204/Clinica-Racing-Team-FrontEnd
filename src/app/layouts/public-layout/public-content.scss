@@ -64,6 +64,26 @@
     gap: var(--crt-space-3);
   }
 
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--crt-space-2);
+    margin: 0 0 var(--crt-space-4);
+    padding: 0;
+    list-style: none;
+    font-size: var(--crt-text-sm);
+    color: var(--crt-text-muted);
+
+    li + li::before {
+      content: '/';
+      margin-right: var(--crt-space-2);
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
   .cta {
     display: inline-flex;
     align-items: center;

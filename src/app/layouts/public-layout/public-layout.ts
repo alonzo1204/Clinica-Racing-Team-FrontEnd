@@ -40,6 +40,7 @@ export class PublicLayout {
   );
   protected readonly links = [
     { label: 'Inicio', path: '/' },
+    { label: 'Productos', path: '/productos' },
     { label: 'Servicios', path: '/servicios' },
     { label: 'Proyectos', path: '/proyectos' },
     { label: 'Galería', path: '/galeria' },

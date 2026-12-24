@@ -76,11 +76,13 @@ function send(res, status, data, cache = 'no-store') {
   );
 }
 
-function api(req, res, path, body) {
+function api(req, res, url, body) {
+  const path = url.pathname.slice(7);
   if (path === '/health/ready') return send(res, 200, { status: 'ready' });
   // Like the backend: CMS reads carry no cache directive.
   if (path.startsWith('/public/')) {
-    return publicContent(res, path, (r, status, data) => send(r, status, data, null));
+    const reply = (r, status, data) => send(r, status, data, null);
+    return publicContent(res, path, reply, url.searchParams);
   }
   const realm = path.split('/')[1];
   const config = realms[realm];
@@ -129,9 +131,7 @@ createServer((req, res) => {
   if (req.url.startsWith('/api/v1/')) {
     let raw = '';
     req.on('data', (chunk) => (raw += chunk));
-    req.on('end', () =>
-      api(req, res, new URL(req.url, origin).pathname.slice(7), raw ? JSON.parse(raw) : {}),
-    );
+    req.on('end', () => api(req, res, new URL(req.url, origin), raw ? JSON.parse(raw) : {}));
     return;
   }
   const upstream = forward(

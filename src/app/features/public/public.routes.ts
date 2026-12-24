@@ -24,6 +24,14 @@ export const PUBLIC_ROUTES: Routes = [
         path: 'proyectos/:slug',
         loadComponent: () => import('./projects/project-detail').then((m) => m.ProjectDetail),
       },
+      {
+        path: 'productos',
+        loadComponent: () => import('./products/products').then((m) => m.Products),
+      },
+      {
+        path: 'productos/:slug',
+        loadComponent: () => import('./products/product-detail').then((m) => m.ProductDetail),
+      },
       { path: 'galeria', loadComponent: () => import('./gallery/gallery').then((m) => m.Gallery) },
       { path: 'contacto', loadComponent: () => import('./contact/contact').then((m) => m.Contact) },
       {

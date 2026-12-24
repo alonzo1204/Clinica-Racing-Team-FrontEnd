@@ -1,5 +1,6 @@
 // Fictitious CMS fixtures. They exist only inside the test stub and never ship.
 import { readFileSync } from 'node:fs';
+import { URLSearchParams } from 'node:url';
 
 const id = (n) => `00000000-0000-4000-8000-00000000000${n}`;
 const media = (n, slot, alt, stage) => ({
@@ -58,8 +59,92 @@ const about = {
 const picture = readFileSync('public/assets/branding/logo-crt-320.webp');
 const page = (items) => ({ page: 1, pageSize: 100, items });
 
+const brand = { id: id(5), name: 'Marca de prueba' };
+const category = { id: id(6), name: 'Categoría de prueba' };
+const product = (n, changes = {}) => ({
+  id: `00000000-0000-4000-8000-${String(100 + n).padStart(12, '0')}`,
+  slug: n === 1 ? 'producto-de-prueba' : `producto-de-prueba-${n}`,
+  name: n === 1 ? 'Producto de prueba' : `Producto de prueba ${n}`,
+  sku: `TEST-${n}`,
+  summary: 'Resumen ficticio.',
+  description: 'Descripción ficticia del producto.',
+  brand,
+  category,
+  priceMode: 'FIXED',
+  price: '100.00',
+  effectivePrice: '100.00',
+  saving: '0.00',
+  promotion: null,
+  currency: 'PEN',
+  availability: 'AVAILABLE',
+  featured: false,
+  images: [media(1, 'primary', 'Foto frontal'), media(2, 'additional', 'Foto lateral')],
+  identifiers: [{ type: 'MPN', code: 'FICTICIO-1' }],
+  attributes: { material: 'Material de prueba' },
+  fitment: 'SPECIFIC',
+  compatibilities: [
+    {
+      manufacturerId: id(5),
+      manufacturerName: 'Fabricante de prueba',
+      model: 'Modelo X',
+      yearFrom: 2020,
+      yearTo: 2022,
+    },
+  ],
+  seo: {},
+  url: null,
+  whatsappUrl: null,
+  ...changes,
+});
+const products = [
+  product(1),
+  product(2, {
+    availability: 'OUT_OF_STOCK',
+    priceMode: 'CONSULT',
+    price: null,
+    effectivePrice: null,
+    images: [media(9, 'primary', 'Foto perdida')],
+  }),
+  ...Array.from({ length: 12 }, (_, i) => product(i + 3)),
+];
+const definition = {
+  key: 'material',
+  name: 'Material',
+  unit: null,
+  type: 'TEXT',
+  options: [],
+  filterable: true,
+};
+const card = (item) => ({
+  kind: 'product',
+  id: item.id,
+  slug: item.slug,
+  title: item.name,
+  code: item.sku,
+  price: item.price,
+  currency: item.currency,
+  effectivePrice: item.effectivePrice,
+  saving: item.saving,
+  promotion: null,
+  availability: item.availability,
+  mediaId: item.images[0].mediaId,
+});
+
+/** The few filters the browser tests exercise. */
+function productList(query) {
+  const size = Number(query.get('pageSize') ?? 20);
+  const start = (Number(query.get('page') ?? 1) - 1) * size;
+  const wanted = query.get('availability');
+  const q = query.get('q')?.toLowerCase();
+  const found = products.filter(
+    (item) =>
+      (!wanted || item.availability === wanted) && (!q || item.name.toLowerCase().includes(q)),
+  );
+  return { page: 1, pageSize: size, items: found.slice(start, start + size) };
+}
+
 /** Returns `false` when the path is not a public read. */
-export function publicContent(res, path, send) {
+export function publicContent(res, path, send, query = new URLSearchParams()) {
   const file = path.match(/^\/public\/media\/([^/]+)\/(thumbnail|medium|large)$/);
   if (file) {
     // Media 9 is published but its file is missing.
@@ -75,8 +160,15 @@ export function publicContent(res, path, send) {
       services: [service],
       gallery: [project],
       sections: [],
-      featured: [],
+      featured: [card(products[0])],
     },
+    '/public/products': productList(query),
+    '/public/products/brands': page([brand]),
+    '/public/products/categories': page([{ ...category, attributes: [definition] }]),
+    '/public/products/producto-de-prueba': products[0],
+    '/public/products/producto-de-prueba/related': { items: [card(products[1])] },
+    '/public/products/producto-de-prueba-2': products[1],
+    '/public/products/producto-de-prueba-2/related': { items: [] },
     '/public/services': page([service]),
     '/public/services/servicio-de-prueba': service,
     '/public/gallery': page([project]),

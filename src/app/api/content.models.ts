@@ -86,10 +86,13 @@ export interface Banner {
   readonly mobile: ContentImage | null;
 }
 
-/** Featured product or motorcycle. There are no detail pages yet. */
+/** Featured product or motorcycle. Only products have a detail page so far. */
 export interface Offer {
   readonly id: string;
+  readonly slug: string | null;
+  readonly code: string | null;
   readonly kind: 'product' | 'motorcycle';
+  readonly available: boolean;
   readonly title: string;
   readonly price: string | null;
   readonly previousPrice: string | null;

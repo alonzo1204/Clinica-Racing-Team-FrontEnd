@@ -1,0 +1,164 @@
+<app-crt-load-state [resource]="resource" />
+@if (product(); as item) {
+  <article class="crt-fade-in">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/productos" [queryParams]="lastView.params">Productos</a></li>
+        @if (item.categoryId && item.category) {
+          <li>
+            <a routerLink="/productos" [queryParams]="{ categoria: item.categoryId }">{{
+              item.category
+            }}</a>
+          </li>
+        }
+        <li aria-current="page">{{ item.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="product">
+      <div class="gallery">
+        <button
+          type="button"
+          class="gallery__main"
+          [disabled]="!item.images.length"
+          (click)="viewing.set(selected())"
+        >
+          <app-crt-media
+            ratio="1"
+            fit="contain"
+            sizes="(min-width: 64rem) 36rem, 100vw"
+            [image]="picture()"
+            [priority]="true"
+          />
+          <span class="crt-sr-only">Ampliar imagen de {{ item.name }}</span>
+        </button>
+        @if (item.images.length > 1) {
+          <ul class="gallery__thumbs" aria-label="Imágenes del producto">
+            @for (image of item.images; track image.id; let index = $index) {
+              <li>
+                <button
+                  type="button"
+                  [attr.aria-pressed]="index === selected()"
+                  [attr.aria-label]="'Ver imagen ' + (index + 1) + ': ' + image.alt"
+                  (click)="selected.set(index)"
+                >
+                  <app-crt-media ratio="1" fit="contain" sizes="5rem" [image]="image" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
+        <app-crt-lightbox [images]="item.images" [showGrid]="false" [(index)]="viewing" />
+      </div>
+
+      <div class="info">
+        @if (item.brand) {
+          <p class="meta">{{ item.brand }}</p>
+        }
+        <h1>{{ item.name }}</h1>
+        <p class="meta">SKU {{ item.sku }}</p>
+        <app-crt-badge [tone]="item.available ? 'success' : 'danger'">{{
+          item.available ? 'Disponible' : 'Agotado'
+        }}</app-crt-badge>
+        <p class="price price--large">
+          @if (item.price) {
+            @if (item.previousPrice) {
+              <s><span class="crt-sr-only">Antes </span>{{ item.previousPrice }}</s>
+            }
+            {{ item.price }}
+          } @else {
+            Consultar precio
+          }
+        </p>
+        @if (item.promotion) {
+          <p class="meta">{{ item.promotion }}</p>
+        }
+        <p>{{ item.summary }}</p>
+        @if (!item.available) {
+          <p>Este producto está agotado. Puedes consultarnos cuándo habrá reposición.</p>
+        }
+      </div>
+
+      <div class="buy">
+        @if (enquiry(); as url) {
+          <a class="cta" [href]="url" target="_blank" rel="noopener noreferrer">{{
+            item.available ? 'Consultar por WhatsApp' : 'Consultar reposición'
+          }}</a>
+        } @else {
+          <a class="cta cta--secondary" routerLink="/contacto">Contacto</a>
+        }
+      </div>
+    </div>
+
+    @if (item.description) {
+      <section class="band">
+        <app-crt-section-heading heading="Descripción" />
+        <p class="prose">{{ item.description }}</p>
+      </section>
+    }
+
+    @if (specifications().length) {
+      <section class="band">
+        <app-crt-section-heading heading="Especificaciones" />
+        <dl class="facts">
+          @for (spec of specifications(); track spec.name) {
+            <div>
+              <dt>{{ spec.name }}</dt>
+              <dd>{{ spec.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+
+    @if (item.identifiers.length) {
+      <section class="band">
+        <app-crt-section-heading heading="Códigos de referencia" />
+        <dl class="facts">
+          @for (identifier of item.identifiers; track $index) {
+            <div>
+              <dt>{{ identifier.label }}</dt>
+              <dd>
+                {{ identifier.code }}
+                @if (identifier.context) {
+                  <span class="meta">({{ identifier.context }})</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+    }
+
+    <section class="band">
+      <app-crt-section-heading heading="Compatibilidad" />
+      @if (item.compatibilities.length) {
+        <app-compatibility-list [items]="item.compatibilities" />
+      } @else if (item.universalFit) {
+        <p>Publicado como producto universal. Confirma con nosotros la instalación en tu moto.</p>
+      } @else {
+        <p>Consúltanos para confirmar si es compatible con tu moto.</p>
+      }
+    </section>
+
+    @if (related().length) {
+      <section class="band">
+        <app-crt-section-heading heading="Productos relacionados" />
+        <ul class="cards">
+          @for (other of related(); track other.id) {
+            <li><app-product-card [product]="other" /></li>
+          }
+        </ul>
+      </section>
+    }
+
+    <p>
+      <a class="cta cta--secondary" routerLink="/productos" [queryParams]="lastView.params"
+        >Volver al catálogo</a
+      >
+    </p>
+  </article>
+} @else if (missing()) {
+  <app-not-found />
+}

@@ -61,3 +61,11 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 ## Abiertas
 
 - Hosting, dominio y proxy inverso.
+
+## FE-MP-05 (2026-12-24), propuestas para revisión
+
+- **Un cliente generado por dominio** (`core`, `content`, `catalog`) para sacar lo público del bundle inicial sin editar código generado.
+- **Filtros con formulario GET y botón "Aplicar"**, sin búsqueda mientras se escribe: menos peticiones contra el límite por IP, sin debounce.
+- **Identificadores (UUID) en la URL** para marca y categoría, como los exige la API; sin rutas propias de marca o categoría.
+- **12 productos por página**, sin contador de resultados porque la API no lo publica.
+- **Atributos sin definición en la categoría no se muestran.**

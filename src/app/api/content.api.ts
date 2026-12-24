@@ -16,7 +16,7 @@ import {
   toService,
 } from './content.mappers';
 import { BusinessInfo, HomeContent, Project, Section, Service } from './content.models';
-import { DefaultService } from './generated/api/default.service';
+import { DefaultService } from './generated/content/api/default.service';
 
 export type SectionKey =
   'HOME_INTRO' | 'ABOUT_US' | 'WHY_CHOOSE_US' | 'WORKSHOP_INTRO' | 'CONTACT_INTRO' | 'FAQ';

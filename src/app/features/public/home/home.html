@@ -78,7 +78,12 @@
 @if (products().length) {
   <section id="productos" class="band" appReveal>
     <app-crt-section-heading heading="Productos destacados" />
-    <app-offer-grid [offers]="products()" />
+    <ul class="cards">
+      @for (product of products(); track product.id) {
+        <li><app-product-card [product]="product" /></li>
+      }
+    </ul>
+    <a class="cta cta--secondary" routerLink="/productos">Ver todo el catálogo</a>
   </section>
 }
 

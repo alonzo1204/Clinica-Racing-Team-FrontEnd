@@ -6,7 +6,7 @@
 src/app/core/        config, http, auth, experience (preferencias, movimiento, sonido)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
-src/app/api/         adaptadores por dominio y generated/ (versionado, no editar)
+src/app/api/         adaptadores por dominio y generated/{core,content,catalog} (no editar)
 src/app/shared/      components (login, unavailable) y ui (biblioteca CRT)
 src/app/dev/         showcase, excluido de producción
 src/testing/         utilidades de pruebas
@@ -22,11 +22,11 @@ Dependencias permitidas: `features` usa `core`, `shared`, `layouts` y `api`. `co
 
 `app.routes.server.ts` define el render:
 
-| Ruta                                                                                  | Modo                             |
-| ------------------------------------------------------------------------------------- | -------------------------------- |
-| `/`, `/nosotros`, `/servicios[/:slug]`, `/proyectos[/:slug]`, `/galeria`, `/contacto` | Server                           |
-| `/account/**`, `/admin/**`                                                            | Client (`X-Robots-Tag: noindex`) |
-| Resto                                                                                 | Server, estado 404               |
+| Ruta                                                                                                        | Modo                             |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `/`, `/nosotros`, `/productos[/:slug]`, `/servicios[/:slug]`, `/proyectos[/:slug]`, `/galeria`, `/contacto` | Server                           |
+| `/account/**`, `/admin/**`                                                                                  | Client (`X-Robots-Tag: noindex`) |
+| Resto                                                                                                       | Server, estado 404               |
 
 El contenido viene del CMS, así que nada se prerenderiza y el build no necesita la API. Un slug inexistente responde 404 y un fallo de carga 503.
 
@@ -48,6 +48,17 @@ SEO: el servicio `Seo` gestiona título, descripción, Open Graph, Twitter, cano
 | Contacto, pie, redes         | `/public/settings`          | FE-MP-08           |
 | Productos y motos destacados | `/public/home` (featured)   | FE-MP-08           |
 | Promociones                  | `/public/promotions`        | FE-MP-08           |
+
+## Catálogo
+
+Páginas en `features/public/products` con `CatalogApi` y el cliente `catalog`, ambos en chunks diferidos. `catalog.query` traduce la URL a los filtros de `GET /public/products` y descarta lo que la API rechazaría. `ProductCard` se comparte con el inicio, que usa los destacados de `/public/home` sin pedir el catálogo.
+
+- Sin total de resultados: hay "Siguiente" cuando la página llega completa (12).
+- Marcas y categorías se piden una vez (máximo 100 de cada una).
+- Las vistas filtradas u ordenadas llevan `noindex`; `?pagina=N` tiene canonical propio.
+- El sitemap incluye hasta 1000 productos.
+
+**Un cliente por dominio:** cada uno tiene su `DefaultService` y su token `BASE_PATH` (`provideApiBasePaths`). Solo `core` (autenticación y salud) entra en el bundle inicial.
 
 ## Experiencia
 

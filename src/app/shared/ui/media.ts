@@ -7,7 +7,7 @@ import { ContentImage } from '@api/content.models';
  */
 @Component({
   selector: 'app-crt-media',
-  host: { '[style.aspect-ratio]': 'ratio()' },
+  host: { '[style.aspect-ratio]': 'ratio()', '[class.contain]': "fit() === 'contain'" },
   template: `
     @if (image(); as picture) {
       @if (!failed()) {
@@ -47,6 +47,9 @@ import { ContentImage } from '@api/content.models';
       height: 100%;
       object-fit: cover;
     }
+    :host(.contain) img {
+      object-fit: contain;
+    }
     .placeholder {
       background:
         linear-gradient(115deg, transparent 58%, var(--crt-racing-red) 58% 62%, transparent 62%),
@@ -66,6 +69,8 @@ export class CrtMedia {
   readonly sizes = input('(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 100vw');
   readonly ratio = input('4 / 3');
   readonly priority = input(false);
+  /** Product photos must not be cropped. */
+  readonly fit = input<'cover' | 'contain'>('cover');
 
   protected readonly failed = linkedSignal(() => this.image() === null);
 

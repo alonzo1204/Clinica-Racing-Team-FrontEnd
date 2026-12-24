@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { ProductSummary } from '@api/catalog.models';
 import { ContentApi } from '@api/content.api';
 import { BusinessInfoStore } from '@core/content/business-info';
 import { AnimatedLogo } from '@shared/ui/animated-logo';
@@ -13,6 +14,7 @@ import { businessData, usePageSeo } from '../page';
 import { ContactDetails, hasContact } from '../parts/contact-details';
 import { Cta } from '../parts/cta';
 import { OfferGrid } from '../parts/offer-grid';
+import { ProductCard } from '../parts/product-card';
 import { ProjectCard } from '../parts/project-card';
 import { SectionBlock } from '../parts/section-block';
 import { ServiceCard } from '../parts/service-card';
@@ -32,6 +34,7 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
     ContactDetails,
     Cta,
     OfferGrid,
+    ProductCard,
     ProjectCard,
     SectionBlock,
     ServiceCard,
@@ -63,8 +66,22 @@ export class Home {
       (key) => this.home()?.sections.filter((section) => section.key === key) ?? [],
     ),
   );
-  protected readonly products = computed(
-    () => this.home()?.offers.filter((offer) => offer.kind === 'product') ?? [],
+  /** Featured products come with the home snapshot: the catalogue is never downloaded here. */
+  protected readonly products = computed<readonly ProductSummary[]>(() =>
+    (this.home()?.offers ?? []).flatMap((offer) =>
+      offer.kind === 'product' && offer.slug
+        ? [
+            {
+              ...offer,
+              slug: offer.slug,
+              name: offer.title,
+              sku: offer.code,
+              brand: null,
+              category: null,
+            },
+          ]
+        : [],
+    ),
   );
   protected readonly motorcycles = computed(
     () => this.home()?.offers.filter((offer) => offer.kind === 'motorcycle') ?? [],
@@ -80,7 +97,7 @@ export class Home {
   protected readonly shortcuts = computed(() => [
     { label: 'Servicios', path: '/servicios' },
     { label: 'Proyectos', path: '/proyectos' },
-    ...(this.products().length ? [{ label: 'Productos', path: '/', fragment: 'productos' }] : []),
+    { label: 'Productos', path: '/productos' },
     ...(this.motorcycles().length
       ? [{ label: 'Motocicletas', path: '/', fragment: 'motocicletas' }]
       : []),

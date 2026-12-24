@@ -3,8 +3,8 @@ import { map } from 'rxjs';
 import { AuthApi, Credentials } from '@core/auth/auth-api';
 import { authMode } from '@core/http/api-context';
 import { BROWSER_ORIGIN, CSRF_VALUE, toGrant } from './api-response';
-import { DefaultService } from './generated/api/default.service';
-import { CustomerPrivate } from './generated/model/customerPrivate';
+import { DefaultService } from './generated/core/api/default.service';
+import { CustomerPrivate } from './generated/core/model/customerPrivate';
 
 export type CustomerProfile = CustomerPrivate;
 

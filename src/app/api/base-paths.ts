@@ -1,0 +1,14 @@
+import { inject, makeEnvironmentProviders } from '@angular/core';
+import { API_BASE_URL } from '@core/config/api-base-url';
+import { BASE_PATH as CATALOG_BASE_PATH } from './generated/catalog/variables';
+import { BASE_PATH as CONTENT_BASE_PATH } from './generated/content/variables';
+import { BASE_PATH as CORE_BASE_PATH } from './generated/core/variables';
+
+/** Each generated client has its own token: all of them follow the configured API address. */
+export const provideApiBasePaths = () =>
+  makeEnvironmentProviders(
+    [CORE_BASE_PATH, CONTENT_BASE_PATH, CATALOG_BASE_PATH].map((provide) => ({
+      provide,
+      useFactory: () => inject(API_BASE_URL),
+    })),
+  );

@@ -13,13 +13,13 @@ import {
   SeoFields,
   Service,
 } from './content.models';
-import { BannerPublic } from './generated/model/bannerPublic';
-import { CmsPublic } from './generated/model/cmsPublic';
-import { CommercialCard } from './generated/model/commercialCard';
-import { GalleryPublic } from './generated/model/galleryPublic';
-import { PublicPromotionsGet200ResponseDataItemsInner as PromotionDto } from './generated/model/publicPromotionsGet200ResponseDataItemsInner';
-import { PublicSettings } from './generated/model/publicSettings';
-import { ServicePublic } from './generated/model/servicePublic';
+import { BannerPublic } from './generated/content/model/bannerPublic';
+import { CmsPublic } from './generated/content/model/cmsPublic';
+import { CommercialCard } from './generated/content/model/commercialCard';
+import { GalleryPublic } from './generated/content/model/galleryPublic';
+import { PublicPromotionsGet200ResponseDataItemsInner as PromotionDto } from './generated/content/model/publicPromotionsGet200ResponseDataItemsInner';
+import { PublicSettings } from './generated/content/model/publicSettings';
+import { ServicePublic } from './generated/content/model/servicePublic';
 
 /**
  * The generated types describe the contract, not what actually arrives, so every value is
@@ -223,7 +223,10 @@ export function toOffer(base: string, dto: CommercialCard): Offer | null {
   const effective = money(dto.effectivePrice, dto.currency);
   return {
     id: String(dto.id),
+    slug: text(dto.slug),
+    code: text(dto.code),
     kind: dto.kind,
+    available: dto.availability === 'AVAILABLE',
     title,
     price: effective ?? price,
     previousPrice: effective && price && effective !== price ? price : null,

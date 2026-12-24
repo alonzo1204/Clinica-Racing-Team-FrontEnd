@@ -1,15 +1,21 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-05
+
+- **Integración real**: arrancar el backend, publicar productos propios y revisar listado, filtros, paginación, imágenes, SSR y el número de WhatsApp.
+- Falta en la API: total de resultados, filtro por compatibilidad de moto, inclusión de subcategorías, marca y categoría en los relacionados.
+- Marcas y categorías limitadas a 100; sitemap a 1000 productos.
+- Aprobar el diseño con fotos reales autorizadas (se muestran completas, sin recorte).
+
 ## Revisar de FE-MP-04
 
-- **Integración real**: arrancar el backend, publicar contenido propio y revisar las páginas con `CRT_API_ORIGIN`.
-- Aprobar el diseño con contenido real; fotos verticales u horizontales se recortan a 4:3.
-- Listados limitados a 100 elementos, sin paginación.
-- El bundle inicial queda a 9 kB del aviso: el cliente generado está en el chunk inicial y crecerá en FE-MP-05.
+- **Integración real** del contenido público con `CRT_API_ORIGIN`.
+- Aprobar el diseño con contenido real; fotos de servicios y proyectos se recortan a 4:3.
+- Listados de servicios y galería limitados a 100 elementos, sin paginación.
 
 ## Contenido pendiente del propietario
 
-Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, horarios, redes), banner `HOME_HERO` con foto autorizada, secciones `ABOUT_US` y `CONTACT_INTRO`, servicios y proyectos con imágenes.
+Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, horarios, redes), banner `HOME_HERO` con foto autorizada, secciones `ABOUT_US` y `CONTACT_INTRO`, servicios y proyectos con imágenes, y productos con marca, categoría, precio y fotos.
 
 ## Revisar de FE-MP-03
 
@@ -23,7 +29,7 @@ Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, ho
 
 ## Riesgos para el backend o el despliegue
 
-- **Imágenes públicas `no-store`** y dentro del límite global de 100 peticiones por IP cada 15 min: una galería lo agota. Subir el límite o excluir/cachear las imágenes antes de producción.
+- **Imágenes públicas `no-store`** y dentro del límite global de 100 peticiones por IP cada 15 min: una galería o unas páginas de catálogo (12 imágenes cada una) lo agotan. Subir el límite o excluir/cachear las imágenes antes de producción.
 - Definir `CRT_API_ORIGIN`, `PUBLIC_SITE_ORIGIN` y `NG_ALLOWED_HOSTS` en el hosting.
 - **Límites por IP**: con `trust proxy` desactivado, detrás de un proxy inverso todos comparten los cupos (global 100, refresh 30 cada 15 min). Resolver en el backend antes de producción.
 - Frontend y API deben compartir origen (cookies `SameSite=Strict`).

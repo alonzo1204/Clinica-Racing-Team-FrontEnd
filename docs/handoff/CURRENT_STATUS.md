@@ -1,11 +1,11 @@
 # Estado actual
 
-**FE-MP-04 · Web pública y CMS** (2026-12-24): implementado y validado en local con **API simulada**. Publicado en `main`; pendiente de revisión externa. Ver el CI en GitHub Actions.
+**FE-MP-05 · Catálogo de productos** (2026-12-24): implementado y validado en local con **API simulada**. Publicado en `main`; pendiente de revisión externa. Ver el CI en GitHub Actions.
 
-Inicio, Nosotros, Servicios y detalle, Proyectos y detalle, Galería y Contacto, con SSR, SEO y WhatsApp. Contrato actualizado a backend `c941608`.
+Listado y detalle en `/productos`, filtros y paginación según contrato, consulta por WhatsApp, destacados en el inicio, SSR y SEO. Cliente API dividido por dominio: bundle inicial **382.94 kB**. Contrato en backend `70144c4`.
 
-**Sin integración real**: ni contenido público ni autenticación (FE-MP-02 sigue parcial).
+**Sin integración real**: catálogo, contenido público y autenticación (FE-MP-02 sigue parcial).
 
-Siguiente: FE-MP-05 (no iniciado).
+Siguiente: FE-MP-06 (no iniciado).
 
 [Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

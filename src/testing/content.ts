@@ -40,3 +40,40 @@ export const emptyHome = {
   sections: [],
   featured: [],
 };
+
+export const PRODUCT_ID = '00000000-0000-4000-8000-000000000002';
+
+export const productDto = {
+  id: PRODUCT_ID,
+  slug: 'producto-de-prueba',
+  name: 'Producto de prueba',
+  sku: 'TEST-001',
+  summary: 'Resumen ficticio.',
+  description: 'Descripción ficticia.',
+  brand: { id: MEDIA_ID, name: 'Marca de prueba' },
+  category: { id: MEDIA_ID, name: 'Categoría de prueba' },
+  priceMode: 'FIXED',
+  price: '100.00',
+  effectivePrice: '80.00',
+  saving: '20.00',
+  promotion: null,
+  currency: 'PEN',
+  availability: 'AVAILABLE',
+  featured: false,
+  images: [{ mediaId: MEDIA_ID, slot: 'primary', alt: 'Foto', url: 'https://evil.test/x' }],
+  identifiers: [{ type: 'EAN', code: '0000000000000' }],
+  attributes: { material: 'Acero de prueba', desconocido: 'x' },
+  fitment: 'SPECIFIC',
+  compatibilities: [
+    {
+      manufacturerId: MEDIA_ID,
+      manufacturerName: 'Fabricante de prueba',
+      model: 'Modelo X',
+      yearFrom: 2020,
+      yearTo: 2022,
+    },
+  ],
+  seo: {},
+  url: null,
+  whatsappUrl: null,
+};

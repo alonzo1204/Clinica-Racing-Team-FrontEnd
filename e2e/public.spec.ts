@@ -18,6 +18,8 @@ for (const [path, heading] of [
   ['/proyectos/proyecto-de-prueba', 'Proyecto de prueba'],
   ['/galeria', 'Galería'],
   ['/contacto', 'Contacto'],
+  ['/productos', 'Productos y repuestos'],
+  ['/productos/producto-de-prueba', 'Producto de prueba'],
 ]) {
   test(`${path} is server rendered with status 200 and its own head`, async ({ request }) => {
     const response = await request.get(path);
@@ -39,7 +41,7 @@ test('the home head carries structured data from published settings', async ({ r
   expect(html).toContain('name="twitter:card"');
 });
 
-for (const path of ['/servicios/no-existe', '/proyectos/no-existe']) {
+for (const path of ['/servicios/no-existe', '/proyectos/no-existe', '/productos/no-existe']) {
   test(`${path} answers 404 and is not indexable`, async ({ page }) => {
     const response = await page.goto(path);
 
@@ -56,6 +58,7 @@ test('robots and sitemap use the configured domain', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('https://crt.example.test/servicios/servicio-de-prueba');
   expect(sitemap).toContain('https://crt.example.test/proyectos/proyecto-de-prueba');
+  expect(sitemap).toContain('https://crt.example.test/productos/producto-de-prueba');
   expect(sitemap).not.toContain('/account');
 });
 
@@ -170,7 +173,16 @@ for (const [name, width, height] of [
   test(`${name}: public pages have no horizontal overflow`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
 
-    for (const path of ['/', '/nosotros', '/servicios', '/proyectos', '/galeria', '/contacto']) {
+    for (const path of [
+      '/',
+      '/nosotros',
+      '/productos',
+      '/productos/producto-de-prueba',
+      '/servicios',
+      '/proyectos',
+      '/galeria',
+      '/contacto',
+    ]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(
@@ -199,6 +211,7 @@ for (const [path, selector] of [
   ['/servicios', 'app-service-card'],
   ['/nosotros', 'app-section-block'],
   ['/servicios/servicio-de-prueba', 'article'],
+  ['/productos/producto-de-prueba', '.product'],
 ]) {
   test(`${path} hydrates without redrawing the server rendered content`, async ({ page }) => {
     await page.addInitScript((target) => {

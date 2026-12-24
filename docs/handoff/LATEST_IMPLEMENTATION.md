@@ -1,15 +1,15 @@
-# Última implementación: FE-MP-04
+# Última implementación: FE-MP-05
 
-- Rutas: `/`, `/nosotros`, `/servicios`, `/servicios/:slug`, `/proyectos`, `/proyectos/:slug`, `/galeria`, `/contacto`.
-- `ContentApi` tipado y validado; carga, vacío, error y reintento.
-- Navegación responsive con menú móvil y pie con datos publicados.
-- Enlaces de WhatsApp desde la configuración del backend.
-- SSR con estados 200/404/503, SEO, `robots.txt` y `sitemap.xml`.
-- Imágenes responsive, reserva si faltan y visor accesible.
-- Contrato y cliente regenerados (backend `c941608`). Sin dependencias nuevas ni recursos multimedia nuevos.
+- Rutas: `/productos`, `/productos/:slug`.
+- `CatalogApi` con mappers validados; filtros y página en la URL; las peticiones obsoletas se cancelan.
+- `ProductCard` (listado, relacionados e inicio) y `CompatibilityList` (reutilizable en FE-MP-06).
+- Detalle: galería con visor, precio, disponibilidad, SKU, códigos, especificaciones, compatibilidad, relacionados y CTA fijo en móvil.
+- WhatsApp con producto, marca, SKU, URL y disponibilidad o reposición.
+- SSR 200/404/503, canonical, JSON-LD (`Product`, `Offer` solo con precio, `BreadcrumbList`) y productos en el sitemap.
+- Cliente generado en `core`, `content` y `catalog`. Contrato `70144c4`. Sin dependencias nuevas.
 
-Endpoints y secciones administrables: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md). Variables de despliegue: [README](../../README.md).
+Endpoints y filtros: [API_COMPATIBILITY.md](../contracts/API_COMPATIBILITY.md). Diseño: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md).
 
 ```text
-feat(frontend): build cinematic public website and CMS integration [FE-MP-04]
+feat(frontend): implement premium product catalog and optimize API loading [FE-MP-05]
 ```

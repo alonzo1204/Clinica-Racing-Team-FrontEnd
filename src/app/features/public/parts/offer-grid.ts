@@ -5,7 +5,7 @@ import { CrtCard } from '@shared/ui/card';
 import { CrtMedia } from '@shared/ui/media';
 import { whatsappUrl } from '@shared/util/links';
 
-/** Featured products or motorcycles. Catalogue pages do not exist yet, so only enquiries. */
+/** Featured motorcycles. Their catalogue pages do not exist yet, so only enquiries. */
 @Component({
   selector: 'app-offer-grid',
   imports: [CrtCard, CrtMedia],
