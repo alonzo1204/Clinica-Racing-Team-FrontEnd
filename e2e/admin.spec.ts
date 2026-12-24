@@ -100,7 +100,9 @@ test('loads the relation selects and requires exactly one promotion target', asy
   await expect(page.getByRole('alert').filter({ hasText: 'un destino' })).toBeVisible();
 });
 
-test('uploads an image with local validation and lists it', async ({ page }) => {
+test('uploads an image with local validation and lists it', async ({ page }, info) => {
+  // The stub keeps what was uploaded: each attempt needs its own name.
+  const name = `foto_e2e_${info.repeatEachIndex}_${info.retry}.png`;
   await signIn(page, '/admin/multimedia');
   const picker = page.getByLabel(/Archivo/);
 
@@ -115,16 +117,16 @@ test('uploads an image with local validation and lists it', async ({ page }) => 
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
     'base64',
   );
-  await picker.setInputFiles({ name: 'foto e2e.png', mimeType: 'image/png', buffer: png });
+  await picker.setInputFiles({ name: name.replace('_', ' '), mimeType: 'image/png', buffer: png });
   const request = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/media'));
   await page.getByRole('button', { name: 'Subir' }).click();
   expect((await request).headers()).toMatchObject({
     'content-type': 'image/png',
-    'x-file-name': 'foto_e2e.png',
+    'x-file-name': name,
     'x-crt-csrf': '1',
   });
   await expect(page.getByRole('status').filter({ hasText: 'subida' })).toBeVisible();
-  await expect(page.getByRole('listitem').filter({ hasText: 'foto_e2e.png' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: name })).toBeVisible();
 });
 
 test('returns to login when the session expires', async ({ page }) => {
