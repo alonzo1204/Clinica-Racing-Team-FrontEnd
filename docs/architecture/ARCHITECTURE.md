@@ -72,6 +72,10 @@ Páginas en `features/public/motorcycles` con `MotorcycleApi` y el cliente `moto
 
 `SearchApi` (cliente `search`) alimenta el panel de `features/public/search`, diferido desde la cabecera, y la página `/buscar`. `search.mappers` decide el destino de cada resultado y agrupa sin reordenar. `features/public/promotions` usa `ContentApi.promotions`. Para reutilizar: `CrtCountdown` (`shared/ui`), `PriceBlock`, `PromotionCard` y `CampaignTerms` (`features/public/parts`).
 
+## Compra de boletos
+
+`features/public/checkout` es diferido y se renderiza solo en el navegador. Sus rutas proveen un `HttpClient` con XHR (progreso de subida) y `CheckoutApi`, escrito a mano para elegir la credencial en cada llamada: el interceptor no sustituye una `Authorization` explícita ni la reintenta. Nada se guarda en el navegador.
+
 ## Panel administrativo
 
 `features/admin` se define por datos: cada entidad es un `Resource` (permisos, adaptador, columnas, campos) y comparte `ResourceList` y `ResourceEditor`. Los campos construyen formularios reactivos (`shared/form`) y el cuerpo de la petición; hay que declarar **todos** los campos del contrato, porque el backend reemplaza el contenido al editar.

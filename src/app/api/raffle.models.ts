@@ -30,6 +30,9 @@ export interface Raffle {
   readonly closesAt: string;
   readonly drawAt: string;
   readonly price: string | null;
+  /** Exact decimal and currency, for estimates. */
+  readonly unitPrice: string;
+  readonly currency: string;
   /** Published number of tickets. It says nothing about how many are left. */
   readonly capacity: number | null;
   readonly winnerMode: 'INTERNAL_DRAW' | 'EXTERNAL_RESULT';
@@ -54,6 +57,8 @@ export interface Prize {
 }
 
 export interface RaffleTerms {
+  /** Exact version the buyer accepts. */
+  readonly id: string;
   readonly title: string;
   readonly version: number;
   readonly publishedOn: string | null;

@@ -1,5 +1,14 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-11 (antes de cobrar)
+
+- **Probar toda la compra contra un backend aislado** con cuentas de prueba: CSRF, `Origin`, idempotencia, caducidad, subida, revisión y emisión.
+- El invitado no puede pagar después de recargar o cerrar la página: el permiso vive solo en memoria y el backend no permite recuperarlo para pagar. La reserva vence sola.
+- El límite de 10 MB es el valor por defecto del backend (`MEDIA_MAX_BYTES`): confirmar el de producción.
+- El paso «ingresar» desde la compra no vuelve solo al sorteo.
+- Historial de compras, reclamar compras de invitado y reenviar boletos: FE-MP-12.
+- PayCap: sin contrato. La validación automática no se expone; solo se muestran los estados.
+
 ## Revisar de FE-MP-10
 
 - Aprobar el diseño con premios y fotos reales.

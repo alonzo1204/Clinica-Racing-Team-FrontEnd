@@ -101,3 +101,10 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - Las llamadas con sesión de la cuenta renuevan el token antes y no reintentan ante 401, porque 401 también significa código erróneo.
 - Cliente generado `account` aparte para no crecer el bundle inicial.
 - `.gitleaksignore` solo admite huellas de falsos positivos revisados, sin desactivar reglas.
+
+## FE-MP-10 y FE-MP-11 (2026-12-24), propuestas para revisión
+
+- Resultados de sorteo solo con estado `COMPLETED`; no se inventa disponibilidad.
+- `CheckoutApi` manual por las tres credenciales; modelos comprobados en tiempo de ejecución.
+- Permisos de invitado y de consulta solo en memoria, aunque al recargar se pierdan.
+- Tras un resultado desconocido se conserva el pedido y su clave hasta una respuesta definitiva.

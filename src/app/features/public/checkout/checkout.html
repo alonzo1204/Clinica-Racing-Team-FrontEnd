@@ -1,0 +1,130 @@
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a routerLink="/sorteos">Sorteos</a></li>
+    <li><a [routerLink]="['/sorteos', slug()]">Detalle</a></li>
+    <li aria-current="page">Participar</li>
+  </ol>
+</nav>
+
+<app-crt-section-heading [level]="1" heading="Participar">
+  @if (view()?.raffle; as raffle) {
+    <p class="lead">{{ raffle.name }} · {{ raffle.price }} por boleto</p>
+  }
+</app-crt-section-heading>
+
+<ol class="actions" aria-label="Pasos">
+  <li [attr.aria-current]="!purchase() ? 'step' : null">1. Tus boletos</li>
+  <li [attr.aria-current]="paying() ? 'step' : null">2. Pago</li>
+  <li [attr.aria-current]="purchase() && !paying() ? 'step' : null">3. Estado</li>
+</ol>
+
+<p class="error" role="alert">{{ error() }}</p>
+
+@if (purchase(); as order) {
+  <section aria-labelledby="order-title">
+    <h2 id="order-title">
+      @switch (order.status) {
+        @case ('PENDING_PAYMENT') {
+          Reserva registrada, pago pendiente
+        }
+        @case ('UNDER_REVIEW') {
+          Comprobante recibido, pago en revisión
+        }
+        @case ('PAYMENT_REJECTED') {
+          Pago rechazado
+        }
+        @case ('CONFIRMED') {
+          Pago confirmado
+        }
+        @case ('EXPIRED') {
+          La reserva venció
+        }
+        @default {
+          Compra cancelada
+        }
+      }
+    </h2>
+    <p>
+      Código de compra: <span class="code">{{ order.code }}</span>
+    </p>
+    <p>{{ order.units }} boletos · {{ order.totalLabel }}</p>
+    <p class="hint">
+      Guarda el código. Con él puedes <a routerLink="/seguimiento">consultar tu compra</a> (se abre
+      una verificación al contacto que registraste).
+    </p>
+
+    @switch (order.status) {
+      @case ('UNDER_REVIEW') {
+        <p>Recibir el comprobante no confirma el pago: el organizador debe revisarlo.</p>
+      }
+      @case ('CONFIRMED') {
+        @if (participation()?.tickets?.length) {
+          <h3>Tus números</h3>
+          <ul class="actions">
+            @for (ticket of participation()!.tickets; track ticket) {
+              <li class="code">{{ ticket }}</li>
+            }
+          </ul>
+        } @else {
+          <p>Tus boletos aparecerán aquí cuando el sistema los emita.</p>
+        }
+      }
+      @case ('PAYMENT_REJECTED') {
+        <p>{{ order.rejection }}</p>
+      }
+    }
+
+    @if (paying()) {
+      <p>Paga antes del {{ deadline() }}.</p>
+      <app-payment-form
+        [purchase]="order"
+        [methods]="view()?.methods ?? []"
+        [busy]="busy()"
+        [progress]="progress()"
+        (submitted)="pay($event)"
+      />
+    }
+
+    <p class="actions">
+      <button appCrtButton variant="secondary" type="button" [loading]="busy()" (click)="refresh()">
+        Actualizar estado
+      </button>
+      @if (order.status === 'PENDING_PAYMENT') {
+        <button appCrtButton variant="ghost" type="button" [disabled]="busy()" (click)="cancel()">
+          Cancelar compra
+        </button>
+      }
+    </p>
+  </section>
+} @else if (uncertain()) {
+  <p>Tu pedido usa un identificador único: comprobarlo no genera una segunda compra.</p>
+  <button appCrtButton type="button" [loading]="busy()" (click)="checkAgain()">Comprobar</button>
+} @else {
+  @for (resource of [raffle, options, terms]; track $index) {
+    @if (resource.isLoading() || resource.error()) {
+      <app-crt-load-state [resource]="resource" />
+    }
+  }
+  @if (view(); as data) {
+    @if (data.open && data.raffle && data.policy && data.terms) {
+      @if (session.isAuthenticated()) {
+        <button appCrtButton variant="ghost" type="button" (click)="resume()">
+          Ver si tengo una compra pendiente
+        </button>
+      }
+      <app-order-form
+        [raffle]="data.raffle"
+        [policy]="data.policy"
+        [terms]="data.terms"
+        [member]="session.profile()"
+        [unitPrice]="data.raffle.unitPrice"
+        [currency]="data.raffle.currency"
+        [busy]="busy()"
+        (submitted)="confirm($event)"
+      />
+    } @else {
+      <p role="status">La compra en línea no está disponible para este sorteo en este momento.</p>
+      <p><a routerLink="/sorteos">Ver otros sorteos</a></p>
+    }
+  }
+}

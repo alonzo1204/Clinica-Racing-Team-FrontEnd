@@ -21,6 +21,9 @@ export const PUBLIC_PAGES = [
 ];
 
 export const serverRoutes: ServerRoute[] = [
+  // Personal data: never rendered on the server nor indexed.
+  { path: 'sorteos/:slug/comprar', renderMode: RenderMode.Client },
+  { path: 'seguimiento', renderMode: RenderMode.Client },
   ...PUBLIC_PAGES.map((path): ServerRoute => ({ path, renderMode: RenderMode.Server })),
   { path: 'account', renderMode: RenderMode.Client },
   { path: 'account/**', renderMode: RenderMode.Client },

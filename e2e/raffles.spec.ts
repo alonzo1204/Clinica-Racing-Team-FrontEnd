@@ -17,7 +17,7 @@ test('the list and detail are server rendered with their own head', async ({ req
   expect((await request.get('/sorteos/no-existe')).status()).toBe(404);
 });
 
-test('an open raffle shows published data and offers no purchase', async ({ page }) => {
+test('an open raffle shows published data and links to the purchase', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto('/sorteos');
@@ -25,10 +25,7 @@ test('an open raffle shows published data and offers no purchase', async ({ page
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sorteo de prueba');
   await expect(page.getByRole('timer')).toContainText('Quedan 4 d');
-  await expect(
-    page.getByText('La compra de boletos en línea aún no está disponible.'),
-  ).toBeVisible();
-  await expect(page.getByRole('button', { name: /comprar|participar/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Participar' })).toBeVisible();
   await expect(page.getByText('Bases de prueba')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Resultados publicados' })).toHaveCount(0);
   await expect(

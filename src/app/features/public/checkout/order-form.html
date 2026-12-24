@@ -1,0 +1,107 @@
+@if (missing(); as field) {
+  <p role="alert">
+    Este sorteo requiere tu {{ field === 'phone' ? 'teléfono' : 'documento' }} y tu cuenta no lo
+    tiene.
+    @if (field === 'phone') {
+      <a routerLink="/account/verificacion">Añádelo en tu cuenta</a>.
+    } @else {
+      Comunícate con el taller para registrarlo.
+    }
+  </p>
+} @else {
+  <form (submit)="$event.preventDefault(); submit()" novalidate>
+    <p class="error" role="alert">{{ problem() }}</p>
+
+    <div class="field" [formGroup]="form">
+      <label for="units">Cantidad de boletos</label>
+      <input
+        id="units"
+        type="number"
+        inputmode="numeric"
+        formControlName="units"
+        [attr.min]="policy().minUnits"
+        [attr.max]="policy().maxUnits"
+        aria-describedby="units-help"
+      />
+      <p id="units-help" class="hint">
+        Entre {{ policy().minUnits }} y {{ policy().maxUnits }} por compra. Los números se asignan
+        al confirmarse el pago.
+      </p>
+    </div>
+
+    <p class="total" role="status">
+      Total estimado: <strong>{{ total() ?? '—' }}</strong>
+    </p>
+
+    @if (member(); as person) {
+      <p>
+        Participas como <strong>{{ person.firstName }} {{ person.lastName }}</strong> ({{
+          person.email
+        }}).
+      </p>
+    } @else {
+      <fieldset [formGroup]="guest">
+        <legend>Tus datos</legend>
+        <p class="hint">
+          No necesitas cuenta. Si ya tienes una, <a routerLink="/account/login">ingresa</a> y vuelve
+          a este sorteo.
+        </p>
+        <div class="field">
+          <label for="firstName">Nombres</label>
+          <input id="firstName" type="text" autocomplete="given-name" formControlName="firstName" />
+        </div>
+        <div class="field">
+          <label for="lastName">Apellidos</label>
+          <input id="lastName" type="text" autocomplete="family-name" formControlName="lastName" />
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" autocomplete="email" formControlName="email" />
+        </div>
+        <div class="field">
+          <label for="country">País (código de 2 letras)</label>
+          <input id="country" type="text" maxlength="2" formControlName="country" />
+        </div>
+        <div class="field">
+          <label for="phone">Teléfono {{ policy().requirePhone ? '' : '(opcional)' }}</label>
+          <input id="phone" type="tel" autocomplete="tel" formControlName="phone" />
+          <p class="hint">Formato internacional, por ejemplo +51999888777.</p>
+        </div>
+        <div class="field">
+          <label for="documentType"
+            >Documento {{ policy().requireDocument ? '' : '(opcional)' }}</label
+          >
+          <select id="documentType" formControlName="documentType">
+            <option value="">Sin documento</option>
+            <option value="DNI">DNI</option>
+            <option value="CE">Carné de extranjería</option>
+            <option value="PASSPORT">Pasaporte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="documentNumber">Número de documento</label>
+          <input
+            id="documentNumber"
+            type="text"
+            autocomplete="off"
+            formControlName="documentNumber"
+          />
+        </div>
+      </fieldset>
+    }
+
+    <details>
+      <summary>{{ terms().title }} (versión {{ terms().version }})</summary>
+      @for (section of terms().sections; track $index) {
+        <h3>{{ section.heading }}</h3>
+        <p class="prose">{{ section.body }}</p>
+      }
+    </details>
+    <label class="choice" [formGroup]="form">
+      <input type="checkbox" formControlName="accepted" />
+      He leído y acepto las bases del sorteo
+    </label>
+
+    <button appCrtButton type="submit" [loading]="busy()">Confirmar compra</button>
+  </form>
+}

@@ -1,0 +1,41 @@
+@use '../../customer/shared/account-forms';
+
+:host {
+  display: block;
+}
+
+.total {
+  font-size: var(--crt-text-lg);
+}
+
+summary {
+  min-height: var(--crt-target-size);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.methods {
+  display: grid;
+  gap: var(--crt-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.methods img {
+  max-width: min(100%, 14rem);
+}
+
+.destination,
+.code {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  max-width: min(100%, 16rem);
+  max-height: 20rem;
+}
+
+progress {
+  width: 100%;
+}

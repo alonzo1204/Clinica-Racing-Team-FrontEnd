@@ -1,0 +1,66 @@
+<app-crt-section-heading [level]="1" heading="Consultar mi compra">
+  <p class="lead">Para compras hechas sin cuenta.</p>
+</app-crt-section-heading>
+
+<p class="error" role="alert">{{ error() }}</p>
+
+@if (result(); as data) {
+  <h2>{{ labels[data.status] }}</h2>
+  <p>{{ data.raffle }} · {{ data.units }} boletos</p>
+  @if (data.confirmedOn) {
+    <p>Confirmado el {{ data.confirmedOn }}</p>
+  }
+  @if (data.tickets.length) {
+    <h3>Tus números</h3>
+    <ul class="actions">
+      @for (ticket of data.tickets; track ticket) {
+        <li class="code">{{ ticket }}</li>
+      }
+    </ul>
+  } @else if (data.status === 'CONFIRMED') {
+    <p>Los boletos aún no se han emitido.</p>
+  }
+  <button appCrtButton variant="secondary" type="button" (click)="restart()">
+    Consultar otra compra
+  </button>
+} @else if (step() === 'request') {
+  <form [formGroup]="start" (ngSubmit)="request()" novalidate>
+    <div class="field">
+      <label for="code">Código de compra</label>
+      <input id="code" type="text" autocomplete="off" spellcheck="false" formControlName="code" />
+      @if (start.controls.code.touched && start.controls.code.invalid) {
+        <p class="error">Revisa el código de compra.</p>
+      }
+    </div>
+    <div class="field">
+      <label for="channel">¿Dónde recibir la verificación?</label>
+      <select id="channel" formControlName="channel">
+        <option value="EMAIL_OTP">Correo: código de 6 dígitos</option>
+        <option value="EMAIL_LINK">Correo: código largo</option>
+        <option value="SMS_OTP">SMS a mi teléfono</option>
+      </select>
+    </div>
+    <button appCrtButton type="submit" [loading]="busy()">Enviar verificación</button>
+  </form>
+} @else {
+  <p role="status">
+    Si el código de compra existe y el canal está disponible, recibirás una verificación.
+  </p>
+  <form (submit)="$event.preventDefault(); verify()" novalidate>
+    <div class="field">
+      <label for="proof">Código recibido</label>
+      <input
+        id="proof"
+        type="text"
+        autocomplete="one-time-code"
+        spellcheck="false"
+        maxlength="64"
+        [formControl]="proof"
+      />
+    </div>
+    <button appCrtButton type="submit" [loading]="busy()">Ver mi compra</button>
+    <button appCrtButton variant="ghost" type="button" (click)="restart()">Volver</button>
+  </form>
+}
+
+<p><a routerLink="/sorteos">Ver sorteos</a></p>

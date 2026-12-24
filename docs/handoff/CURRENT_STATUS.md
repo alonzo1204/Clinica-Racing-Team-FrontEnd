@@ -1,11 +1,11 @@
 # Estado actual
 
-**FE-MP-10 · Sorteos públicos** (2026-12-24): implementado y validado en local con **API simulada**. Pendiente de revisión externa.
+**FE-MP-11 · Compra de boletos** (2026-12-24): implementado y validado en local con **API simulada**. Pendiente de revisión externa. **No está probado contra ningún backend real: no habilitar cobros hasta hacerlo.**
 
-Listado y detalle de sorteos con SSR, premios, bases, cuenta regresiva y resultados publicados. La compra en línea llega con FE-MP-11.
+Compra como cliente o invitado, pago manual con comprobante, estados del servidor y consulta de compra.
 
-**Railway sigue caído** (502). Siguen **sin integración real** FE-MP-02 y 04 a 10.
+**Railway sigue caído** (502). Siguen **sin integración real** FE-MP-02 y 04 a 11.
 
-Siguiente: FE-MP-11 (ver [AUTONOMOUS_RUN.md](AUTONOMOUS_RUN.md)).
+Siguiente: nada automático. FE-MP-12 espera al propietario.
 
-[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)
+[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md) · [Ejecución](AUTONOMOUS_RUN.md)

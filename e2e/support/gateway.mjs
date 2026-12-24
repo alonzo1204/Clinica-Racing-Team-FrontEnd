@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createServer, request as forward } from 'node:http';
 import { adminApi, FULL_PERMISSIONS } from './admin.mjs';
+import { checkoutApi } from './checkout.mjs';
 import { publicContent } from './content.mjs';
 
 const port = Number(process.env.PORT ?? 4000);
@@ -83,6 +84,11 @@ function send(res, status, data, cache = 'no-store') {
 function api(req, res, url, body) {
   const path = url.pathname.slice(7);
   if (path === '/health/ready') return send(res, 200, { status: 'ready' });
+  const member = (access) => {
+    const current = refreshTokens.get(accessTokens.get(access));
+    return current?.realm === 'customer' && !current.rotated && !current.revoked;
+  };
+  if (checkoutApi(req, res, path, body, { send, origin, member })) return;
   // Like the backend: CMS reads carry no cache directive.
   if (path.startsWith('/public/')) {
     const reply = (r, status, data) => send(r, status, data, null);

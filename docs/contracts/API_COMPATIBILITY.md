@@ -159,6 +159,19 @@ Todas bajo `/customer`. Sin endpoints OAuth ni edición de perfil.
 
 `GET /public/raffles`, `/{slug}`, `/{slug}/prizes`, `/{slug}/terms`, `/{slug}/results`. El listado filtra por `SCHEDULED`, `OPEN`, `PAUSED` y `SALES_CLOSED`. No publica disponibilidad ni modo de asignación.
 
+## Compra de boletos (FE-MP-11)
+
+| Operación                                              | Credencial            |
+| ------------------------------------------------------ | --------------------- |
+| `GET /public/raffles/{slug}/payment-methods`           | Ninguna               |
+| `POST /public/raffles/{slug}/guest-session`            | CSRF                  |
+| `POST /public/raffles/{slug}/purchases`                | `Bearer` o `Guest`    |
+| `GET /customer/purchases[/{id}]`, `cancel`, `attempts` | `Bearer` o `Guest`    |
+| `POST /customer/access/request`, `exchange`            | CSRF                  |
+| `GET /customer/purchases/{id}/tickets`                 | `Purchase` o `Bearer` |
+
+La idempotencia es por comprador y clave. El listado de compras es solo para clientes.
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

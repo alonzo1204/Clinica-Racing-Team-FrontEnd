@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { checkoutProviders, leaveCheckoutGuard } from './checkout/checkout.providers';
 
 /** Titles and head tags of content pages are set by each page from its data. */
 export const PUBLIC_ROUTES: Routes = [
@@ -49,6 +50,17 @@ export const PUBLIC_ROUTES: Routes = [
       {
         path: 'sorteos/:slug',
         loadComponent: () => import('./raffles/raffle-detail').then((m) => m.RaffleDetail),
+      },
+      {
+        path: 'sorteos/:slug/comprar',
+        providers: checkoutProviders(),
+        canDeactivate: [leaveCheckoutGuard],
+        loadComponent: () => import('./checkout/checkout').then((m) => m.Checkout),
+      },
+      {
+        path: 'seguimiento',
+        providers: checkoutProviders(),
+        loadComponent: () => import('./checkout/tracking').then((m) => m.Tracking),
       },
       { path: 'buscar', loadComponent: () => import('./search/search').then((m) => m.Search) },
       { path: 'galeria', loadComponent: () => import('./gallery/gallery').then((m) => m.Gallery) },

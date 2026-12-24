@@ -16,7 +16,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const realm = /^\/(admin|customer)\//.exec(path)?.[1];
   // Public endpoints need no cookies, even though both refresh cookies use Path=/.
-  if (!realm) return next(req.clone({ credentials: 'omit' }));
+  if (!realm) {
+    const headers = req.headers.delete('Origin');
+    return next(req.clone({ credentials: 'omit', headers }));
+  }
 
   // The browser owns Origin; the generated client asks for it because the contract lists it.
   let headers = req.headers.delete('Origin').delete(CSRF_HEADER);

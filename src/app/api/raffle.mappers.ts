@@ -48,6 +48,8 @@ export function toRaffle(base: string, value: unknown): Raffle | null {
     closesAt: instant(dto['closesAt']),
     drawAt: instant(dto['drawAt']),
     price: money(dto['unitPrice'], dto['currency']),
+    unitPrice: text(dto['unitPrice']),
+    currency: text(dto['currency']),
     capacity: count(dto['capacity']),
     winnerMode: dto['winnerMode'] === 'EXTERNAL_RESULT' ? 'EXTERNAL_RESULT' : 'INTERNAL_DRAW',
     images: images(base, dto['images']),
@@ -84,6 +86,7 @@ export function toTerms(value: unknown): RaffleTerms | null {
     .filter((item) => item.heading && item.body);
   if (!sections.length) return null;
   return {
+    id: text(dto['id']),
     title: text(dto['title']) || 'Términos y condiciones',
     version: count(dto['version']) ?? 1,
     publishedOn: longDate(dto['publishedAt']),

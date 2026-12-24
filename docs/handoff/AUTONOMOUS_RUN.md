@@ -6,12 +6,11 @@
 | -------- | ------------------------------- | -------- | ------------- |
 | FE-MP-08 | `55e91f6`, `9edeeb4`            | Sí       | Verde         |
 | FE-MP-09 | `cf5a3fb`, `22bbd85`, `ba3cfbc` | Sí       | Verde         |
-| FE-MP-10 | Ver `git log` (FE-MP-10)        | En curso | Por comprobar |
+| FE-MP-10 | `2e67ba1`                       | Sí       | Verde         |
+| FE-MP-11 | Ver `git log` (FE-MP-11)        | En curso | Por comprobar |
 
-- CI de FE-MP-09 falló dos veces antes de pasar: falso positivo de gitleaks y prueba de admin inestable.
-- Validaciones FE-MP-10: `npm run check` OK (190 unit), E2E simuladas, bundle inicial 389.57 kB.
+- Validaciones FE-MP-11: `npm run check` OK (193 unit), E2E simuladas 111/111, bundle inicial 389.50 kB.
 - Bloqueos externos: Railway 502; sin ingreso social en el contrato.
 - Backend `main` = `70144c4`.
 - `angular.json` ya estaba modificado antes de empezar (`analytics: false`): no incluirlo.
-- Java para `api:generate`: JDK portátil en el scratchpad de la sesión (no instalado).
-- Siguiente acción: comprobar push y CI de FE-MP-10; si pasan, FE-MP-11.
+- Siguiente acción: comprobar CI de FE-MP-11 y publicar `AUTONOMOUS_RUN_REPORT.md`. **No iniciar FE-MP-12.**

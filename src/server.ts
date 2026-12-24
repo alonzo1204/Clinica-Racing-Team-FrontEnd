@@ -20,6 +20,14 @@ app.use(['/account', '/admin'], (_req, res, next) => {
   next();
 });
 
+/** Checkout and tracking handle personal data. */
+app.use(/^\/(seguimiento|sorteos\/[^/]+\/comprar)/, (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+});
+
 /** Internal search results must not be indexed, whatever the term. */
 app.use('/buscar', (_req, res, next) => {
   res.setHeader('X-Robots-Tag', 'noindex');

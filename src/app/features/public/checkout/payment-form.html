@@ -1,0 +1,61 @@
+<h2>Paga {{ purchase().totalLabel }}</h2>
+<p>Paga el monto completo en uno de estos medios y sube tu comprobante.</p>
+
+<ul class="methods">
+  @for (method of methods(); track method.id) {
+    <li>
+      <h3>{{ method.name }} · {{ method.type }}</h3>
+      <p>Titular: {{ method.holder }}</p>
+      <p class="destination">{{ method.destination }}</p>
+      @if (method.qrUrl) {
+        <img [src]="method.qrUrl" [alt]="'Código QR de ' + method.name" loading="lazy" />
+      }
+      <p class="prose">{{ method.instructions }}</p>
+    </li>
+  }
+</ul>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <p class="error" role="alert">{{ problem() }}</p>
+  <div class="field">
+    <label for="method">Medio con el que pagaste</label>
+    <select id="method" formControlName="methodId">
+      <option value="">Elige uno</option>
+      @for (method of methods(); track method.id) {
+        <option [value]="method.id">{{ method.name }}</option>
+      }
+    </select>
+  </div>
+  <div class="field">
+    <label for="reference">Número de operación</label>
+    <input
+      id="reference"
+      type="text"
+      autocomplete="off"
+      maxlength="80"
+      formControlName="reference"
+    />
+  </div>
+  <div class="field">
+    <label for="operationAt">Fecha y hora del pago</label>
+    <input id="operationAt" type="datetime-local" formControlName="operationAt" />
+  </div>
+  <div class="field">
+    <label for="receipt">Imagen del comprobante (JPG, PNG o WebP, máximo 10 MB)</label>
+    <input
+      id="receipt"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      (change)="choose($event)"
+    />
+  </div>
+  @if (preview(); as url) {
+    <img class="preview" [src]="url" alt="Vista previa del comprobante" />
+  }
+  @if (progress() !== null) {
+    <progress max="100" [value]="progress()" aria-label="Envío del comprobante">
+      {{ progress() }}%
+    </progress>
+  }
+  <button appCrtButton type="submit" [loading]="busy()">Enviar comprobante</button>
+</form>

@@ -31,11 +31,10 @@
         }
         <app-raffle-timing [raffle]="item" (expired)="recheck()" />
 
-        <!-- Online purchase does not exist yet: no button pretends otherwise. -->
         @if (item.eligible) {
-          <p>La compra de boletos en línea aún no está disponible.</p>
+          <a class="cta" [routerLink]="['/sorteos', item.slug, 'comprar']">Participar</a>
           @if (view()?.enquiry; as url) {
-            <a class="cta" [href]="url" target="_blank" rel="noopener noreferrer"
+            <a class="cta cta--secondary" [href]="url" target="_blank" rel="noopener noreferrer"
               >Consultar por WhatsApp</a
             >
           }
@@ -144,6 +143,7 @@
 
     <div class="actions">
       <a class="cta cta--secondary" routerLink="/sorteos">Todos los sorteos</a>
+      <a class="cta cta--secondary" routerLink="/seguimiento">Consultar mi compra</a>
     </div>
   </article>
 } @else if (missing()) {
