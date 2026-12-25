@@ -24,4 +24,4 @@ Validado en local: `check` (211 unitarias), `e2e` 141/141, `npm audit` 0, gitlea
 
 Bloqueos: backend no desplegado; decisión NO-GO.
 
-Siguiente: commit, push y verificar CI (incluido `container`); registrar el resultado.
+Publicado: `7dec1c8` y `23b18ea`; CI #24 correcto. **Pipeline terminado.** Sin acciones pendientes del pipeline.

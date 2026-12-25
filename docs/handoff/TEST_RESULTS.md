@@ -12,7 +12,9 @@
 
 Firefox, WebKit y Lighthouse: medidos en [FE-MP-16](../audit/UX_ACCESSIBILITY_AUDIT.md), no repetidos.
 
-**No ejecutado**: Docker en local (lo hace CI), despliegue, backend real.
+CI #24 (`23b18ea`): correcto, incluida la construcción y el arranque de la imagen. CI #23 falló en una prueba E2E que no esperaba el cierre de un diálogo; corregida y confirmada.
+
+**No ejecutado**: Docker en local, despliegue, backend real.
 
 ## Reales contra Railway
 

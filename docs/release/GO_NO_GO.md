@@ -9,7 +9,7 @@ Frontend **implementado** y candidato a probarse en staging. **Staging no valida
 | Criterio                    | Estado         | Evidencia                                                                                   |
 | --------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
 | Build                       | PASS           | 390.30 kB (aviso 400, error 500)                                                            |
-| CI                          | PASS           | Ver [informe final](../handoff/FINAL_PROJECT_REPORT.md)                                     |
+| CI                          | PASS           | CI #24 (`23b18ea`); [informe final](../handoff/FINAL_PROJECT_REPORT.md)                     |
 | Seguridad del frontend      | PASS           | [Auditoría](../audit/SECURITY_AUDIT.md), `npm audit` 0, gitleaks sin hallazgos; sin pentest |
 | Accesibilidad               | BLOCKED        | axe sin violaciones; faltan lector de pantalla y dispositivos reales                        |
 | Rendimiento                 | BLOCKED        | Solo laboratorio; LCP de inicio 2.6 s; sin datos de campo                                   |

@@ -42,14 +42,15 @@ Backend `090703b`, OpenAPI 3.1, 222 rutas; copia y huella en `docs/contracts`. N
 | Seguridad                | `npm audit` 0; sin secretos; [detalle](../audit/SECURITY_AUDIT.md)                              |
 | Rendimiento              | Bundle inicial 390.30 kB (103.21 kB transferidos); [laboratorio](../audit/PERFORMANCE_AUDIT.md) |
 | Accesibilidad            | axe sin violaciones en 61 rutas; sin declaración WCAG                                           |
-| Contenedor               | No probado en local (sin Docker); lo construye y arranca CI                                     |
+| Contenedor               | Construido y arrancado en CI (sano, sin root, parada limpia); sin probar en local               |
 
 ## CI y publicación
 
-| Etapa    | Commit                | CI           |
-| -------- | --------------------- | ------------ |
-| FE-MP-16 | `e841b7a`             | #22 correcto |
-| FE-MP-17 | pendiente de publicar | pendiente    |
+| Etapa                   | Commit    | CI                                                             |
+| ----------------------- | --------- | -------------------------------------------------------------- |
+| FE-MP-16                | `e841b7a` | #22 correcto                                                   |
+| FE-MP-17                | `7dec1c8` | #23 falló: una prueba E2E con una condición de carrera         |
+| Corrección de la prueba | `23b18ea` | #24 correcto (`quality`, `container`, `api-client`, `secrets`) |
 
 ## Estado externo
 
