@@ -108,3 +108,12 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - `CheckoutApi` manual por las tres credenciales; modelos comprobados en tiempo de ejecución.
 - Permisos de invitado y de consulta solo en memoria, aunque al recargar se pierdan.
 - Tras un resultado desconocido se conserva el pedido y su clave hasta una respuesta definitiva.
+
+## FE-MP-12 a FE-MP-15 (2026-12-24), propuestas para revisión
+
+- Compras de clientes con adaptador propio sobre la sesión de cliente.
+- No se implementan operaciones del backend ausentes del contrato (anular movimientos, `RELEASE`).
+- Ninguna mutación se repite sola; ante un resultado desconocido se avisa y se vuelve a leer.
+- Procesos sensibles sin ejecución ni reintento desde el panel.
+- Sin librería de gráficos ni sondeo.
+- El cliente se genera con un JRE 21 portátil: la máquina no tiene Java instalado.

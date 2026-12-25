@@ -1,5 +1,13 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-15
+
+- Probar contra un backend aislado: pausa, ejecución, reintento, cancelación, incidentes y reenvíos. Nada se ejecutó contra un servidor real.
+- Los procesos sensibles no se ejecutan ni reintentan desde el panel; el backend exige una autorización aparte que no se implementó.
+- Sin pantalla: configurar un proceso, fallos agregados, historial de órdenes, recuperación operativa y reintento de alertas de Telegram.
+- La analítica es de interacciones de la web (tipos tal como llegan), no de ventas. No hay totales comerciales ni exportaciones nuevas en la API.
+- Incidentes, alertas y avisos muestran tipos y códigos del servidor sin traducir; los avisos no muestran destinatario.
+
 ## Revisar de FE-MP-14 (antes de operar dinero)
 
 - Probar aprobación, rechazo, conciliación, 409, emisión y comprobantes contra un backend aislado, con comprobantes ficticios.

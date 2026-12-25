@@ -1,0 +1,154 @@
+<app-admin-page-header heading="Automatización">
+  <button
+    appCrtButton
+    variant="secondary"
+    type="button"
+    (click)="automations.reload(); jobs.reload()"
+  >
+    Actualizar
+  </button>
+</app-admin-page-header>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }}</p>
+
+@if (session.has('automation.manage')) {
+  <label class="field">
+    Motivo de la orden (queda en la auditoría)
+    <input type="text" maxlength="160" [formControl]="reason" />
+  </label>
+}
+
+<section aria-labelledby="processes">
+  <h2 id="processes">Procesos</h2>
+  @if (automations.isLoading() || automations.error()) {
+    <app-crt-load-state [resource]="automations" />
+  } @else if (automations.hasValue()) {
+    <ul>
+      @for (item of automations.value(); track item.code) {
+        <li>
+          <strong>{{ item.code }}</strong> · {{ item.description }} ·
+          {{ !item.enabled ? 'Desactivado' : item.paused ? 'En pausa' : 'Activo' }} · cada
+          {{ item.frequencySeconds }} s · próxima {{ date(item.nextRunAt) }}
+          @if (item.sensitive) {
+            · Sensible
+          }
+          @if (session.has('automation.manage')) {
+            <div class="actions">
+              <button
+                appCrtButton
+                variant="ghost"
+                type="button"
+                [disabled]="op.busy()"
+                (click)="toggle(item)"
+              >
+                {{ item.paused ? 'Reanudar' : 'Pausar' }}
+              </button>
+              @if (!item.sensitive && item.enabled && !item.paused) {
+                <button
+                  appCrtButton
+                  variant="ghost"
+                  type="button"
+                  [disabled]="op.busy()"
+                  (click)="runNow(item)"
+                >
+                  Ejecutar ahora
+                </button>
+              }
+            </div>
+          }
+        </li>
+      } @empty {
+        <li>No hay procesos definidos.</li>
+      }
+    </ul>
+  }
+</section>
+
+<section aria-labelledby="jobs">
+  <h2 id="jobs">Ejecuciones</h2>
+  <div class="filters">
+    <label class="field">
+      Estado
+      <select #state (change)="chooseStatus(state.value)">
+        <option value="">Todos</option>
+        @for (option of statuses; track option[0]) {
+          <option [value]="option[0]">{{ option[1] }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      Proceso
+      <select #process (change)="chooseCode(process.value)">
+        <option value="">Todos</option>
+        @if (automations.hasValue()) {
+          @for (item of automations.value(); track item.code) {
+            <option [value]="item.code">{{ item.code }}</option>
+          }
+        }
+      </select>
+    </label>
+  </div>
+  @if (jobs.isLoading() || jobs.error()) {
+    <app-crt-load-state [resource]="jobs" />
+  } @else if (jobs.hasValue()) {
+    <ul>
+      @for (job of jobs.value(); track job.id) {
+        <li>
+          <strong>{{ job.code }}</strong> · {{ labels[job.status] ?? job.status }} · intentos
+          {{ job.attempts }}/{{ job.maxAttempts }} · {{ date(job.createdAt) }}
+          @if (job.lastError) {
+            · {{ job.lastError }}
+          }
+          <div class="actions">
+            <button appCrtButton variant="ghost" type="button" (click)="history(job)">
+              Ver historial
+            </button>
+            @if (session.has('automation.manage')) {
+              @if (retryable(job)) {
+                <button
+                  appCrtButton
+                  variant="ghost"
+                  type="button"
+                  [disabled]="op.busy()"
+                  (click)="jobAction(job, 'retry')"
+                >
+                  Reintentar
+                </button>
+              }
+              @if (cancellable(job)) {
+                <button
+                  appCrtButton
+                  variant="ghost"
+                  type="button"
+                  [disabled]="op.busy()"
+                  (click)="jobAction(job, 'cancel')"
+                >
+                  Cancelar ejecución
+                </button>
+              }
+            }
+          </div>
+          @if (runs()?.id === job.id) {
+            <ul>
+              @for (run of runs()!.items; track run.ordinal) {
+                <li>
+                  Intento {{ run.ordinal }}: {{ labels[run.outcome] ?? 'En curso' }} ·
+                  {{ date(run.startedAt) }} – {{ date(run.finishedAt) }}
+                </li>
+              } @empty {
+                <li>{{ runs()!.error || 'Sin intentos registrados.' }}</li>
+              }
+            </ul>
+          }
+        </li>
+      } @empty {
+        <li>Sin ejecuciones.</li>
+      }
+    </ul>
+    <app-crt-pagination
+      [page]="page()"
+      [hasNext]="jobs.value().length === 20"
+      (go)="page.set($event)"
+    />
+  }
+</section>

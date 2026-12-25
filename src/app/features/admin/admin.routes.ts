@@ -81,6 +81,23 @@ export const ADMIN_ROUTES: Routes = [
             path: 'finanzas',
             loadChildren: () => import('./finance/finance.routes').then((m) => m.FINANCE_ROUTES),
           },
+          {
+            path: 'automation',
+            loadChildren: () =>
+              import('./operations/operations.routes').then((m) => m.AUTOMATION_ROUTES),
+          },
+          {
+            path: 'notificaciones',
+            title: 'Correo y SMS · CRT',
+            canActivate: [permissionGuard('delivery.read')],
+            loadComponent: () => import('./operations/notifications').then((m) => m.Notifications),
+          },
+          {
+            path: 'analytics',
+            title: 'Analítica · CRT',
+            canActivate: [permissionGuard('analytics.read')],
+            loadComponent: () => import('./operations/analytics').then((m) => m.Analytics),
+          },
           { path: '**', redirectTo: '' },
         ],
       },

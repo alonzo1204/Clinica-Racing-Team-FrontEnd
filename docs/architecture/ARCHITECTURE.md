@@ -97,6 +97,10 @@ Listado y editor reutilizan `Resource` (con `frozen` y `links`). Las acciones cr
 
 `AdminFinanceApi` no calcula ni compara importes. La clave de idempotencia se conserva mientras la decisión sea la misma. El comprobante se lee como blob privado.
 
+## Operación y analítica
+
+`features/admin/operations` solo observa y ordena: los procesos viven en el backend, sin temporizadores ni sondeo en el navegador. Las lecturas de automatización no tienen esquema y se validan campo a campo en `AdminOperationsApi`; lo no declarado como inofensivo se trata como sensible. Los gráficos son una tabla con barras CSS (`BarTable`), sin librería.
+
 ## Acceso a la API
 
 El navegador siempre usa `/api/v1` en su propio origen. Lo reenvían `proxy.conf.mjs` en desarrollo y el proxy inverso del hosting en producción. SSR llama directamente a `CRT_API_ORIGIN`, solo GET públicos.

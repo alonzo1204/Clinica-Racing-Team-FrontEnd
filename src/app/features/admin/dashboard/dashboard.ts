@@ -1,18 +1,26 @@
 import { Component, computed, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { AdminOperationsApi } from '@api/admin/admin-operations.api';
 import { AdminSession } from '@core/auth/admin-session';
 import { ADMIN_NAV } from '@layouts/admin-layout/admin-nav';
 import { AdminPageHeader } from '../shared/page-header';
 
 /**
- * Quick access only: the list endpoints report no totals and the analytics endpoints belong to
- * a later stage, so no figures are shown rather than estimating them.
+ * Quick access, plus the queue figures the server reports. The list endpoints have no totals, so
+ * nothing else is counted here.
  */
 @Component({
   selector: 'app-admin-dashboard',
   imports: [RouterLink, AdminPageHeader],
   template: `
     <app-admin-page-header heading="Administración" />
+    @if (overview.hasValue()) {
+      <p>
+        Procesos del servidor: {{ overview.value().queue?.pending }} en cola y
+        {{ overview.value().last24Hours?.failed }} fallidos en las últimas 24 horas.
+      </p>
+    }
     @if (groups().length) {
       <p>Elige qué quieres gestionar. Los cambios se ven en la web al publicarlos.</p>
       @for (group of groups(); track group.group) {
@@ -53,6 +61,11 @@ import { AdminPageHeader } from '../shared/page-header';
 })
 export class AdminDashboard {
   private readonly session = inject(AdminSession);
+  private readonly operations = inject(AdminOperationsApi);
+  protected readonly overview = rxResource({
+    params: () => (this.session.has('automation.read') ? true : undefined),
+    stream: () => this.operations.overview(),
+  });
   protected readonly groups = computed(() =>
     ADMIN_NAV.map(({ group, links }) => ({
       group,

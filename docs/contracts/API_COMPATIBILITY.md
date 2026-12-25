@@ -200,6 +200,15 @@ Consumido: `GET /customer/purchases[/{id}]`, `/{id}/tickets`, `POST /{id}/resend
 
 El código del backend `70144c4` expone anulación de movimientos que el contrato no publica: no se consume.
 
+## Operación y analítica (FE-MP-15)
+
+Dominio generado `admin-operations`: `/admin/automation`, `/admin/deliveries`, `/admin/operations`, `/admin/analytics`.
+
+- Sin esquema de respuesta: procesos, ejecuciones y su historial.
+- Órdenes con `{version, reason}` (reenvíos: `{version}`). Ejecutar un proceso sensible exige además `payload.authorization`: no se ofrece.
+- No consumidos: `PATCH` de configuración, fallos, historial de órdenes, `operations.recover` y reintento de alertas.
+- Analítica: solo interacciones (`days` 1 a 90) con el periodo anterior calculado por el servidor. No hay ventas, ingresos ni exportaciones.
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

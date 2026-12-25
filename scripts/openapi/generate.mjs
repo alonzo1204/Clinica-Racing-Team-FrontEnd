@@ -76,6 +76,12 @@ const DOMAINS = {
     '/admin/reconciliation-results',
     '/admin/evidence-extractions',
   ],
+  'admin-operations': [
+    '/admin/automation',
+    '/admin/deliveries',
+    '/admin/operations',
+    '/admin/analytics',
+  ],
 };
 
 const java = spawnSync('java', ['-version']);

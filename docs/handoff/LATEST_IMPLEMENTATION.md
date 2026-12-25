@@ -1,21 +1,19 @@
-# Última implementación: FE-MP-14
+# Última implementación: FE-MP-15
 
-Centro financiero (CSR, diferido). Sin dependencias nuevas; cliente generado `admin-finance`.
+Operación y analítica (CSR, diferido). Sin dependencias nuevas ni sondeo; cliente generado `admin-operations`.
 
-| Ruta (`/admin/finanzas`) | Contenido                                        | Permiso                                 |
-| ------------------------ | ------------------------------------------------ | --------------------------------------- |
-| `/`                      | Integraciones y resumen por sorteo y moneda      | `finance.read`                          |
-| `/pagos[/:id]`           | Bandeja, comprobante, revisar, rechazar, aprobar | `purchase.read`, `payment.*`            |
-| `/movimientos`           | Movimientos y registro manual                    | `finance.read`, `payment.verify`        |
-| `/excepciones`           | Casos de revisión                                | `finance.read`, `payment.reconcile`     |
-| `/conciliacion`          | Conciliación y OCR, solo lectura                 | `finance.read`, `payment.evidence.read` |
-| `/metodos`               | Métodos de pago y compra en línea por sorteo     | `payment.method.*`                      |
+| Ruta (`/admin`)         | Contenido                                                                 | Permiso          |
+| ----------------------- | ------------------------------------------------------------------------- | ---------------- |
+| `/automation`           | Procesos, ejecuciones e historial; pausar, ejecutar, reintentar, cancelar | `automation.*`   |
+| `/automation/monitoreo` | Cola, procesos, integraciones, incidentes, Telegram                       | `automation.*`   |
+| `/notificaciones`       | Correo y SMS: resumen, estados y reintento                                | `delivery.*`     |
+| `/analytics`            | Interacciones por periodo, búsquedas y promociones                        | `analytics.read` |
 
-- Solo un `approvalId` del servidor se muestra como aprobado. La misma decisión repetida usa la misma clave.
-- Comprobante: blob privado con token, `object URL` liberada; sin caché ni SSR.
-- Sin cálculos ni coincidencias en el navegador; importes por moneda como llegan.
-- PayCap: se muestra el estado del servidor (`STANDBY`). Sin integración directa.
+- Toda orden pide motivo (salvo reenvíos, que el contrato no admite), confirmación, una sola a la vez y sin repetición automática.
+- Procesos sensibles o desconocidos: sin ejecutar ni reintentar. El contenido de una ejecución nunca se lee.
+- «Enviado» no se presenta como entregado; salud solo según lo que informa el servidor.
+- El inicio del panel muestra la cola si hay `automation.read`.
 
 ```text
-feat(frontend): implement financial operations and payment reconciliation [FE-MP-14]
+feat(frontend): implement automation command center and business analytics [FE-MP-15]
 ```

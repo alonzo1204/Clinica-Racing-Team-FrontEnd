@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { createServer, request as forward } from 'node:http';
 import { adminApi, FULL_PERMISSIONS } from './admin.mjs';
 import { adminFinanceApi } from './admin-finance.mjs';
+import { adminOperationsApi } from './admin-operations.mjs';
 import { adminRafflesApi } from './admin-raffles.mjs';
 import { checkoutApi } from './checkout.mjs';
 import { publicContent } from './content.mjs';
@@ -171,6 +172,7 @@ function api(req, res, url, body) {
   if (realm === 'admin' && fullAccess.has(session.family)) {
     const answer = (status, data) => send(res, status, data);
     if (adminFinanceApi(req, res, url, body, answer)) return;
+    if (adminOperationsApi(req, url, body, answer)) return;
     if (adminRafflesApi(req, url, body, answer)) return;
     return adminApi(req, url, body, answer);
   }

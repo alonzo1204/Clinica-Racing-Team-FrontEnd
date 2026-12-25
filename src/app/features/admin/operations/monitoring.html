@@ -1,0 +1,139 @@
+<app-admin-page-header heading="Monitoreo">
+  <button appCrtButton variant="secondary" type="button" (click)="refresh()">Actualizar</button>
+</app-admin-page-header>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }}</p>
+
+@if (overview.isLoading() || overview.error()) {
+  <app-crt-load-state [resource]="overview" />
+} @else if (overview.hasValue()) {
+  @let state = overview.value();
+  <p class="note">API: respondió esta consulta. Datos del {{ generated() }}.</p>
+  <dl class="figures">
+    <div>
+      <dt>En cola</dt>
+      <dd>{{ state.queue?.pending }}</dd>
+    </div>
+    <div>
+      <dt>En ejecución</dt>
+      <dd>{{ state.queue?.running }}</dd>
+    </div>
+    <div>
+      <dt>Completados (24 h)</dt>
+      <dd>{{ state.last24Hours?.completed }}</dd>
+    </div>
+    <div>
+      <dt>Fallidos (24 h)</dt>
+      <dd>{{ state.last24Hours?.failed }}</dd>
+    </div>
+    <div>
+      <dt>Inciertos (24 h)</dt>
+      <dd>{{ state.last24Hours?.uncertain }}</dd>
+    </div>
+  </dl>
+
+  <h2>Procesos del servidor</h2>
+  <ul>
+    @for (process of state.processes; track process.name) {
+      <li>
+        {{ process.kind === 'worker' ? 'Ejecutor' : 'Planificador' }} {{ process.name }}:
+        {{
+          process.state === 'LIVE'
+            ? 'Operativo'
+            : process.state === 'STOPPED'
+              ? 'Detenido'
+              : 'Sin señales recientes'
+        }}
+      </li>
+    } @empty {
+      <li>Sin procesos informados.</li>
+    }
+  </ul>
+
+  <h2>Integraciones</h2>
+  <ul>
+    @for (provider of state.providers; track provider.name) {
+      <li>{{ provider.name }}: {{ health[provider.status!] ?? 'Desconocido' }}</li>
+    } @empty {
+      <li>Sin integraciones informadas.</li>
+    }
+  </ul>
+}
+
+<section aria-labelledby="incidents">
+  <h2 id="incidents">Incidentes</h2>
+  @if (session.has('automation.manage')) {
+    <label class="field">
+      Motivo
+      <input type="text" maxlength="160" [formControl]="reason" />
+    </label>
+  }
+  @if (incidents.isLoading() || incidents.error()) {
+    <app-crt-load-state [resource]="incidents" />
+  } @else if (incidents.hasValue()) {
+    <ul>
+      @for (item of incidents.value().items; track item.id) {
+        <li>
+          <strong>{{ item.kind }}</strong> · {{ item.severity }} ·
+          {{
+            item.status === 'RESOLVED'
+              ? 'Cerrado'
+              : item.status === 'ACKNOWLEDGED'
+                ? 'Reconocido'
+                : 'Abierto'
+          }}
+          · visto {{ date(item.lastSeenAt) }}
+          @if (session.has('automation.manage') && item.status !== 'RESOLVED') {
+            <div class="actions">
+              @if (item.status === 'OPEN') {
+                <button
+                  appCrtButton
+                  variant="ghost"
+                  type="button"
+                  [disabled]="op.busy()"
+                  (click)="act(item, 'acknowledge')"
+                >
+                  Reconocer
+                </button>
+              }
+              <button
+                appCrtButton
+                variant="ghost"
+                type="button"
+                [disabled]="op.busy()"
+                (click)="act(item, 'resolve')"
+              >
+                Cerrar
+              </button>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li>Sin incidentes.</li>
+      }
+    </ul>
+    <app-crt-pagination
+      [page]="incidentPage()"
+      [hasNext]="incidents.value().items?.length === 20"
+      (go)="incidentPage.set($event)"
+    />
+  }
+</section>
+
+<section aria-labelledby="telegram">
+  <h2 id="telegram">Alertas de Telegram</h2>
+  @if (alerts.isLoading() || alerts.error()) {
+    <app-crt-load-state [resource]="alerts" />
+  } @else if (alerts.hasValue()) {
+    <ul>
+      @for (alert of alerts.value().items; track alert.id) {
+        <li>
+          {{ date(alert.createdAt) }} · {{ alert.event }} · {{ alert.severity }} ·
+          {{ delivery[alert.status!] ?? alert.status }} · intentos {{ alert.attempts }}
+        </li>
+      } @empty {
+        <li>No hay alertas registradas.</li>
+      }
+    </ul>
+  }
+</section>

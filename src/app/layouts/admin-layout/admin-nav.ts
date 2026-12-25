@@ -68,6 +68,15 @@ export const ADMIN_NAV: readonly { group: string; links: readonly AdminLink[] }[
     ],
   },
   {
+    group: 'Operación',
+    links: [
+      { path: '/admin/automation', label: 'Automatización', read: ['automation.read'] },
+      { path: '/admin/automation/monitoreo', label: 'Monitoreo', read: ['automation.read'] },
+      { path: '/admin/notificaciones', label: 'Correo y SMS', read: ['delivery.read'] },
+      { path: '/admin/analytics', label: 'Analítica', read: ['analytics.read'] },
+    ],
+  },
+  {
     group: 'Comercial',
     links: [{ path: '/admin/promociones', label: 'Promociones', read: ['promotion.read'] }],
   },
