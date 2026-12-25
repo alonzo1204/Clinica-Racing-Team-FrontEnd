@@ -16,6 +16,8 @@ export const MEDIA_PURPOSES = [
   'gallery',
   'product',
   'motorcycle',
+  'raffle',
+  'prize',
 ] as const;
 export type MediaPurpose = (typeof MEDIA_PURPOSES)[number];
 

@@ -89,6 +89,10 @@ Páginas en `features/public/motorcycles` con `MotorcycleApi` y el cliente `moto
 - Las rutas admin aportan un `HttpClient` con XHR (progreso de subida).
 - Permisos: `permissionGuard(...)` por ruta (cualquiera de la lista), menú y acciones. Autoriza el servidor.
 
+## Sorteos administrativos
+
+Listado y editor reutilizan `Resource` (con `frozen` y `links`). Las acciones críticas pasan por `adminOperation`: confirmación, un solo envío, sin reintento y relectura del estado ante conflicto o resultado desconocido.
+
 ## Acceso a la API
 
 El navegador siempre usa `/api/v1` en su propio origen. Lo reenvían `proxy.conf.mjs` en desarrollo y el proxy inverso del hosting en producción. SSR llama directamente a `CRT_API_ORIGIN`, solo GET públicos.

@@ -27,6 +27,8 @@ export const PURPOSE_LABELS: Record<string, string> = {
   gallery: 'Galería',
   product: 'Producto',
   motorcycle: 'Motocicleta',
+  raffle: 'Sorteo',
+  prize: 'Premio',
 };
 
 /** The list endpoint only paginates: it offers no search or filters. */

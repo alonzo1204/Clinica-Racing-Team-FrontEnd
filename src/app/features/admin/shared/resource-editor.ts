@@ -86,9 +86,18 @@ export class ResourceEditor implements Unsaved {
   );
   protected readonly readOnly = computed(() => !this.canManage() || this.archived());
 
+  protected readonly frozen = computed(() => {
+    const record = this.record();
+    return (record && this.resource().frozen?.(record)) || [];
+  });
+  protected readonly links = computed(() => {
+    const record = this.record();
+    return (record && this.resource().links?.(record)) || [];
+  });
+
   protected readonly form = linkedSignal<FormGroup>(() => {
     const form = buildForm(this.resource().fields, this.record());
-    syncVisibility(this.resource().fields, form, form.getRawValue());
+    syncVisibility(this.resource().fields, form, form.getRawValue(), this.frozen());
     if (this.readOnly()) form.disable();
     return form;
   });
@@ -101,7 +110,7 @@ export class ResourceEditor implements Unsaved {
           startWith(null),
           map(() => {
             const raw = form.getRawValue() as FormValues;
-            if (!form.disabled) syncVisibility(this.resource().fields, form, raw);
+            if (!form.disabled) syncVisibility(this.resource().fields, form, raw, this.frozen());
             return raw;
           }),
         ),
@@ -130,9 +139,11 @@ export class ResourceEditor implements Unsaved {
     this.notice.set('');
     const form = this.form();
     const raw = form.getRawValue() as FormValues;
-    syncVisibility(this.resource().fields, form, raw);
+    syncVisibility(this.resource().fields, form, raw, this.frozen());
     const current = this.record();
     const body = toBody(this.resource().fields, raw, { editing: !!current, root: raw });
+    const frozen = this.frozen();
+    const sent = Object.fromEntries(Object.entries(body).filter(([key]) => !frozen.includes(key)));
     const problem = form.invalid
       ? 'Revisa los campos marcados.'
       : (this.resource().check?.(body) ?? null);
@@ -144,8 +155,8 @@ export class ResourceEditor implements Unsaved {
     await this.run(async () => {
       const saved = await firstValueFrom(
         current
-          ? this.endpoint().update(current.id, { ...body, version: current.version })
-          : this.endpoint().create(body),
+          ? this.endpoint().update(current.id, { ...sent, version: current.version })
+          : this.endpoint().create(sent),
       );
       form.markAsPristine();
       this.submitted.set(false);

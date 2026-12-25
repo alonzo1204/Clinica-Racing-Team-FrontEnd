@@ -176,6 +176,16 @@ La idempotencia es por comprador y clave. El listado de compras es solo para cli
 
 Consumido: `GET /customer/purchases[/{id}]`, `/{id}/tickets`, `POST /{id}/resend|cancel|claim/request|claim/confirm` y `/customer/access/request|exchange`. No hay lista global de boletos; el boleto solo tiene `id` y `code`.
 
+## Sorteos administrativos (FE-MP-13)
+
+| Recurso                                   | Operaciones                                                    | Permiso                                                            |
+| ----------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| raffles                                   | listar, leer / crear, editar, archivar, publicar, transiciones | `event.read` / `event.manage`                                      |
+| prizes, terms                             | listar / crear, editar, archivar, publicar                     | `event.read` / `event.manage`                                      |
+| closing                                   | informe, conciliar, legado, congelar, sortear, externo, CSV    | `winner.manage`                                                    |
+| tickets                                   | lista y resumen                                                | `ticket.manage`                                                    |
+| purchases, participants, customers, audit | lectura                                                        | `purchase.read`, `participant.read`, `customer.read`, `audit.read` |
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

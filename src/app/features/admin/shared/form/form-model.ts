@@ -179,9 +179,18 @@ export function buildForm(fields: readonly Field[], value?: FormValues | null): 
 }
 
 /** Hidden fields must not block saving. Disabled controls are skipped by validation. */
-export function syncVisibility(fields: readonly Field[], form: FormGroup, root: FormValues): void {
+export function syncVisibility(
+  fields: readonly Field[],
+  form: FormGroup,
+  root: FormValues,
+  frozen: readonly string[] = [],
+): void {
   for (const field of fields) {
     const control = form.controls[field.key];
+    if (frozen.includes(field.key)) {
+      control.disable({ emitEvent: false });
+      continue;
+    }
     const visible = field.visible?.(root) ?? true;
     if (visible === control.disabled && !(field.createOnly && control.disabled && !visible)) {
       if (visible) control.enable({ emitEvent: false });

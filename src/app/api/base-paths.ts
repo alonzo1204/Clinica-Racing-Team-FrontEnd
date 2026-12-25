@@ -3,6 +3,7 @@ import { API_BASE_URL } from '@core/config/api-base-url';
 import { BASE_PATH as ACCOUNT_BASE_PATH } from './generated/account/variables';
 import { BASE_PATH as ADMIN_CATALOG_BASE_PATH } from './generated/admin-catalog/variables';
 import { BASE_PATH as ADMIN_CONTENT_BASE_PATH } from './generated/admin-content/variables';
+import { BASE_PATH as ADMIN_RAFFLES_BASE_PATH } from './generated/admin-raffles/variables';
 import { BASE_PATH as CATALOG_BASE_PATH } from './generated/catalog/variables';
 import { BASE_PATH as CONTENT_BASE_PATH } from './generated/content/variables';
 import { BASE_PATH as CORE_BASE_PATH } from './generated/core/variables';
@@ -21,6 +22,7 @@ export const provideApiBasePaths = () =>
       SEARCH_BASE_PATH,
       ADMIN_CONTENT_BASE_PATH,
       ADMIN_CATALOG_BASE_PATH,
+      ADMIN_RAFFLES_BASE_PATH,
       ACCOUNT_BASE_PATH,
       RAFFLES_BASE_PATH,
     ].map((provide) => ({ provide, useFactory: () => inject(API_BASE_URL) })),

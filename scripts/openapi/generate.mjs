@@ -60,6 +60,13 @@ const DOMAINS = {
     '/admin/gallery',
   ],
   'admin-catalog': ['/admin/products', '/admin/motorcycles', '/admin/promotions'],
+  'admin-raffles': [
+    '/admin/raffles',
+    '/admin/purchases',
+    '/admin/participants',
+    '/admin/customers',
+    '/admin/audit',
+  ],
 };
 
 const java = spawnSync('java', ['-version']);

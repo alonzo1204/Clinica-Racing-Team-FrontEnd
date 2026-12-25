@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createServer, request as forward } from 'node:http';
 import { adminApi, FULL_PERMISSIONS } from './admin.mjs';
+import { adminRafflesApi } from './admin-raffles.mjs';
 import { checkoutApi } from './checkout.mjs';
 import { publicContent } from './content.mjs';
 
@@ -167,7 +168,9 @@ function api(req, res, url, body) {
     return send(res, 200, { accepted: true });
   }
   if (realm === 'admin' && fullAccess.has(session.family)) {
-    return adminApi(req, url, body, (status, data) => send(res, status, data));
+    const answer = (status, data) => send(res, status, data);
+    if (adminRafflesApi(req, url, body, answer)) return;
+    return adminApi(req, url, body, answer);
   }
   return send(res, 404);
 }

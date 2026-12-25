@@ -1,0 +1,187 @@
+<app-raffle-header
+  [id]="id()"
+  heading="Participación"
+  [raffle]="raffle.hasValue() ? raffle.value() : null"
+/>
+
+@if (session.has('ticket.manage')) {
+  <section aria-labelledby="tickets-title">
+    <h2 id="tickets-title">Boletos</h2>
+    @if (summary.hasValue()) {
+      @let total = summary.value();
+      <dl class="figures">
+        <div>
+          <dt>Cupo</dt>
+          <dd>{{ total.capacity }}</dd>
+        </div>
+        <div>
+          <dt>Emitidos</dt>
+          <dd>{{ total.issued }}</dd>
+        </div>
+        <div>
+          <dt>Reservados</dt>
+          <dd>{{ total.reserved }}</dd>
+        </div>
+        <div>
+          <dt>Disponibles en bolsa</dt>
+          <dd>{{ total.available }}</dd>
+        </div>
+      </dl>
+    }
+    <div class="filters">
+      <label class="field">
+        Estado del boleto
+        <select #ticket (change)="chooseTickets(ticket.value)">
+          <option value="">Todos</option>
+          <option value="AVAILABLE">Disponible</option>
+          <option value="ASSIGNED">Asignado</option>
+        </select>
+      </label>
+    </div>
+    @if (tickets.isLoading() || tickets.error()) {
+      <app-crt-load-state [resource]="tickets" />
+    } @else if (tickets.hasValue()) {
+      <div class="scroll" role="region" tabindex="0" aria-label="Boletos">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Identificador</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Asignado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of tickets.value().items; track row.id) {
+              <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.status === 'ASSIGNED' ? 'Asignado' : 'Disponible' }}</td>
+                <td>{{ date(row.assigned_at) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3">Sin boletos.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-crt-pagination
+        [page]="ticketPage()"
+        [hasNext]="tickets.value().items?.length === size"
+        (go)="ticketPage.set($event)"
+      />
+    }
+  </section>
+}
+
+@if (session.has('purchase.read')) {
+  <section aria-labelledby="purchases-title">
+    <h2 id="purchases-title">Compras</h2>
+    <div class="filters">
+      <label class="field">
+        Estado de la compra
+        <select #status (change)="choosePurchases(status.value)">
+          <option value="">Todos</option>
+          @for (option of statuses; track option) {
+            <option [value]="option">{{ labels[option] }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (purchases.isLoading() || purchases.error()) {
+      <app-crt-load-state [resource]="purchases" />
+    } @else if (purchases.hasValue()) {
+      <div class="scroll" role="region" tabindex="0" aria-label="Compras del sorteo">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Boletos</th>
+              <th scope="col">Importe</th>
+              <th scope="col">Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of purchases.value().items; track row.id) {
+              <tr>
+                <td>{{ row.code }}</td>
+                <td>{{ labels[row.status!] }}</td>
+                <td>{{ row.units }}</td>
+                <td>{{ money(row.total, row.currency) }}</td>
+                <td>{{ date(row.createdAt) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5">Sin compras.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-crt-pagination
+        [page]="purchasePage()"
+        [hasNext]="purchases.value().items?.length === size"
+        (go)="purchasePage.set($event)"
+      />
+    }
+  </section>
+}
+
+@if (session.has('participant.read')) {
+  <section aria-labelledby="participants-title">
+    <h2 id="participants-title">Participantes</h2>
+    @if (participants.isLoading() || participants.error()) {
+      <app-crt-load-state [resource]="participants" />
+    } @else if (participants.hasValue()) {
+      <ul>
+        @for (row of participants.value().items; track row.id) {
+          <li>
+            Desde {{ date(row.createdAt) }} ·
+            @if (names()[row.customerId!]; as name) {
+              {{ name }}
+            } @else if (session.has('customer.read')) {
+              <button type="button" (click)="reveal(row.customerId!)">Ver nombre</button>
+            } @else {
+              Participante {{ row.id }}
+            }
+          </li>
+        } @empty {
+          <li>Sin participantes.</li>
+        }
+      </ul>
+      <app-crt-pagination
+        [page]="participantPage()"
+        [hasNext]="participants.value().items?.length === size"
+        (go)="participantPage.set($event)"
+      />
+    }
+  </section>
+}
+
+@if (session.has('audit.read')) {
+  <section aria-labelledby="history-title">
+    <h2 id="history-title">Historial del sorteo</h2>
+    @if (history.isLoading() || history.error()) {
+      <app-crt-load-state [resource]="history" />
+    } @else if (history.hasValue()) {
+      <ul>
+        @for (entry of history.value().items; track entry.id) {
+          <li>
+            {{ date(entry.created_at) }} · {{ entry.action }}
+            @if (entry.reason) {
+              · {{ entry.reason }}
+            }
+          </li>
+        } @empty {
+          <li>Sin movimientos.</li>
+        }
+      </ul>
+      <app-crt-pagination
+        [page]="historyPage()"
+        [hasNext]="history.value().items?.length === size"
+        (go)="historyPage.set($event)"
+      />
+    }
+  </section>
+}

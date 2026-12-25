@@ -34,4 +34,9 @@ export interface Resource {
   /** Shows how the public site will present the text and images. */
   preview?: boolean;
   archiveNote?: string;
+  /** Fields the backend no longer accepts for this record: shown, disabled and not sent. */
+  frozen?(record: AdminRecord): readonly string[];
+  frozenNote?: string;
+  /** Screens of the record beyond its own fields. */
+  links?(record: AdminRecord): readonly { label: string; commands: string[] }[];
 }

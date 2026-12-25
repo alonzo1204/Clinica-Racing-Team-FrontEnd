@@ -2,6 +2,14 @@
 import { randomUUID } from 'node:crypto';
 
 export const FULL_PERMISSIONS = [
+  'event.read',
+  'event.manage',
+  'winner.manage',
+  'purchase.read',
+  'participant.read',
+  'customer.read',
+  'ticket.manage',
+  'audit.read',
   'business.settings.read',
   'business.settings.manage',
   'media.read',

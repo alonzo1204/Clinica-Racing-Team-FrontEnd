@@ -25,6 +25,21 @@
     <p class="note">Solo lectura: tu cuenta no tiene el permiso {{ resource().manage }}.</p>
   }
 
+  @if (links().length) {
+    <nav aria-label="Secciones del registro">
+      <ul class="links">
+        @for (link of links(); track link.label) {
+          <li>
+            <a [routerLink]="link.commands">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+  @if (frozen().length) {
+    <p class="note">{{ resource().frozenNote }}</p>
+  }
+
   <form [formGroup]="form()" (ngSubmit)="save()" novalidate>
     <app-admin-fields
       [fields]="resource().fields"

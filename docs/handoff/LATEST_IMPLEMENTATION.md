@@ -1,19 +1,19 @@
-# Última implementación: FE-MP-12
+# Última implementación: FE-MP-13
 
-Portal privado de compras y boletos (CSR, diferido). Sin dependencias nuevas.
+Administración de sorteos (CSR, diferida). Sin dependencias nuevas; cliente generado `admin-raffles`.
 
-| Ruta                   | Contenido                                                      |
-| ---------------------- | -------------------------------------------------------------- |
-| `/account/compras`     | Compras propias, filtros por estado y sorteo, paginación       |
-| `/account/compras/:id` | Detalle, boletos, reenvío de aviso y cancelación sin pagar     |
-| `/account/tickets`     | Boletos por compra confirmada, agrupados por sorteo, impresión |
-| `/account/reclamar`    | Agregar una compra de invitado con dos códigos                 |
+| Ruta                               | Contenido                                   | Permiso                                                            |
+| ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
+| `/admin/raffles[/nuevo\|/:id]`     | Listado, alta, edición, publicar, archivar  | `event.read` / `.manage`                                           |
+| `/admin/raffles/:id/premios`       | Premios                                     | `event.manage`                                                     |
+| `/admin/raffles/:id/bases`         | Revisiones de bases y publicación           | `event.manage`                                                     |
+| `/admin/raffles/:id/estado`        | Transiciones de venta, cierre y ganadores   | `event.manage`, `winner.manage`                                    |
+| `/admin/raffles/:id/participacion` | Boletos, compras, participantes e historial | `ticket.manage`, `purchase.read`, `participant.read`, `audit.read` |
 
-- Boletos: solo códigos emitidos por el servidor, leídos al pedirlos (límite global por IP). El sonido `TICKET_REVEAL` suena solo al pulsar.
-- «Enviado» nunca se presenta como recibido. Sin polling: actualización manual.
-- Ingresar desde la compra vuelve al sorteo.
-- El paginador pasó a `shared/ui/pagination`.
+- Condiciones comerciales bloqueadas (no se envían) tras publicar o salir de borrador, como exige el backend.
+- El ganador lo elige solo el servidor; sin animaciones ni repetición. Resultado externo: queda pendiente, sin publicar.
+- Tras un resultado desconocido no se reintenta: se vuelve a leer el estado.
 
 ```text
-feat(frontend): implement customer purchases and digital ticket garage [FE-MP-12]
+feat(frontend): implement administrative raffle and winner management [FE-MP-13]
 ```

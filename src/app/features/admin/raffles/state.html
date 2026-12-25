@@ -1,0 +1,200 @@
+<app-raffle-header
+  [id]="id()"
+  heading="Estado y ganadores"
+  [raffle]="raffle.hasValue() ? raffle.value() : null"
+/>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }}</p>
+
+@if (raffle.isLoading() || raffle.error()) {
+  <app-crt-load-state [resource]="raffle" />
+}
+
+<section aria-labelledby="sales">
+  <h2 id="sales">Venta</h2>
+  <div class="actions">
+    @for (action of actions(); track action.key) {
+      <button
+        appCrtButton
+        variant="secondary"
+        type="button"
+        [disabled]="op.busy()"
+        (click)="change(action)"
+      >
+        {{ action.label }}
+      </button>
+    } @empty {
+      <p class="note">No hay cambios de venta disponibles para tu cuenta en esta etapa.</p>
+    }
+  </div>
+</section>
+
+@if (session.has('winner.manage')) {
+  <section aria-labelledby="closing">
+    <h2 id="closing">Cierre y ganadores</h2>
+    @if (closing.isLoading() || closing.error()) {
+      <app-crt-load-state [resource]="closing" />
+    } @else if (closing.hasValue()) {
+      @let data = closing.value();
+      <dl class="figures">
+        <div>
+          <dt>Boletos reservados</dt>
+          <dd>{{ data.reserved }}</dd>
+        </div>
+        <div>
+          <dt>Confirmados</dt>
+          <dd>{{ data.confirmed }}</dd>
+        </div>
+        <div>
+          <dt>Emitidos</dt>
+          <dd>{{ data.issued }}</dd>
+        </div>
+        <div>
+          <dt>Sin emitir</dt>
+          <dd>{{ data.unissued }}</dd>
+        </div>
+        <div>
+          <dt>Compras pendientes</dt>
+          <dd>{{ data.pending }}</dd>
+        </div>
+        <div>
+          <dt>Incidencias</dt>
+          <dd>{{ data.issues }}</dd>
+        </div>
+      </dl>
+
+      @if (['SALES_CLOSED', 'RECONCILING', 'READY_TO_DRAW'].includes(data.state ?? '')) {
+        <div class="field">
+          <label for="reason">Motivo (queda en la auditoría)</label>
+          <input id="reason" type="text" maxlength="500" [formControl]="reason" />
+        </div>
+      }
+
+      @switch (data.state) {
+        @case ('SALES_CLOSED') {
+          <button appCrtButton type="button" [disabled]="op.busy()" (click)="reconcile()">
+            Iniciar conciliación
+          </button>
+        }
+        @case ('RECONCILING') {
+          @if (pendingRights().length) {
+            <h3>Boletos por asignar</h3>
+            <form [formGroup]="legacy" (ngSubmit)="allocate()" novalidate>
+              <div class="field">
+                <label for="purchase">Compra</label>
+                <select id="purchase" formControlName="purchaseId">
+                  <option value="">Elige una compra</option>
+                  @for (right of pendingRights(); track right.purchase_id) {
+                    <option [value]="right.purchase_id">
+                      {{ right.purchase_id }} · faltan {{ right.units! - right.emitted! }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="batch">Identificador del lote de boletos</label>
+                <input id="batch" type="text" formControlName="batchId" />
+              </div>
+              <div class="field">
+                <label for="quantity">Cantidad</label>
+                <input id="quantity" type="number" min="1" formControlName="quantity" />
+              </div>
+              <button appCrtButton type="submit" variant="secondary" [disabled]="op.busy()">
+                Asignar boletos
+              </button>
+            </form>
+          }
+          <button appCrtButton type="button" [disabled]="op.busy()" (click)="freeze()">
+            Congelar participantes
+          </button>
+        }
+        @case ('READY_TO_DRAW') {
+          @if (data.snapshot) {
+            <p>Participan {{ data.snapshot.quantity }} boletos.</p>
+          }
+          @if (raffle.hasValue() && raffle.value().winnerMode === 'INTERNAL_DRAW') {
+            <p class="note">
+              El sistema sortea un solo premio activo. Este sorteo tiene
+              {{ activePrizes().length }}.
+            </p>
+            <button appCrtButton type="button" [disabled]="op.busy()" (click)="draw()">
+              Sortear ganador
+            </button>
+          } @else {
+            <p class="note">
+              El resultado externo se guarda como evidencia pendiente: el sistema todavía no puede
+              convertirlo en ganador ni publicarlo.
+            </p>
+            <form [formGroup]="external" (ngSubmit)="register()" novalidate>
+              <div class="field">
+                <label for="prize">Premio</label>
+                <select id="prize" formControlName="prizeId">
+                  <option value="">Elige un premio</option>
+                  @for (prize of activePrizes(); track prize.id) {
+                    <option [value]="prize.id">{{ prize.name }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="source">Fuente oficial (https)</label>
+                <input id="source" type="url" formControlName="source" />
+              </div>
+              <div class="field">
+                <label for="reference">Referencia</label>
+                <input id="reference" type="text" formControlName="reference" />
+              </div>
+              <div class="field">
+                <label for="evidence">Evidencia</label>
+                <textarea id="evidence" rows="3" formControlName="evidence"></textarea>
+              </div>
+              <div class="field">
+                <label for="occurred">Fecha y hora del resultado</label>
+                <input id="occurred" type="datetime-local" formControlName="occurredAt" />
+              </div>
+              <button appCrtButton type="submit" [disabled]="op.busy()">
+                Registrar resultado externo
+              </button>
+            </form>
+          }
+        }
+      }
+
+      <h3>Resultados</h3>
+      @for (result of data.results; track result.id) {
+        <p>
+          @if (result.algorithm === 'EXTERNAL_PENDING') {
+            Resultado externo registrado, pendiente y sin ganador publicado.
+          } @else {
+            Boleto ganador <strong>{{ result.code }}</strong>
+          }
+          · {{ date(result.created_at) }}
+        </p>
+      } @empty {
+        <p class="note">Sin resultados.</p>
+      }
+      @if (data.results?.length) {
+        <button
+          appCrtButton
+          variant="ghost"
+          type="button"
+          [disabled]="op.busy()"
+          (click)="download()"
+        >
+          Descargar resultados (CSV)
+        </button>
+      }
+      @if (data.state === 'COMPLETED' && raffle.hasValue()) {
+        @if (raffle.value().published) {
+          <p>
+            Los resultados se publican solos.
+            <a [routerLink]="['/sorteos', raffle.value().slug]">Ver la página pública</a>
+          </p>
+        } @else {
+          <p>Se verán en la web cuando el sorteo esté publicado.</p>
+        }
+      }
+    }
+  </section>
+} @else {
+  <p class="note">El cierre y los ganadores requieren el permiso winner.manage.</p>
+}

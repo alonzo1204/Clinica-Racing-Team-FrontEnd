@@ -1,5 +1,13 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-13
+
+- Probar con un backend aislado: transiciones, bases, premios, cierre, sorteo, resultado externo, CSV y 409.
+- **Resultado externo**: el backend lo guarda como pendiente y no permite confirmarlo ni publicarlo.
+- El sorteo interno exige exactamente un premio activo (regla del backend); varios premios no se pueden sortear.
+- No hay publicación manual de resultados: se publican solos al finalizar un sorteo publicado.
+- Falta en la API: métricas y totales, lista de lotes en la pantalla de asignación (se escribe el identificador), código de boleto en la lista administrativa, búsqueda de sorteos.
+
 ## Revisar de FE-MP-12
 
 - Probar propiedad, OTP, reclamo, reenvío y límites contra un backend aislado.
