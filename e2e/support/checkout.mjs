@@ -31,6 +31,28 @@ const paymentOptions = {
   },
 };
 
+// One already confirmed purchase of the signed in customer.
+const SEEDED = '00000000-0000-4000-8000-000000000501';
+purchases.set(SEEDED, {
+  owner: 'member',
+  key: 'seed',
+  email: 'customer@example.test',
+  purchase: {
+    id: SEEDED,
+    code: '00000000-0000-4000-8000-000000000502',
+    eventId: EVENT,
+    units: 2,
+    unitPrice: '10.00',
+    currency: 'PEN',
+    total: '20.00',
+    createdAt: '2026-01-01T15:00:00Z',
+    expiresAt: '2026-01-01T15:30:00Z',
+    version: 3,
+    status: 'CONFIRMED',
+    attempts: [{ id: SEEDED, status: 'APPROVED', reason: null }],
+  },
+});
+
 const view = (row) => ({ ...row.purchase });
 
 /** Returns `false` when the path is not part of the checkout. */
@@ -74,6 +96,7 @@ export function checkoutApi(req, res, path, body, { send, origin, member }) {
         id,
         code: randomUUID(),
         eventId: EVENT,
+        createdAt: new Date().toISOString(),
         units: body.units,
         unitPrice: '10.00',
         currency: 'PEN',
@@ -98,11 +121,25 @@ export function checkoutApi(req, res, path, body, { send, origin, member }) {
   }
   if (path === '/customer/purchases' && !post) {
     if (buyer !== 'member') return reply(401);
-    const items = [...purchases.values()].filter((row) => row.owner === 'member').map(view);
+    const status = new URL(req.url, origin).searchParams.get('status');
+    const items = [...purchases.values()]
+      .filter((row) => row.owner === 'member' && (!status || row.purchase.status === status))
+      .map(view);
     return reply(200, { page: 1, pageSize: 20, items });
   }
 
-  const match = path.match(/^\/customer\/purchases\/([\w-]+)(?:\/(\w+))?$/);
+  const claim = path.match(/^\/customer\/purchases\/([\w-]+)\/claim\/(request|confirm)$/);
+  if (claim) {
+    if (forbidden()) return reply(403);
+    if (buyer !== 'member') return reply(401);
+    if (claim[2] === 'request') return reply(202, { accepted: true });
+    const row = purchases.get(claim[1]);
+    if (!row || body.proof !== '654321') return reply(401);
+    row.owner = 'member';
+    return reply(200, { accepted: true });
+  }
+
+  const match = path.match(/^\/customer\/purchases\/([\w-]+)(?:\/([\w-]+))?$/);
   if (!match) return false;
   const [, id, action] = match;
   const row = purchases.get(id);
@@ -110,6 +147,7 @@ export function checkoutApi(req, res, path, body, { send, origin, member }) {
   if (!granted && (!buyer || row?.owner !== buyer)) return reply(row && buyer ? 404 : 401);
   if (forbidden()) return reply(403);
   if (!action) return reply(200, view(row));
+  if (action === 'resend') return reply(202, { accepted: true });
   if (action === 'tickets') {
     const confirmed = row.purchase.status === 'CONFIRMED';
     return reply(200, {
@@ -118,7 +156,14 @@ export function checkoutApi(req, res, path, body, { send, origin, member }) {
       units: row.purchase.units,
       event: 'Sorteo de prueba',
       confirmedAt: confirmed ? new Date().toISOString() : null,
-      tickets: confirmed ? [{ id, code: '000777' }] : [],
+      tickets: !confirmed
+        ? []
+        : id === SEEDED
+          ? [
+              { id: 'ticket-1', code: '000101' },
+              { id: 'ticket-2', code: '000102' },
+            ]
+          : [{ id, code: '000777' }],
     });
   }
   if (action === 'cancel') {

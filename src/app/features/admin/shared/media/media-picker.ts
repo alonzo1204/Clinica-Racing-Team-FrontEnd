@@ -4,7 +4,7 @@ import { AdminMediaApi, MediaAsset, MediaPurpose } from '@api/admin/admin-media.
 import { AdminSession } from '@core/auth/admin-session';
 import { CrtButton } from '@shared/ui/button';
 import { adminMessage } from '../errors';
-import { AdminPagination } from '../pagination';
+import { CrtPagination } from '@shared/ui/pagination';
 import { AdminMediaUpload } from './media-upload';
 
 const PAGE_SIZE = 20;
@@ -12,7 +12,7 @@ const PAGE_SIZE = 20;
 /** Modal choice of an existing public image of the accepted purposes, or a new upload. */
 @Component({
   selector: 'app-admin-media-picker',
-  imports: [CrtButton, AdminPagination, AdminMediaUpload],
+  imports: [CrtButton, CrtPagination, AdminMediaUpload],
   template: `
     <dialog #dialog aria-label="Elegir imagen" (close)="finish(null)">
       @if (purposes().length) {
@@ -39,7 +39,7 @@ const PAGE_SIZE = 20;
               <li>No hay imágenes compatibles en esta página.</li>
             }
           </ul>
-          <app-admin-pagination [page]="page()" [hasNext]="full()" (go)="page.set($event)" />
+          <app-crt-pagination [page]="page()" [hasNext]="full()" (go)="page.set($event)" />
         }
         @if (session.has('media.manage')) {
           <app-admin-media-upload [purpose]="purposes()[0]" (uploaded)="finish($event)" />

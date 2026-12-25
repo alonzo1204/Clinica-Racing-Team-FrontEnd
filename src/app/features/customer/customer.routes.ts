@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { CheckoutApi } from '@api/checkout.api';
 import { customerAuthGuard, customerGuestGuard } from '@core/auth/guards';
 
 export const CUSTOMER_ROUTES: Routes = [
@@ -25,6 +26,31 @@ export const CUSTOMER_ROUTES: Routes = [
         title: 'Seguridad · CRT',
         canActivate: [customerAuthGuard],
         loadComponent: () => import('./security/security').then((m) => m.Security),
+      },
+      {
+        path: 'compras',
+        title: 'Mis compras · CRT',
+        canActivate: [customerAuthGuard],
+        loadComponent: () => import('./purchases/purchases').then((m) => m.Purchases),
+      },
+      {
+        path: 'compras/:id',
+        title: 'Detalle de compra · CRT',
+        canActivate: [customerAuthGuard],
+        loadComponent: () => import('./purchases/purchase-detail').then((m) => m.PurchaseDetail),
+      },
+      {
+        path: 'tickets',
+        title: 'Mis boletos · CRT',
+        canActivate: [customerAuthGuard],
+        loadComponent: () => import('./tickets/tickets').then((m) => m.Tickets),
+      },
+      {
+        path: 'reclamar',
+        title: 'Agregar compra · CRT',
+        canActivate: [customerAuthGuard],
+        providers: [CheckoutApi],
+        loadComponent: () => import('./claim/claim').then((m) => m.ClaimPurchase),
       },
       {
         path: 'login',

@@ -35,6 +35,15 @@ import { CrtBadge } from '@shared/ui/badge';
           <dd>{{ profile.documentType }} {{ profile.documentNumber }}</dd>
         }
       </dl>
+      <nav aria-label="Accesos">
+        <ul>
+          <li><a routerLink="/account/compras">Mis compras</a></li>
+          <li><a routerLink="/account/tickets">Mis boletos</a></li>
+          <li><a routerLink="/account/reclamar">Agregar una compra hecha sin cuenta</a></li>
+          <li><a routerLink="/sorteos">Sorteos</a></li>
+          <li><a routerLink="/contacto">Soporte</a></li>
+        </ul>
+      </nav>
       <p><a routerLink="/account/verificacion">Verificar o cambiar correo y teléfono</a></p>
       <p><a routerLink="/account/seguridad">Contraseña y sesiones</a></p>
       <p>Para corregir tu nombre o documento, comunícate con el taller.</p>

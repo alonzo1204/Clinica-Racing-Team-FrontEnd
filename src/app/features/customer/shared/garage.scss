@@ -1,0 +1,51 @@
+@use './account-forms';
+
+:host {
+  width: min(100%, 48rem);
+}
+
+.cards {
+  display: grid;
+  gap: var(--crt-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cards > li {
+  display: grid;
+  gap: var(--crt-space-2);
+  padding: var(--crt-space-4);
+  border: var(--crt-border-width) solid var(--crt-border);
+  border-radius: var(--crt-radius-md);
+  background: var(--crt-surface-raised);
+}
+
+h2,
+h3,
+p {
+  margin: 0 0 var(--crt-space-2);
+  overflow-wrap: anywhere;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 var(--crt-space-2);
+  overflow-wrap: anywhere;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--crt-space-3);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--crt-space-3);
+  padding: 0;
+  list-style: none;
+}

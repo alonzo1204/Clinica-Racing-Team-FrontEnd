@@ -16,7 +16,7 @@ import { adminMessage } from '../shared/errors';
 import { fileSize } from '../shared/media/media-rules';
 import { AdminMediaUpload } from '../shared/media/media-upload';
 import { AdminPageHeader } from '../shared/page-header';
-import { AdminPagination } from '../shared/pagination';
+import { CrtPagination } from '@shared/ui/pagination';
 
 const PAGE_SIZE = 20;
 
@@ -39,7 +39,7 @@ export const PURPOSE_LABELS: Record<string, string> = {
     CrtErrorState,
     AdminMediaUpload,
     AdminPageHeader,
-    AdminPagination,
+    CrtPagination,
   ],
   template: `
     <app-admin-page-header heading="Biblioteca multimedia" />
@@ -99,7 +99,7 @@ export const PURPOSE_LABELS: Record<string, string> = {
       } @else {
         <app-crt-empty-state heading="No hay imágenes en esta página" />
       }
-      <app-admin-pagination [page]="page()" [hasNext]="full()" (go)="page.set($event)" />
+      <app-crt-pagination [page]="page()" [hasNext]="full()" (go)="page.set($event)" />
     }
   `,
   styles: `

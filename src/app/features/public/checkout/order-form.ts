@@ -53,6 +53,8 @@ export class OrderForm implements OnInit {
     documentNumber: [''],
   });
 
+  protected readonly returnUrl = computed(() => `/sorteos/${this.raffle().slug}/comprar`);
+
   private readonly units = toSignal(
     this.form.controls.units.valueChanges.pipe(
       startWith(null),

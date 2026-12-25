@@ -1,11 +1,9 @@
 # Estado actual
 
-**FE-MP-11 · Compra de boletos** (2026-12-24): implementado y validado en local con **API simulada**. Pendiente de revisión externa. **No está probado contra ningún backend real: no habilitar cobros hasta hacerlo.**
+**FE-MP-12 · Compras y boletos del cliente** (2026-12-24): implementado y validado en local con **API simulada**.
 
-Compra como cliente o invitado, pago manual con comprobante, estados del servidor y consulta de compra.
+**Railway sigue caído** (502). Sin integración real FE-MP-02 y 04 a 12. **No habilitar cobros.**
 
-**Railway sigue caído** (502). Siguen **sin integración real** FE-MP-02 y 04 a 11.
+Siguiente: FE-MP-13 (ejecución autónoma, ver [checkpoint](AUTONOMOUS_RUN_12_15.md)).
 
-Siguiente: nada automático. FE-MP-12 espera al propietario.
-
-[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md) · [Informe de la ejecución](AUTONOMOUS_RUN_REPORT.md)
+[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

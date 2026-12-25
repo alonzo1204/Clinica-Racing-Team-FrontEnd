@@ -1,9 +1,9 @@
 import { Component, input, output } from '@angular/core';
-import { CrtButton } from '@shared/ui/button';
+import { CrtButton } from './button';
 
 /** The API reports no totals: there is a next page only while the current one comes back full. */
 @Component({
-  selector: 'app-admin-pagination',
+  selector: 'app-crt-pagination',
   imports: [CrtButton],
   template: `
     <nav aria-label="Paginación">
@@ -38,7 +38,7 @@ import { CrtButton } from '@shared/ui/button';
     }
   `,
 })
-export class AdminPagination {
+export class CrtPagination {
   readonly page = input.required<number>();
   readonly hasNext = input.required<boolean>();
   readonly go = output<number>();

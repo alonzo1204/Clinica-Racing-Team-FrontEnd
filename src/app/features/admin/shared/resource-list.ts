@@ -8,7 +8,7 @@ import { Can } from './can';
 import { AdminDataTable } from './data-table';
 import { adminMessage } from './errors';
 import { AdminPageHeader } from './page-header';
-import { AdminPagination } from './pagination';
+import { CrtPagination } from '@shared/ui/pagination';
 import { Resource } from './resource';
 
 const PAGE_SIZE = 20;
@@ -24,7 +24,7 @@ const PAGE_SIZE = 20;
     CrtErrorState,
     AdminDataTable,
     AdminPageHeader,
-    AdminPagination,
+    CrtPagination,
   ],
   template: `
     <app-admin-page-header [heading]="resource().title">
@@ -82,7 +82,7 @@ const PAGE_SIZE = 20;
           <p>No hay registros para mostrar con estos filtros.</p>
         </app-crt-empty-state>
       }
-      <app-admin-pagination [page]="page()" [hasNext]="hasNext()" (go)="go($event)" />
+      <app-crt-pagination [page]="page()" [hasNext]="hasNext()" (go)="go($event)" />
     }
   `,
   styles: `

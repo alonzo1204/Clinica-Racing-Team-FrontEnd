@@ -165,3 +165,12 @@ export function toParticipation(value: unknown): Participation {
     tickets: list(dto['tickets']).flatMap((ticket) => text(ticket['code']) || []),
   };
 }
+
+export const PURCHASE_LABELS: Record<PurchaseStatus, string> = {
+  PENDING_PAYMENT: 'Pago pendiente',
+  UNDER_REVIEW: 'Comprobante recibido, pago en revisión',
+  PAYMENT_REJECTED: 'Pago rechazado',
+  EXPIRED: 'Reserva vencida',
+  CANCELLED: 'Compra cancelada',
+  CONFIRMED: 'Pago confirmado',
+};

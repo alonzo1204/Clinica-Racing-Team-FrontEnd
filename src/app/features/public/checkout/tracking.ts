@@ -3,22 +3,13 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { CheckoutApi, ContactChannel } from '@api/checkout.api';
-import { Participation, PurchaseStatus } from '@api/checkout.models';
+import { Participation, PURCHASE_LABELS } from '@api/checkout.models';
 import { toApiError, userMessage } from '@core/http/api-error';
 import { CrtButton } from '@shared/ui/button';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { usePageSeo } from '../page';
 
 const UUID = /^\s*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\s*$/i;
-
-const STATUS: Record<PurchaseStatus, string> = {
-  PENDING_PAYMENT: 'Pago pendiente',
-  UNDER_REVIEW: 'Comprobante recibido, pago en revisión',
-  PAYMENT_REJECTED: 'Pago rechazado',
-  EXPIRED: 'Reserva vencida',
-  CANCELLED: 'Compra cancelada',
-  CONFIRMED: 'Pago confirmado',
-};
 
 /**
  * Guest purchase lookup. The code alone shows nothing: a one time code goes to the original
@@ -38,7 +29,7 @@ export class Tracking {
   protected readonly result = signal<Participation | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  protected readonly labels = STATUS;
+  protected readonly labels = PURCHASE_LABELS;
 
   protected readonly start = this.fb.group({
     code: ['', [Validators.required, Validators.pattern(UUID)]],

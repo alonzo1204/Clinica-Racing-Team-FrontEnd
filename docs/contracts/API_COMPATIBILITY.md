@@ -172,6 +172,10 @@ Todas bajo `/customer`. Sin endpoints OAuth ni edición de perfil.
 
 La idempotencia es por comprador y clave. El listado de compras es solo para clientes.
 
+## Compras y boletos (FE-MP-12)
+
+Consumido: `GET /customer/purchases[/{id}]`, `/{id}/tickets`, `POST /{id}/resend|cancel|claim/request|claim/confirm` y `/customer/access/request|exchange`. No hay lista global de boletos; el boleto solo tiene `id` y `code`.
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

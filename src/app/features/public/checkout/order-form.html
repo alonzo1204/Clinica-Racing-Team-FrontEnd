@@ -43,8 +43,9 @@
       <fieldset [formGroup]="guest">
         <legend>Tus datos</legend>
         <p class="hint">
-          No necesitas cuenta. Si ya tienes una, <a routerLink="/account/login">ingresa</a> y vuelve
-          a este sorteo.
+          No necesitas cuenta. Si ya tienes una,
+          <a routerLink="/account/login" [queryParams]="{ returnUrl: returnUrl() }">ingresa</a> y
+          vuelve a este sorteo.
         </p>
         <div class="field">
           <label for="firstName">Nombres</label>

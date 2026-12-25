@@ -1,12 +1,18 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-12
+
+- Probar propiedad, OTP, reclamo, reenvío y límites contra un backend aislado.
+- Reclamar exige que el correo de la compra sea el de la cuenta y pide dos códigos (así lo define el backend).
+- Falta en la API: lista de boletos propia, nombre del sorteo en cada compra, búsqueda de boletos, fecha y estado por boleto, premio por boleto, totales.
+- Los nombres de sorteo salen de la lista pública (hasta 50); el detalle de boletos usa el nombre del servidor.
+- Aprobar el diseño del boleto digital: es una copia visual, sin QR ni valor oficial.
+
 ## Revisar de FE-MP-11 (antes de cobrar)
 
 - **Probar toda la compra contra un backend aislado** con cuentas de prueba: CSRF, `Origin`, idempotencia, caducidad, subida, revisión y emisión.
 - El invitado no puede pagar después de recargar o cerrar la página: el permiso vive solo en memoria y el backend no permite recuperarlo para pagar. La reserva vence sola.
 - El límite de 10 MB es el valor por defecto del backend (`MEDIA_MAX_BYTES`): confirmar el de producción.
-- El paso «ingresar» desde la compra no vuelve solo al sorteo.
-- Historial de compras, reclamar compras de invitado y reenviar boletos: FE-MP-12.
 - PayCap: sin contrato. La validación automática no se expone; solo se muestran los estados.
 
 ## Revisar de FE-MP-10
