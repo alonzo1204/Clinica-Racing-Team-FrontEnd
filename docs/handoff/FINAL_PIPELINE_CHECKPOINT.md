@@ -16,8 +16,12 @@ Hecho: contrato `090703b` y cliente regenerado (JDK 21 portátil en el scratchpa
 
 Hecho además: rendimiento, seguridad, navegadores, informes en `docs/audit`, handoff. `npm run check` OK (207), `npm run e2e` 135/135.
 
-Siguiente: commit, push y CI.
+Publicado: `e841b7a`, CI #22 verde.
 
 ## FE-MP-17
 
-No iniciado.
+Validado en local: `check` (211 unitarias), `e2e` 141/141, `npm audit` 0, gitleaks sin hallazgos. Docker sin probar en local.
+
+Bloqueos: backend no desplegado; decisión NO-GO.
+
+Siguiente: commit, push y verificar CI (incluido `container`); registrar el resultado.

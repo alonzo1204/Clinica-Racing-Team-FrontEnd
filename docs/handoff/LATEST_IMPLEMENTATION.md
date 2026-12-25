@@ -1,12 +1,11 @@
-# Última implementación: FE-MP-16
+# Última implementación: FE-MP-17
 
-Auditoría y corrección; sin módulos nuevos. Detalle en [docs/audit](../audit/FINAL_FUNCTIONAL_AUDIT.md).
+Preparación de producción; sin módulos nuevos.
 
-- Contrato `090703b`: anular movimientos (`payment.void`), `VOIDED`, liberar casos.
-- Corregido: texto superpuesto en premios (P1), foco en Safari, pasos del checkout, casilla de bases, etiquetas de analítica, nombre del botón de contraseña, descripciones.
-- Rendimiento: compresión en SSR (`compression`), LCP del inicio.
-- Nueva prueba `e2e/quality.spec.ts` (axe y reflujo a 320 px en 61 rutas).
+- Servidor: CSP con nonce y demás cabeceras, caché por tipo, `/healthz`, proxy `/api/v1` opcional, mantenimiento, logs saneados, validación de variables, apagado ordenado.
+- `Dockerfile`, `.dockerignore`, `.env.example`, trabajo `container` en CI.
+- Documentos en [docs/release](../release/GO_NO_GO.md).
 
 ```text
-feat(frontend): complete UX security performance and quality audit [FE-MP-16]
+feat(frontend): finalize production readiness and release documentation [FE-MP-17]
 ```

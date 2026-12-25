@@ -61,3 +61,9 @@ Final report: macroprompt, validations, branch, commit SHA, message, commit URL,
 - Motion, sound, experience modes: `docs/architecture/MOTION_SYSTEM.md`
 - Backend contract: `docs/contracts/API_COMPATIBILITY.md`
 - Product scope: `docs/planning/PROJECT_SCOPE.md`
+- Deployment, operations, GO/NO-GO: `docs/release/`
+- The roadmap ends at FE-MP-17 (`docs/handoff/FINAL_PROJECT_REPORT.md`): new work needs a new owner request.
+
+## Server
+
+`src/server.ts` sets security headers and a per response CSP nonce: keep `ngCspNonce` in `index.html`, load nothing from other origins and log no bodies, queries or credentials.

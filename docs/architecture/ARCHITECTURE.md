@@ -162,6 +162,10 @@ Las rutas de cada módulo exigen su permiso de lectura y `/nuevo` el de gestión
 
 Las áreas privadas son CSR; `restore()` no corre en servidor; la web pública no inyecta sesiones ni renderiza datos privados; la caché de transferencia excluye `/admin` y `/customer`.
 
+## Servidor de producción
+
+`server.ts` solo compone; la lógica está en `core/server`: `server-config` (variables), `security-headers` (CSP, caché, rutas sin identificadores), `server-middleware` (cabeceras, logs, mantenimiento) y `api-proxy`. Orden: `/healthz`, cabeceras, mantenimiento, proxy, compresión, estáticos y Angular. `index.html` lleva un `ngCspNonce` fijo que se sustituye en cada respuesta; `e2e/server.spec.ts` lo comprueba. Despliegue: [guía](../release/DEPLOYMENT_GUIDE.md).
+
 ## Presupuestos
 
 Inicial: aviso 400 kB, error 500 kB. Estilo por componente: 4 kB / 8 kB.

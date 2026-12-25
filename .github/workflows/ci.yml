@@ -38,6 +38,27 @@ jobs:
           retention-days: 7
       - run: npm audit --audit-level=high
 
+  # Builds the production image and checks that it starts; nothing is pushed or deployed.
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t crt-frontend .
+      - name: Starts, is healthy, runs unprivileged and stops cleanly
+        run: |
+          docker run -d --name crt -p 4000:4000 \
+            -e NG_ALLOWED_HOSTS=localhost \
+            -e CRT_API_ORIGIN=https://api.invalid \
+            -e PUBLIC_SITE_ORIGIN=https://site.invalid \
+            crt-frontend
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors http://localhost:4000/healthz
+          curl -fsSI http://localhost:4000/admin | grep -i "content-security-policy"
+          test "$(docker exec crt id -u)" != "0"
+          docker stop crt
+          test "$(docker inspect -f '{{.State.ExitCode}}' crt)" = "0"
+      - if: failure()
+        run: docker logs crt
+
   api-client:
     runs-on: ubuntu-latest
     steps:

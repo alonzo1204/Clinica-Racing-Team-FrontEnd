@@ -79,6 +79,15 @@ async function settle(page: Page) {
   await page.waitForLoadState('networkidle');
 }
 
+/** The server sends a Content-Security-Policy: no page may trip over it. */
+function watchPolicy(page: Page, blocked: string[]) {
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) {
+      blocked.push(`${page.url()} ${message.text()}`);
+    }
+  });
+}
+
 async function audit(page: Page, path: string) {
   await page.goto(path);
   await settle(page);
@@ -115,6 +124,13 @@ async function signIn(page: Page, path: string, email: string) {
 
 test.use({ reducedMotion: 'reduce' });
 test.describe.configure({ timeout: 240_000 });
+
+const blocked: string[] = [];
+test.beforeEach(({ page }) => {
+  blocked.length = 0;
+  watchPolicy(page, blocked);
+});
+test.afterEach(() => expect(blocked).toEqual([]));
 
 test('public pages have no detectable violations', async ({ page }) => {
   for (const path of PUBLIC) await audit(page, path);

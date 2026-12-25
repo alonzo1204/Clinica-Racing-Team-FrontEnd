@@ -60,7 +60,7 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 
 ## Abiertas
 
-- Hosting, dominio y proxy inverso.
+- Hosting y dominio (recomendación en la [guía de despliegue](../release/DEPLOYMENT_GUIDE.md)).
 
 ## FE-MP-05 (2026-12-24), propuestas para revisión
 
@@ -117,3 +117,13 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - Procesos sensibles sin ejecución ni reintento desde el panel.
 - Sin librería de gráficos ni sondeo.
 - El cliente se genera con un JRE 21 portátil: la máquina no tiene Java instalado.
+
+## FE-MP-16 y FE-MP-17 (2026-12-24), propuestas para revisión
+
+- Contrato actualizado al backend `090703b`.
+- `compression` en el servidor SSR; el proxy de la API queda fuera de la compresión.
+- Proxy same-origin propio y opcional (`API_PROXY`), sin dependencias; sin reintentos.
+- CSP con nonce por respuesta. `style-src-attr 'unsafe-inline'` porque el SSR escribe estilos vinculados como atributos.
+- El HTML público es `private, no-cache`: cada respuesta tiene su nonce.
+- En producción una configuración no válida impide arrancar.
+- CI construye y arranca la imagen; sin flujo de despliegue mientras no haya hosting.

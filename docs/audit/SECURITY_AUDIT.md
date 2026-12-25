@@ -22,8 +22,12 @@ Guía: OWASP Top 10 y ASVS, en lo aplicable a un cliente Angular con SSR. **No e
 
 ## Abierto
 
-| Hallazgo                                                                                                    | Sev.                | Destino         |
-| ----------------------------------------------------------------------------------------------------------- | ------------------- | --------------- |
-| Sin CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy` ni `Permissions-Policy`; `X-Powered-By` expuesto | P2                  | FE-MP-17        |
-| Sin proxy `/api` propio: depende de uno del hosting                                                         | P2                  | FE-MP-17        |
-| Autorización, propiedad, CSRF, idempotencia y límites sin verificar contra backend real                     | Bloquea lanzamiento | Entorno aislado |
+| Hallazgo                                                                                | Sev.                | Destino         |
+| --------------------------------------------------------------------------------------- | ------------------- | --------------- |
+| Autorización, propiedad, CSRF, idempotencia y límites sin verificar contra backend real | Bloquea lanzamiento | Entorno aislado |
+
+## Resuelto en FE-MP-17
+
+- Cabeceras de seguridad y CSP con nonce en el servidor; `X-Powered-By` desactivado. HSTS desactivado hasta verificar HTTPS.
+- Proxy `/api/v1` propio y opcional. La revisión previa a publicar detectó y corrigió que un cuerpo sin longitud declarada en `GET`, `DELETE` u `OPTIONS` podía leerse en el backend como una segunda petición (prueba de regresión).
+- Nada de esto está verificado en un despliegue.

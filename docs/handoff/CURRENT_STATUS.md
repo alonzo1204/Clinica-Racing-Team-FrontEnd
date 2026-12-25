@@ -1,9 +1,7 @@
 # Estado actual
 
-**FE-MP-16 · Auditoría de UX, seguridad y calidad** (2026-12-24): implementado y validado en local con **API simulada**.
+**FE-MP-17 · Preparación para producción** (2026-12-24): preparado y validado en local con **API simulada**. Roadmap de implementación terminado.
 
-**Railway responde 404 «Application not found»**: no hay backend desplegado. Sin integración real FE-MP-02 y 04 a 16. **No habilitar cobros ni considerar el sistema apto para producción.**
+**Decisión: [NO-GO](../release/GO_NO_GO.md).** Railway responde 404; sin integración real. **No habilitar cobros.**
 
-Sigue FE-MP-17 ([checkpoint](FINAL_PIPELINE_CHECKPOINT.md)).
-
-[Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md) · [Auditoría](../audit/FINAL_FUNCTIONAL_AUDIT.md)
+[Informe final](FINAL_PROJECT_REPORT.md) · [Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

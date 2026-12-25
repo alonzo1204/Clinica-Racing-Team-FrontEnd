@@ -1,5 +1,11 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-17
+
+- Decidir hosting y dominio ([guía](../release/DEPLOYMENT_GUIDE.md)); verificar en staging la red privada, la IP real y las cookies.
+- Sin recolección de errores ni métricas del navegador.
+- Aprobar la [decisión NO-GO](../release/GO_NO_GO.md) y la [lista del propietario](../release/OWNER_CHECKLIST.md).
+
 ## Revisar de FE-MP-16
 
 - Aprobar las correcciones visuales y probar en iPhone, Android y lector de pantalla.
@@ -118,7 +124,7 @@ Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, ho
 - Frontend y API deben compartir origen (cookies `SameSite=Strict`).
 - Una respuesta de refresh perdida obliga a ingresar de nuevo.
 - Sin `operationId` ni `tags` en el contrato.
-- Cabeceras de seguridad (CSP, HSTS): pendientes del hosting (FE-MP-16/17).
+- Cabeceras y CSP preparadas en el servidor; HSTS se activa al verificar HTTPS.
 
 ## Fuera de alcance por ahora
 

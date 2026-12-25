@@ -2,7 +2,7 @@
 
 Sitio público, portal de clientes y panel administrativo de Clínica Racing Team (Angular 22, SSR híbrido).
 
-Estado: **web pública con contenido del CMS, catálogo de productos y showroom de motocicletas (FE-MP-06)**. Accesos en `/admin/login` y `/account/login`. Todavía no hay sorteos ni pagos.
+Estado: roadmap implementado (FE-MP-00 a 17), validado con **API simulada**. **No apto para producción ni cobros** ([GO / NO-GO](docs/release/GO_NO_GO.md)).
 
 ## Requisitos
 
@@ -40,7 +40,7 @@ CRT_API_ORIGIN=https://clinica-racing-team-backend-production.up.railway.app npm
 
 En PowerShell: `$env:CRT_API_ORIGIN='https://clinica-racing-team-backend-production.up.railway.app'; npm start`. El navegador sigue pidiendo `/api` a su propio origen y el proxy lo reenvía con TLS verificado. En desarrollo local contra Railway no se espera que funcione el ingreso: el backend en producción solo admite orígenes HTTPS.
 
-En el hosting del frontend: definir `CRT_API_ORIGIN`, `PUBLIC_SITE_ORIGIN` y `NG_ALLOWED_HOSTS`, y configurar el proxy inverso para que `/api` vaya a Railway (el servidor Node responde 404 a `/api`). El origen del frontend debe estar en `CORS_ORIGINS` del backend.
+En el hosting, el servidor Node puede reenviar `/api/v1` (`API_PROXY=true`) o dejarlo a un proxy inverso. Ver [despliegue](docs/release/DEPLOYMENT_GUIDE.md).
 
 ## Integración local con el backend
 
@@ -56,23 +56,18 @@ También admite `CRT_CUSTOMER_EMAIL` y `CRT_CUSTOMER_PASSWORD`. Para abrir la ap
 
 ## Configuración
 
-| Variable                | Dónde                       | Uso                                  |
-| ----------------------- | --------------------------- | ------------------------------------ |
-| `apiBaseUrl`            | `src/environments/` (build) | URL de la API. Pública.              |
-| `NG_ALLOWED_HOSTS`      | runtime SSR                 | Hosts aceptados, separados por coma. |
-| `PORT`                  | runtime SSR                 | Puerto (4000 por defecto).           |
-| `CRT_API_ORIGIN`        | runtime SSR y `npm start`   | Origen de la API.                    |
-| `PUBLIC_SITE_ORIGIN`    | runtime SSR                 | Dominio para canonical y sitemap.    |
-| `CRT_SSR_CACHE_SECONDS` | runtime SSR                 | Caché de lecturas públicas (30).     |
+`apiBaseUrl` es pública y se fija en el build (`src/environments/`). Las variables del servidor están en [.env.example](.env.example) y en [configuración de entornos](docs/release/ENVIRONMENT_CONFIGURATION.md).
 
-Sin `CRT_API_ORIGIN`, en producción las páginas de contenido responden 503 desde el servidor y el navegador carga los datos a través del proxy. Sin `PUBLIC_SITE_ORIGIN` no hay canonical ni sitemap.
+```bash
+docker build -t crt-frontend .
+```
 
 ## Documentación
 
-[CLAUDE.md](CLAUDE.md) · [Arquitectura](docs/architecture/ARCHITECTURE.md) · [Alcance](docs/planning/PROJECT_SCOPE.md) · [Roadmap](docs/planning/ROADMAP.md) · [Estado](docs/handoff/CURRENT_STATUS.md)
+[CLAUDE.md](CLAUDE.md) · [Arquitectura](docs/architecture/ARCHITECTURE.md) · [Alcance](docs/planning/PROJECT_SCOPE.md) · [Roadmap](docs/planning/ROADMAP.md) · [Estado](docs/handoff/CURRENT_STATUS.md) · [Informe final](docs/handoff/FINAL_PROJECT_REPORT.md) · [Operación](docs/release/OPERATIONS_RUNBOOK.md)
 
 ## Revisión y protección de ramas (propuesta, no configurada en GitHub)
 
 - Cada etapa termina con commit y push automáticos (política en [CLAUDE.md](CLAUDE.md)) y revisión externa del commit.
 - Mientras `main` no esté protegida se publica en `main`. Si se protege: rama `feat/fe-mp-XX` y pull request.
-- En `main`: exigir PR, checks `quality`, `api-client` y `secrets`, rama actualizada, sin force push ni borrado.
+- En `main`: exigir PR, checks `quality`, `container`, `api-client` y `secrets`, rama actualizada, sin force push ni borrado.
