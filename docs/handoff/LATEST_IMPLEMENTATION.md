@@ -1,19 +1,21 @@
-# Última implementación: FE-MP-13
+# Última implementación: FE-MP-14
 
-Administración de sorteos (CSR, diferida). Sin dependencias nuevas; cliente generado `admin-raffles`.
+Centro financiero (CSR, diferido). Sin dependencias nuevas; cliente generado `admin-finance`.
 
-| Ruta                               | Contenido                                   | Permiso                                                            |
-| ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
-| `/admin/raffles[/nuevo\|/:id]`     | Listado, alta, edición, publicar, archivar  | `event.read` / `.manage`                                           |
-| `/admin/raffles/:id/premios`       | Premios                                     | `event.manage`                                                     |
-| `/admin/raffles/:id/bases`         | Revisiones de bases y publicación           | `event.manage`                                                     |
-| `/admin/raffles/:id/estado`        | Transiciones de venta, cierre y ganadores   | `event.manage`, `winner.manage`                                    |
-| `/admin/raffles/:id/participacion` | Boletos, compras, participantes e historial | `ticket.manage`, `purchase.read`, `participant.read`, `audit.read` |
+| Ruta (`/admin/finanzas`) | Contenido                                        | Permiso                                 |
+| ------------------------ | ------------------------------------------------ | --------------------------------------- |
+| `/`                      | Integraciones y resumen por sorteo y moneda      | `finance.read`                          |
+| `/pagos[/:id]`           | Bandeja, comprobante, revisar, rechazar, aprobar | `purchase.read`, `payment.*`            |
+| `/movimientos`           | Movimientos y registro manual                    | `finance.read`, `payment.verify`        |
+| `/excepciones`           | Casos de revisión                                | `finance.read`, `payment.reconcile`     |
+| `/conciliacion`          | Conciliación y OCR, solo lectura                 | `finance.read`, `payment.evidence.read` |
+| `/metodos`               | Métodos de pago y compra en línea por sorteo     | `payment.method.*`                      |
 
-- Condiciones comerciales bloqueadas (no se envían) tras publicar o salir de borrador, como exige el backend.
-- El ganador lo elige solo el servidor; sin animaciones ni repetición. Resultado externo: queda pendiente, sin publicar.
-- Tras un resultado desconocido no se reintenta: se vuelve a leer el estado.
+- Solo un `approvalId` del servidor se muestra como aprobado. La misma decisión repetida usa la misma clave.
+- Comprobante: blob privado con token, `object URL` liberada; sin caché ni SSR.
+- Sin cálculos ni coincidencias en el navegador; importes por moneda como llegan.
+- PayCap: se muestra el estado del servidor (`STANDBY`). Sin integración directa.
 
 ```text
-feat(frontend): implement administrative raffle and winner management [FE-MP-13]
+feat(frontend): implement financial operations and payment reconciliation [FE-MP-14]
 ```

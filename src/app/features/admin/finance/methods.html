@@ -1,0 +1,140 @@
+<app-admin-page-header heading="Métodos de pago">
+  <a routerLink="/admin/finanzas">Finanzas</a>
+</app-admin-page-header>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }}</p>
+
+@if (methods.isLoading() || methods.error()) {
+  <app-crt-load-state [resource]="methods" />
+} @else if (methods.hasValue()) {
+  <ul>
+    @for (method of methods.value().items; track method.id) {
+      <li>
+        <strong>{{ method.name }}</strong> · {{ method.holder }} · {{ method.destination }} ·
+        {{ method.currency }} · {{ method.active ? 'Activo' : 'Desactivado' }}
+        @if (session.has('payment.method.manage')) {
+          <button appCrtButton variant="ghost" type="button" (click)="edit(method)">Editar</button>
+          <button
+            appCrtButton
+            variant="ghost"
+            type="button"
+            [disabled]="op.busy()"
+            (click)="toggle(method)"
+          >
+            {{ method.active ? 'Desactivar' : 'Activar' }}
+          </button>
+        }
+      </li>
+    } @empty {
+      <li>No hay métodos de pago.</li>
+    }
+  </ul>
+}
+
+@if (session.has('payment.method.manage')) {
+  <section aria-labelledby="method-form">
+    <h2 id="method-form">{{ editing() ? 'Editar método' : 'Nuevo método' }}</h2>
+    <p class="note">El servidor no permite editar un método ya asociado a un sorteo.</p>
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <label class="field">
+        Nombre
+        <input type="text" formControlName="name" />
+      </label>
+      <label class="field">
+        Tipo
+        <select formControlName="type">
+          @for (channel of channels; track channel[0]) {
+            <option [value]="channel[0]">{{ channel[1] }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Moneda
+        <input type="text" maxlength="3" formControlName="currency" />
+      </label>
+      <label class="field">
+        Titular
+        <input type="text" formControlName="holder" />
+      </label>
+      <label class="field">
+        Número o cuenta de destino
+        <input type="text" formControlName="destination" />
+      </label>
+      <label class="field">
+        Instrucciones
+        <textarea rows="3" formControlName="instructions"></textarea>
+      </label>
+      <div class="actions">
+        <button appCrtButton type="submit" [disabled]="op.busy()">Guardar método</button>
+        @if (editing()) {
+          <button appCrtButton variant="secondary" type="button" (click)="cancel()">
+            Cancelar
+          </button>
+        }
+      </div>
+    </form>
+  </section>
+
+  @if (session.has('event.read')) {
+    <section aria-labelledby="per-raffle">
+      <h2 id="per-raffle">Compra en línea de un sorteo en borrador</h2>
+      <label class="field">
+        Sorteo
+        <select #raffle (change)="pick(raffle.value)">
+          <option value="">Elige un sorteo</option>
+          @if (raffles.hasValue()) {
+            @for (item of raffles.value(); track item.id) {
+              <option [value]="item.id">{{ name(item['name']) }}</option>
+            }
+          }
+        </select>
+      </label>
+      @if (config.error()) {
+        <app-crt-load-state [resource]="config" />
+      } @else if (config.hasValue() && methods.hasValue()) {
+        <button appCrtButton variant="ghost" type="button" (click)="loadStored()">
+          Cargar la configuración guardada
+        </button>
+        <fieldset>
+          <legend>Métodos admitidos</legend>
+          @for (method of methods.value().items; track method.id) {
+            <label>
+              <input
+                #box
+                type="checkbox"
+                [checked]="chosen().includes(method.id!)"
+                (change)="toggleChoice(method.id!, box.checked)"
+              />
+              {{ method.name }}
+            </label>
+          }
+        </fieldset>
+        <form [formGroup]="policy" (ngSubmit)="configure()" novalidate>
+          <label class="field">
+            Mínimo de boletos
+            <input type="number" min="1" formControlName="minUnits" />
+          </label>
+          <label class="field">
+            Máximo de boletos
+            <input type="number" min="1" formControlName="maxUnits" />
+          </label>
+          <label class="field">
+            Minutos para pagar
+            <input type="number" min="1" formControlName="durationMinutes" />
+          </label>
+          <label class="field">
+            Compras pendientes por persona
+            <input type="number" min="1" formControlName="activeLimit" />
+          </label>
+          <label><input type="checkbox" formControlName="requirePhone" /> Exigir teléfono</label>
+          <label>
+            <input type="checkbox" formControlName="requireDocument" /> Exigir documento
+          </label>
+          <div class="actions">
+            <button appCrtButton type="submit" [disabled]="op.busy()">Guardar configuración</button>
+          </div>
+        </form>
+      }
+    </section>
+  }
+}

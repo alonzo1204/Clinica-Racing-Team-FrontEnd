@@ -77,6 +77,10 @@ export const ADMIN_ROUTES: Routes = [
             path: 'raffles',
             loadChildren: () => import('./raffles/raffle.routes').then((m) => m.RAFFLE_ROUTES),
           },
+          {
+            path: 'finanzas',
+            loadChildren: () => import('./finance/finance.routes').then((m) => m.FINANCE_ROUTES),
+          },
           { path: '**', redirectTo: '' },
         ],
       },

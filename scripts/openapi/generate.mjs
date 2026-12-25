@@ -67,6 +67,15 @@ const DOMAINS = {
     '/admin/customers',
     '/admin/audit',
   ],
+  'admin-finance': [
+    '/admin/payment-methods',
+    '/admin/payment-movements',
+    '/admin/payments',
+    '/admin/payment-cases',
+    '/admin/payment-providers',
+    '/admin/reconciliation-results',
+    '/admin/evidence-extractions',
+  ],
 };
 
 const java = spawnSync('java', ['-version']);

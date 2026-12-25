@@ -3,6 +3,14 @@ import { randomUUID } from 'node:crypto';
 
 export const FULL_PERMISSIONS = [
   'event.read',
+  'finance.read',
+  'payment.approve',
+  'payment.reconcile',
+  'payment.verify',
+  'payment.review',
+  'payment.evidence.read',
+  'payment.method.read',
+  'payment.method.manage',
   'event.manage',
   'winner.manage',
   'purchase.read',

@@ -1,0 +1,224 @@
+<app-admin-page-header heading="Revisión de pago">
+  <a routerLink="/admin/finanzas/pagos">Bandeja de pagos</a>
+</app-admin-page-header>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }} {{ verdict() }}</p>
+
+@if (purchase.error()) {
+  <app-crt-load-state [resource]="purchase" />
+} @else if (!purchase.hasValue()) {
+  <p role="status">Cargando…</p>
+} @else {
+  @let order = purchase.value();
+  <dl class="figures">
+    <div>
+      <dt>Referencia</dt>
+      <dd>{{ order.code }}</dd>
+    </div>
+    <div>
+      <dt>Estado</dt>
+      <dd>{{ labels[order.status!] }}</dd>
+    </div>
+    <div>
+      <dt>Importe de la compra</dt>
+      <dd>{{ money(order.total, order.currency) }}</dd>
+    </div>
+    <div>
+      <dt>Boletos</dt>
+      <dd>{{ order.units }}</dd>
+    </div>
+  </dl>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Comprobante</h2>
+    @if (!order.attempts?.length) {
+      <p class="note">Esta compra no tiene comprobantes.</p>
+    } @else {
+      <ul>
+        @for (item of order.attempts; track item.id) {
+          <li>{{ date(item.submittedAt) }} · {{ attempts[item.status!] }}</li>
+        }
+      </ul>
+    }
+    @if (attempt.error()) {
+      <app-crt-load-state [resource]="attempt" />
+    } @else if (attempt.hasValue()) {
+      @let declared = attempt.value();
+      <dl class="figures">
+        <div>
+          <dt>Importe esperado</dt>
+          <dd>{{ money(declared.expected, declared.currency) }}</dd>
+        </div>
+        <div>
+          <dt>Importe informado</dt>
+          <dd>{{ money(declared.declared, declared.currency) }}</dd>
+        </div>
+        <div>
+          <dt>Número de operación</dt>
+          <dd>{{ declared.reference }}</dd>
+        </div>
+        <div>
+          <dt>Fecha informada</dt>
+          <dd>{{ date(declared.operationAt) }}</dd>
+        </div>
+        <div>
+          <dt>Método y destino</dt>
+          <dd>{{ declared.destination?.name }} · {{ declared.destination?.destination }}</dd>
+        </div>
+      </dl>
+      @if (session.has('payment.evidence.read')) {
+        <div class="actions">
+          <button appCrtButton variant="secondary" type="button" (click)="showReceipt()">
+            Ver comprobante
+          </button>
+          @if (receipt()) {
+            <button appCrtButton variant="ghost" type="button" (click)="hideReceipt()">
+              Ocultar
+            </button>
+          }
+        </div>
+        <p class="error" role="alert">{{ receiptError() }}</p>
+        @if (receipt()) {
+          <img class="receipt" [src]="receipt()" alt="Comprobante enviado por el comprador" />
+        }
+      }
+      @if (declared.status === 'SUBMITTED' || declared.status === 'UNDER_REVIEW') {
+        <div class="actions">
+          @if (declared.status === 'SUBMITTED') {
+            <button appCrtButton type="button" [disabled]="op.busy()" (click)="review()">
+              Tomar en revisión
+            </button>
+          }
+          <label class="field">
+            Motivo del rechazo
+            <select #rejection>
+              <option value="">Elige un motivo</option>
+              <option value="UNREADABLE">La imagen no se lee</option>
+              <option value="INVALID_REFERENCE">Número de operación no válido</option>
+              <option value="WRONG_DESTINATION">Destino equivocado</option>
+              <option value="AMOUNT_MISMATCH">El monto no coincide</option>
+              <option value="OTHER">Otro motivo</option>
+            </select>
+          </label>
+          <button
+            appCrtButton
+            variant="secondary"
+            type="button"
+            [disabled]="op.busy()"
+            (click)="reject(rejection.value)"
+          >
+            Rechazar
+          </button>
+        </div>
+      }
+    } @else if (order.attempts?.length && !session.has('payment.review')) {
+      <p class="note">Ver y decidir sobre el comprobante requiere el permiso payment.review.</p>
+    }
+  </section>
+
+  @if (
+    order.status !== 'CONFIRMED' &&
+    attempt.hasValue() &&
+    session.has('finance.read') &&
+    (session.has('payment.approve') || session.has('payment.reconcile'))
+  ) {
+    <section aria-labelledby="matching">
+      <h2 id="matching">Movimiento verificado</h2>
+      <p class="note">
+        Aprobar exige un movimiento comprobado en el banco o billetera. La imagen del comprador no
+        basta.
+      </p>
+      @if (movements.error()) {
+        <app-crt-load-state [resource]="movements" />
+      } @else if (movements.hasValue()) {
+        <label class="field">
+          Movimiento sin asociar
+          <select #choice (change)="movementId.set(choice.value)">
+            <option value="">Elige un movimiento</option>
+            @for (item of movements.value().items; track item.id) {
+              <option [value]="item.id" [selected]="item.id === movementId()">
+                {{ money(item.amount, item.currency) }} · {{ date(item.operation_at) }}
+              </option>
+            }
+          </select>
+        </label>
+        <app-crt-pagination
+          [page]="movementPage()"
+          [hasNext]="movements.value().items?.length === 20"
+          (go)="movementPage.set($event)"
+        />
+      }
+      @if (movement.hasValue() && movementId()) {
+        @let found = movement.value();
+        <dl class="figures">
+          <div>
+            <dt>Importe del movimiento</dt>
+            <dd>{{ money(found.amount, found.currency) }}</dd>
+          </div>
+          <div>
+            <dt>Operación</dt>
+            <dd>{{ found.reference }}</dd>
+          </div>
+          <div>
+            <dt>Destino</dt>
+            <dd>{{ found.destination }}</dd>
+          </div>
+          <div>
+            <dt>Origen</dt>
+            <dd>{{ found.source === 'MANUAL' ? 'Registro manual' : 'Fuente de prueba' }}</dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <label class="field">
+            Cómo lo verificaste
+            <select #reason>
+              <option value="">Elige una opción</option>
+              <option value="STATEMENT_CHECKED">Revisé el estado de cuenta</option>
+              <option value="PROVIDER_PORTAL_CHECKED">Revisé el portal del proveedor</option>
+            </select>
+          </label>
+          @if (session.has('payment.approve')) {
+            <button
+              appCrtButton
+              type="button"
+              [disabled]="op.busy()"
+              (click)="decide(true, reason.value)"
+            >
+              Aprobar pago
+            </button>
+          }
+          @if (session.has('payment.reconcile')) {
+            <button
+              appCrtButton
+              variant="secondary"
+              type="button"
+              [disabled]="op.busy()"
+              (click)="decide(false, reason.value)"
+            >
+              Clasificar sin aprobar
+            </button>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (history.hasValue()) {
+    <section aria-labelledby="audit">
+      <h2 id="audit">Auditoría de la compra</h2>
+      <ul>
+        @for (entry of history.value(); track entry.id) {
+          <li>
+            {{ date(entry.created_at) }} · {{ entry.action }} · Operador
+            {{ entry.actor_id ?? entry.process ?? 'sistema' }}
+            @if (entry.reason) {
+              · {{ entry.reason }}
+            }
+          </li>
+        } @empty {
+          <li>Sin registros.</li>
+        }
+      </ul>
+    </section>
+  }
+}

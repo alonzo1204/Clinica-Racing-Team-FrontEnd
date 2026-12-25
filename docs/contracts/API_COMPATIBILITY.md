@@ -186,6 +186,20 @@ Consumido: `GET /customer/purchases[/{id}]`, `/{id}/tickets`, `POST /{id}/resend
 | tickets                                   | lista y resumen                                                | `ticket.manage`                                                    |
 | purchases, participants, customers, audit | lectura                                                        | `purchase.read`, `participant.read`, `customer.read`, `audit.read` |
 
+## Finanzas (FE-MP-14)
+
+| Recurso                                                      | Permiso                                                    |
+| ------------------------------------------------------------ | ---------------------------------------------------------- |
+| purchases, attempts, receipt, review, reject                 | `purchase.read`, `payment.review`, `payment.evidence.read` |
+| payments/approve y reconcile                                 | `payment.approve` / `payment.reconcile`                    |
+| payment-movements                                            | `finance.read` / `payment.verify`                          |
+| payment-cases                                                | `finance.read` / `payment.reconcile`                       |
+| payment-providers, reconciliation-results, financial-summary | `finance.read`                                             |
+| evidence-extractions                                         | `payment.evidence.read`                                    |
+| payment-methods y por sorteo                                 | `payment.method.read` / `.manage`                          |
+
+El código del backend `70144c4` expone anulación de movimientos que el contrato no publica: no se consume.
+
 ## Actualizar
 
 1. `git show <sha>:openapi.json > docs/contracts/openapi.json` desde un clon del backend.

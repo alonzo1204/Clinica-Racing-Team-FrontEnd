@@ -1,0 +1,80 @@
+<app-admin-page-header heading="Conciliación y OCR">
+  <a routerLink="/admin/finanzas">Finanzas</a>
+</app-admin-page-header>
+
+@if (session.has('finance.read')) {
+  <section aria-labelledby="results">
+    <h2 id="results">Resultados de conciliación</h2>
+    <label class="field">
+      Resultado
+      <select #outcome (change)="choose(outcome.value)">
+        <option value="">Todos</option>
+        @for (option of outcomes; track option[0]) {
+          <option [value]="option[0]">{{ option[1] }}</option>
+        }
+      </select>
+    </label>
+    @if (results.isLoading() || results.error()) {
+      <app-crt-load-state [resource]="results" />
+    } @else if (results.hasValue()) {
+      <ul>
+        @for (row of results.value(); track row.id) {
+          <li>
+            <strong>{{ labels[row.outcome] ?? row.outcome }}</strong> ·
+            {{ money(row.amount, row.currency) }} · {{ row.provider ?? 'Registro manual' }} ·
+            {{ date(row.updatedAt) }}
+            @if (row.explanation) {
+              · {{ row.explanation }}
+            }
+            @if (row.purchaseId && session.has('purchase.read')) {
+              · <a [routerLink]="['/admin/finanzas/pagos', row.purchaseId]">Ver compra</a>
+            }
+          </li>
+        } @empty {
+          <li>Sin resultados.</li>
+        }
+      </ul>
+      <app-crt-pagination
+        [page]="page()"
+        [hasNext]="results.value().length === 20"
+        (go)="page.set($event)"
+      />
+    }
+  </section>
+}
+
+@if (session.has('payment.evidence.read')) {
+  <section aria-labelledby="ocr">
+    <h2 id="ocr">Lectura automática de comprobantes</h2>
+    <p class="note">Son datos leídos de una imagen. No prueban que el pago exista.</p>
+    @if (readings.isLoading() || readings.error()) {
+      <app-crt-load-state [resource]="readings" />
+    } @else if (readings.hasValue()) {
+      <ul>
+        @for (row of readings.value(); track row.id) {
+          <li>
+            <strong>{{ extraction[row.status] ?? row.status }}</strong> · {{ date(row.updatedAt) }}
+            @for (field of row.fields; track field.name) {
+              · {{ field.name }}: {{ field.value }}
+            }
+            @if (row.duplicateEvidence) {
+              · Imagen repetida
+            } @else if (row.similarEvidence) {
+              · Imagen parecida a otra
+            }
+            @if (row.purchaseId && session.has('purchase.read')) {
+              · <a [routerLink]="['/admin/finanzas/pagos', row.purchaseId]">Ver compra</a>
+            }
+          </li>
+        } @empty {
+          <li>Sin lecturas.</li>
+        }
+      </ul>
+      <app-crt-pagination
+        [page]="readingPage()"
+        [hasNext]="readings.value().length === 20"
+        (go)="readingPage.set($event)"
+      />
+    }
+  </section>
+}

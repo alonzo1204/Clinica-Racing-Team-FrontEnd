@@ -1,0 +1,111 @@
+<app-admin-page-header heading="Movimientos">
+  <a routerLink="/admin/finanzas">Finanzas</a>
+</app-admin-page-header>
+<p class="error" role="alert">{{ op.error() }}</p>
+<p role="status">{{ op.notice() }}</p>
+
+@if (session.has('finance.read')) {
+  <label class="field">
+    Estado
+    <select #state (change)="choose(state.value)">
+      <option value="">Todos</option>
+      <option value="UNMATCHED">Sin asociar</option>
+      <option value="REVIEW">En revisión</option>
+      <option value="CONSUMED">Aplicado</option>
+    </select>
+  </label>
+  @if (movements.isLoading() || movements.error()) {
+    <app-crt-load-state [resource]="movements" />
+  } @else if (movements.hasValue()) {
+    <div class="scroll" role="region" tabindex="0" aria-label="Movimientos">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Importe</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Operación</th>
+            <th scope="col">Recibido</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of movements.value().items; track row.id) {
+            <tr>
+              <td>{{ money(row.amount, row.currency) }}</td>
+              <td>{{ labels[row.status!] ?? row.status }}</td>
+              <td>{{ date(row.operation_at) }}</td>
+              <td>{{ date(row.received_at) }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">Sin movimientos.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-crt-pagination
+      [page]="page()"
+      [hasNext]="movements.value().items?.length === 20"
+      (go)="page.set($event)"
+    />
+  }
+}
+
+@if (session.has('payment.verify')) {
+  <section aria-labelledby="record">
+    <h2 id="record">Registrar un movimiento comprobado</h2>
+    <p class="note">
+      Solo lo que viste en el estado de cuenta. El panel no permite borrarlo ni anularlo.
+    </p>
+    <form [formGroup]="form" (ngSubmit)="record()" novalidate>
+      <label class="field">
+        Método
+        <select formControlName="methodId">
+          <option value="">Elige un método</option>
+          @if (methods.hasValue()) {
+            @for (method of methods.value().items; track method.id) {
+              <option [value]="method.id">{{ method.name }} · {{ method.destination }}</option>
+            }
+          }
+        </select>
+      </label>
+      <label class="field">
+        Canal
+        <select formControlName="channel">
+          @for (channel of channels; track channel[0]) {
+            <option [value]="channel[0]">{{ channel[1] }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Destino que recibió el pago
+        <input type="text" formControlName="destination" />
+      </label>
+      <label class="field">
+        Importe
+        <input type="text" inputmode="decimal" formControlName="amount" />
+      </label>
+      <label class="field">
+        Moneda
+        <input type="text" maxlength="3" formControlName="currency" />
+      </label>
+      <label class="field">
+        Número de operación
+        <input type="text" formControlName="reference" />
+      </label>
+      <label class="field">
+        Identificador en el extracto
+        <input type="text" formControlName="externalId" />
+      </label>
+      <label class="field">
+        Referencia de la evidencia
+        <input type="text" formControlName="evidenceRef" />
+      </label>
+      <label class="field">
+        Fecha y hora de la operación
+        <input type="datetime-local" formControlName="operationAt" />
+      </label>
+      <button appCrtButton type="submit" [disabled]="op.busy()">Registrar movimiento</button>
+    </form>
+  </section>
+}

@@ -58,6 +58,16 @@ export const ADMIN_NAV: readonly { group: string; links: readonly AdminLink[] }[
     links: [{ path: '/admin/raffles', label: 'Sorteos', read: ['event.read'] }],
   },
   {
+    group: 'Finanzas',
+    links: [
+      {
+        path: '/admin/finanzas',
+        label: 'Finanzas',
+        read: ['finance.read', 'purchase.read', 'payment.method.read'],
+      },
+    ],
+  },
+  {
     group: 'Comercial',
     links: [{ path: '/admin/promociones', label: 'Promociones', read: ['promotion.read'] }],
   },

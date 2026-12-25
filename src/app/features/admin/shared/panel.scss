@@ -97,3 +97,9 @@ td {
 .note {
   color: var(--crt-text-muted);
 }
+
+.receipt {
+  display: block;
+  max-width: min(100%, 24rem);
+  max-height: 36rem;
+}

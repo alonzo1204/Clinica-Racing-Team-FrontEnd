@@ -1,5 +1,14 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-14 (antes de operar dinero)
+
+- Probar aprobación, rechazo, conciliación, 409, emisión y comprobantes contra un backend aislado, con comprobantes ficticios.
+- El contrato publicado no incluye `POST /admin/payment-movements/{id}/void` ni la acción `RELEASE` que existen en el código `70144c4`: no se implementaron. Un movimiento mal registrado no se puede anular desde el panel.
+- Tres lecturas (proveedores, conciliación, OCR) no tienen esquema en el contrato: se validan campo a campo.
+- La bandeja solo filtra por estado (el API además por sorteo); no hay filtro por método, referencia, cliente, importe ni fecha.
+- Sin reintentos de OCR ni de eventos de proveedor desde el panel.
+- Los selectores de sorteo, movimientos y métodos muestran la primera página (20 a 50).
+
 ## Revisar de FE-MP-13
 
 - Probar con un backend aislado: transiciones, bases, premios, cierre, sorteo, resultado externo, CSV y 409.
