@@ -24,4 +24,4 @@ Inicial 390.44 kB; transferencia 103.28 kB.
 
 ## Prueba de Firebase (2026-12-25)
 
-- `npm run build:firebase` y emulador de Hosting: 9 rutas públicas sin imágenes rotas. **Sin desplegar**: falta `firebase login --reauth` y el ID del proyecto.
+- `npm run build:firebase` y emulador de Hosting: 9 rutas públicas sin imágenes rotas. **Desplegado** en https://clinica-racing-team.web.app (autorizado por el propietario): 7 rutas sin imágenes rotas ni errores de consola.
