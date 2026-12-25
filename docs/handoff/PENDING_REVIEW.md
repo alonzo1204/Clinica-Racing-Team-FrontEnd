@@ -1,5 +1,13 @@
 # Pendientes y revisión
 
+## Fotos y datos en producción (2026-12-25)
+
+- **Desplegar el backend:** unir la rama `feat/cloud-media-storage` (Railway despliega `main`). Sin eso no hay fotos, publicaciones, clientes, compras ni tickets.
+- **Límite de peticiones:** el backend cuenta por la IP del servidor web; todos los visitantes comparten 100 cada 15 minutos. Corregirlo antes de abrir al público.
+- Producción ya tenía borradores `DEMO` del 2026-12-24; revisar duplicados con lo cargado.
+- Contactos, precios, textos y método de pago son de muestra: cambiarlos antes de publicar.
+- Cambiar la contraseña del administrador: se compartió por chat.
+
 ## Revisar del rediseño
 
 - Aprobar el estilo con `npm run demo`.

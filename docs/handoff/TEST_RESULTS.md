@@ -39,3 +39,8 @@ Inicial 390.44 kB; transferencia 103.28 kB.
 - Ingreso de administrador verificado en App Hosting (autorizado por el propietario): sesión estable al recargar y módulos del panel cargan.
 - Imágenes 503 en producción: el backend no tiene proveedor de almacenamiento (`storageFor("production")` no devuelve ninguno); no se puede corregir desde el frontend.
 - `npm run e2e` tras el último cambio: fallos intermitentes (2 y luego 1, distintos); esas especificaciones aisladas 20/20 y CI #32 correcto.
+
+## Carga en producción (2026-12-25, datos de muestra)
+
+- Script ejecutado contra App Hosting: productos, motos, servicios, galería, banners y 3 sorteos en borrador; 6 textos (CMS) publicados.
+- **No probado:** subida de fotos, publicación, compra, comprobante y aprobación; el backend con Storage no está desplegado.
