@@ -1,0 +1,22 @@
+# Firebase App Hosting: the SSR server of src/server.ts. Nothing here is secret.
+# The backend must list this address in CORS_ORIGINS, or sign-in and every write are refused.
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+
+scripts:
+  buildCommand: npm run build
+  runCommand: node dist/clinica-racing-team/server/server.mjs
+
+env:
+  # A test deployment: never indexed.
+  - variable: APP_ENV
+    value: staging
+  - variable: CRT_API_ORIGIN
+    value: https://clinica-racing-team-backend-production.up.railway.app
+  - variable: API_PROXY
+    value: 'true'
+  - variable: PUBLIC_SITE_ORIGIN
+    value: https://crt-web--clinica-racing-team.us-central1.hosted.app
+  - variable: NG_ALLOWED_HOSTS
+    value: crt-web--clinica-racing-team.us-central1.hosted.app,*.a.run.app,*.us-central1.run.app

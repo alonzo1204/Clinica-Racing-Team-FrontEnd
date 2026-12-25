@@ -1,0 +1,17 @@
+{
+  "apphosting": {
+    "backendId": "crt-web",
+    "rootDir": "/",
+    "ignore": [
+      "node_modules",
+      ".git",
+      ".angular",
+      "dist",
+      "test-results",
+      "playwright-report",
+      "branding-source",
+      "scripts/local-photos/photos",
+      "firebase-debug.log"
+    ]
+  }
+}

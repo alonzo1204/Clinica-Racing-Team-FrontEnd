@@ -31,3 +31,8 @@ Inicial 390.44 kB; transferencia 103.28 kB.
 - `npm run check`: 206 unitarias; `npm run e2e`: 141/141.
 - Header alineado y sin desbordes a 320, 390, 768, 1024 y 1366 px.
 - Backend Railway: `health/ready` 200, contenido público vacío, preflight con origen `web.app` 403.
+
+## Firebase App Hosting (2026-12-25)
+
+- https://crt-web--clinica-racing-team.us-central1.hosted.app: páginas 200, proxy a `health/ready` 200.
+- Ingreso **pendiente**: el backend responde 403 al origen hasta añadirlo a `CORS_ORIGINS`. No se probó ningún inicio de sesión.

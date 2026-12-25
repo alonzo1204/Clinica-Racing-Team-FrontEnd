@@ -27,3 +27,8 @@ form {
 .error:empty {
   margin: 0;
 }
+
+// The card is narrow: the page-title size would spill out of it.
+:host ::ng-deep h1 {
+  font-size: var(--crt-text-xl);
+}

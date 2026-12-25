@@ -139,3 +139,4 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - `npm run build:firebase` genera en `dist/firebase` una prueba estática para Firebase Hosting con datos de demostración (sin SSR, ingreso ni compras; `noindex`). No es el despliegue de producción.
 - Sin sonido en toda la web (pedido del propietario). Tarjeta de compartir: `og-card.jpg` por defecto; el build de Firebase escribe una por página.
 - El panel no puede enlazarse al backend desde Firebase en plan Spark: requiere un intermediario (Blaze) y el origen en `CORS_ORIGINS` del backend.
+- Frontend con servidor en Firebase App Hosting (`apphosting.yaml`, backend `crt-web`, us-central1, máx. 2 instancias), `APP_ENV=staging`, proxy `/api/v1` a Railway.
