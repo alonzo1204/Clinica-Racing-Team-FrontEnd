@@ -1,7 +1,6 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { CustomerPurchasesApi, TicketSheet } from '@api/customer-purchases.api';
-import { SoundService } from '@core/experience/sound';
 import { userMessage } from '@core/http/api-error';
 import { CrtButton } from '@shared/ui/button';
 import { CrtTicket } from '@shared/ui/digital-ticket';
@@ -34,13 +33,7 @@ import { CrtTicket } from '@shared/ui/digital-ticket';
     }
     <p class="error" role="alert">{{ error() }}</p>
     @if (!sheet() || sheet()!.hasNext) {
-      <button
-        appCrtButton
-        variant="secondary"
-        type="button"
-        [loading]="busy()"
-        (click)="load(true)"
-      >
+      <button appCrtButton variant="secondary" type="button" [loading]="busy()" (click)="load()">
         {{ sheet() ? 'Cargar más boletos' : 'Ver boletos' }}
       </button>
     }
@@ -50,11 +43,10 @@ import { CrtTicket } from '@shared/ui/digital-ticket';
 export class TicketList implements OnInit {
   readonly purchaseId = input.required<string>();
   readonly reference = input.required<string>();
-  /** Loads by itself, without sound: sound follows only an explicit press. */
+  /** Loads by itself. */
   readonly eager = input(false);
 
   private readonly api = inject(CustomerPurchasesApi);
-  private readonly sound = inject(SoundService);
   private page = 0;
 
   protected readonly sheet = signal<TicketSheet | null>(null);
@@ -62,10 +54,10 @@ export class TicketList implements OnInit {
   protected readonly error = signal('');
 
   ngOnInit(): void {
-    if (this.eager()) void this.load(false);
+    if (this.eager()) void this.load();
   }
 
-  protected async load(pressed: boolean): Promise<void> {
+  protected async load(): Promise<void> {
     if (this.busy()) return;
     this.busy.set(true);
     this.error.set('');
@@ -74,9 +66,6 @@ export class TicketList implements OnInit {
       this.page++;
       const earlier = this.sheet()?.tickets ?? [];
       this.sheet.set({ ...next, tickets: [...earlier, ...next.tickets] });
-      if (pressed && this.page === 1 && next.tickets.length) {
-        void this.sound.play('TICKET_REVEAL');
-      }
     } catch (error) {
       this.error.set(userMessage(error));
     } finally {

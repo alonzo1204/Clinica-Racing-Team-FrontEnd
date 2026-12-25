@@ -56,7 +56,7 @@ Saira variable (títulos: 800–900, ancho 110–115 %, cursiva) y Manrope varia
 | `ToastService` + `CrtToaster`    | los errores no se cierran solos                                                                                 |
 | `RacingProgress`                 | CrtProgress y barra segmentada; indeterminado sin valor                                                         |
 | `AnimatedLogo`, `BrandLoader`    | ver [MOTION_SYSTEM.md](MOTION_SYSTEM.md)                                                                        |
-| `ExperienceControls`             | modo, movimiento, sonido                                                                                        |
+| `ExperienceControls`             | modo, movimiento                                                                                                |
 | `Reveal`, `CountUp`              | aparición al hacer scroll, contador                                                                             |
 
 **CrtInput** es `mat-form-field` con tokens: envolverlo no aportaba. Los estados hover, foco, activo, deshabilitado, carga, error y éxito viven en cada componente.

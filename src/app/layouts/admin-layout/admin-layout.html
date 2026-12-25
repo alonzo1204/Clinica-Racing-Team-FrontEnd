@@ -15,7 +15,7 @@
     @if (session.profile(); as profile) {
       <span class="who">Sesión activa · {{ profile.permissions.length }} permisos</span>
     }
-    <app-experience-controls [sound]="false" />
+    <app-experience-controls />
     <app-session-bar area="/admin" [session]="session" />
   </div>
 </header>

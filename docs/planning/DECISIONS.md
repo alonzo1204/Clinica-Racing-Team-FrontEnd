@@ -137,3 +137,5 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - El backend seguía en `090703b` (sin cambios que aplicar) y no se escribió en ninguna base de datos.
 - Panel: inicio por tareas, primeros pasos y ayuda por pantalla.
 - `npm run build:firebase` genera en `dist/firebase` una prueba estática para Firebase Hosting con datos de demostración (sin SSR, ingreso ni compras; `noindex`). No es el despliegue de producción.
+- Sin sonido en toda la web (pedido del propietario). Tarjeta de compartir: `og-card.jpg` por defecto; el build de Firebase escribe una por página.
+- El panel no puede enlazarse al backend desde Firebase en plan Spark: requiere un intermediario (Blaze) y el origen en `CORS_ORIGINS` del backend.

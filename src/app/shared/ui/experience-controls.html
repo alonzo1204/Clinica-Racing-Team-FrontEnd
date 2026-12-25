@@ -1,29 +1,3 @@
-@if (sound()) {
-  <button
-    appCrtButton
-    variant="icon"
-    type="button"
-    aria-label="Sonido"
-    [attr.aria-pressed]="preferences.soundEnabled()"
-    [title]="preferences.soundEnabled() ? 'Silenciar' : 'Activar sonido'"
-    (click)="toggleSound()"
-  >
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-      <path
-        [attr.d]="
-          preferences.soundEnabled()
-            ? 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12'
-            : 'M16 9l6 6M22 9l-6 6'
-        "
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-    </svg>
-  </button>
-}
 <span #trigger>
   <button
     appCrtButton
@@ -33,7 +7,12 @@
     [attr.aria-expanded]="open()"
     (click)="open.set(!open())"
   >
-    Experiencia
+    <svg class="gear" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="8" cy="17" r="2" />
+    </svg>
+    <span class="name">Experiencia</span>
   </button>
 </span>
 
@@ -70,18 +49,4 @@
       }
     </span>
   </label>
-
-  @if (sound()) {
-    <label class="volume">
-      <span>Volumen</span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        step="5"
-        [value]="preferences.volume() * 100"
-        (input)="setVolume($event)"
-      />
-    </label>
-  }
 </div>

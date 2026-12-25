@@ -28,37 +28,34 @@ describe('ExperiencePreferencesService', () => {
     vi.unstubAllGlobals();
   });
 
-  it('starts in Racing Mode with sound off and writes nothing', () => {
+  it('starts in Racing Mode and writes nothing', () => {
     const service = create();
 
     expect(service.mode()).toBe('racing');
-    expect(service.soundEnabled()).toBe(false);
     expect(localStorage.length).toBe(0);
   });
 
-  it('persists choices, clamps volume and applies them to the document', () => {
+  it('persists choices and applies them to the document', () => {
     const service = create();
     service.setMode('street');
-    service.setSoundEnabled(true);
-    service.setVolume(7);
     TestBed.tick();
 
     expect(JSON.parse(localStorage.getItem(PREFERENCES_KEY) ?? 'null')).toEqual({
       mode: 'street',
-      soundEnabled: true,
-      volume: 1,
       reduceMotion: false,
     });
     expect(document.documentElement.dataset['motion']).toBe('light');
   });
 
   it('restores valid stored values and ignores the rest', () => {
-    localStorage.setItem(PREFERENCES_KEY, '{"mode":"street","volume":"loud","soundEnabled":1}');
+    localStorage.setItem(
+      PREFERENCES_KEY,
+      '{"mode":"street","reduceMotion":"yes","soundEnabled":1}',
+    );
     const service = create();
 
     expect(service.mode()).toBe('street');
-    expect(service.volume()).toBe(0.5);
-    expect(service.soundEnabled()).toBe(false);
+    expect(service.userReducedMotion()).toBe(false);
   });
 
   it('survives corrupt storage', () => {

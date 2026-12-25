@@ -77,7 +77,34 @@
     }
   }
 
+  // One row on phones and tablets: logo on the left, controls on the right.
   @media (max-width: 63.99rem) {
+    .layout__header {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--crt-space-1);
+      padding-inline: var(--crt-space-3);
+    }
+
+    .layout__brand app-animated-logo {
+      width: clamp(6.5rem, 30vw, 10rem);
+    }
+
+    .layout__tools {
+      flex-wrap: nowrap;
+      gap: var(--crt-space-1);
+      margin-left: auto;
+    }
+
+    .menu-toggle {
+      padding-inline: var(--crt-space-3);
+    }
+
+    app-experience-controls button {
+      min-width: var(--crt-target-size);
+      padding-inline: var(--crt-space-2);
+    }
+
     .layout__nav {
       max-height: calc(100dvh - 7rem);
       overflow-y: auto;

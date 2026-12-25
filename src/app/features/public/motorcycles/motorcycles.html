@@ -22,11 +22,6 @@
     <p class="lead">
       {{ banner()?.subtitle ?? 'Unidades publicadas por el taller. Consulta por WhatsApp.' }}
     </p>
-    @if (soundEnabled()) {
-      <button appCrtButton variant="secondary" type="button" (click)="startEngine()">
-        Encender motor (sonido sintético)
-      </button>
-    }
   </div>
 </header>
 

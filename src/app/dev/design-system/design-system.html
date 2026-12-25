@@ -161,7 +161,7 @@
     <div class="row">
       <button appCrtButton type="button" (click)="ignite()">Encender</button>
     </div>
-    <p>Secuencia de encendido. Suena el motor sintético solo si activaste el sonido.</p>
+    <p>Secuencia de encendido.</p>
     @for (run of [replay()]; track run) {
       <div class="grid">
         <app-animated-logo size="lg" />
@@ -171,18 +171,6 @@
       </div>
     }
     <p><a routerLink="/">Probar transición de página</a></p>
-  </section>
-
-  <section>
-    <h2>Sound Engine</h2>
-    <p>Sonidos sintéticos de demostración. Activa el sonido con el altavoz del encabezado.</p>
-    <div class="row">
-      @for (event of events; track event) {
-        <button appCrtButton variant="secondary" type="button" (click)="play(event)">
-          {{ catalog[event].label }}
-        </button>
-      }
-    </div>
   </section>
 </main>
 

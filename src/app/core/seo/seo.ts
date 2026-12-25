@@ -14,6 +14,8 @@ export interface PageSeo {
 }
 
 const SITE_NAME = 'Clínica Racing Team';
+/** Card shown when a page without its own picture is shared. */
+const SHARE_CARD = '/assets/og-card.jpg';
 
 /** Head tags of the public pages. Absolute URLs exist only when a domain is configured. */
 @Injectable({ providedIn: 'root' })
@@ -25,7 +27,7 @@ export class Seo {
 
   set(page: PageSeo): void {
     const url = this.origin && !page.noindex ? this.origin + page.path : null;
-    const image = this.origin && page.image ? this.origin + page.image : null;
+    const image = this.origin ? this.origin + (page.image || SHARE_CARD) : null;
     this.title.setTitle(page.title);
     this.tag('name', 'description', page.description);
     this.tag('name', 'robots', page.noindex ? 'noindex' : null);

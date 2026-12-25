@@ -56,27 +56,15 @@ describe('CrtButton', () => {
 });
 
 describe('ExperienceControls', () => {
-  async function render(sound: boolean) {
+  it('switches to Street Mode and offers no audio controls', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(ExperienceControls);
-    fixture.componentRef.setInput('sound', sound);
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
-  }
-
-  it('offers no audio controls in administration', async () => {
-    const root = await render(false);
-
-    expect(root.querySelector('[aria-label="Sonido"]')).toBeNull();
-    expect(root.querySelector('input[type="range"]')).toBeNull();
-  });
-
-  it('switches to Street Mode', async () => {
-    const root = await render(true);
+    const root = fixture.nativeElement as HTMLElement;
     root.querySelector<HTMLInputElement>('input[value="street"]')?.click();
 
     expect(TestBed.inject(ExperiencePreferencesService).mode()).toBe('street');
-    expect(root.querySelector('[aria-label="Sonido"]')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('[aria-label="Sonido"], input[type="range"]')).toBeNull();
     localStorage.clear();
   });
 });

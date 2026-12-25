@@ -1,11 +1,10 @@
-# Motion & Sound (implementado en FE-MP-03)
+# Motion (implementado en FE-MP-03)
 
 ## Preferencias (`core/experience/experience-preferences.ts`)
 
 | Preferencia        | Inicial | Notas                                    |
 | ------------------ | ------- | ---------------------------------------- |
 | Modo               | Racing  | Street: movimiento corto y logo estático |
-| Sonido             | Apagado | Solo se activa con un clic               |
 | Volumen            | 0.5     |                                          |
 | Reducir movimiento | No      | El ajuste del sistema siempre prevalece  |
 
@@ -33,15 +32,9 @@ El encabezado usa el logo estático. La secuencia se ve en el loader y en el sho
 
 `BrandLoader`: tacómetro SVG. `progress` (0 a 1) solo con progreso medible; si no, indeterminado. Hoy se usa al comprobar la sesión en la primera carga de un área privada. Aparece tras 150 ms mediante CSS y desaparece al terminar la navegación, sin esperas añadidas.
 
-## Sonido (`sound.ts`, `sound-catalog.ts`, `sound-player.ts`)
+## Sonido
 
-- Web Audio; el reproductor se descarga al usarlo por primera vez.
-- Eventos: `ENGINE_START`, `ENGINE_REV`, `ACTION_SUCCESS`, `ACTION_ERROR`, `TICKET_REVEAL`, `CELEBRATION`.
-- Un sonido a la vez, espera mínima por evento, contexto cerrado al silenciar.
-- Silencio en `/admin`. Sin sonido en carga, navegación ni autenticación.
-- Hoy suenan: activar el sonido, pasar a Racing Mode y el showcase ("Encender" sincroniza motor y logo).
-
-**Todos los sonidos son sintéticos y originales; no son grabaciones de motocicletas.** Para usar archivos licenciados, cambiar en el catálogo `source` a `{ kind: 'file', url, license }` (ruta aún sin probar con un archivo real).
+Eliminado el 2026-12-25 por decisión del propietario: la web no reproduce audio.
 
 ## Objetivos, no medidos
 

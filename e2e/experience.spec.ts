@@ -8,22 +8,18 @@ test('the design system showcase does not exist in production', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página no encontrada');
 });
 
-test('sound starts off, needs a click and the choices survive a reload', async ({ page }) => {
-  const sounds: string[] = [];
-  page.on('console', (message) => message.type() === 'error' && sounds.push(message.text()));
+test('the site has no sound and the choices survive a reload', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto('/');
-  const sound = page.getByRole('button', { name: 'Sonido' });
-  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Sonido' })).toHaveCount(0);
 
-  await sound.click();
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Experiencia' }).click();
   await page.getByRole('radio', { name: /Street Mode/ }).check();
   await page.reload();
 
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'light');
-  expect(sounds).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
 test('system reduced motion wins', async ({ page }) => {
@@ -68,8 +64,6 @@ for (const [name, width, height] of [
     await page.getByRole('button', { name: 'Ingresar' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Administración');
     expect(await fits()).toBe(true);
-    await expect(page.getByRole('button', { name: 'Sonido' })).toHaveCount(0);
-
     const nav = page.getByRole('link', { name: 'Inicio del panel' });
     if (width < 768) await page.getByRole('button', { name: 'Menú' }).click();
     await expect(nav).toBeVisible();

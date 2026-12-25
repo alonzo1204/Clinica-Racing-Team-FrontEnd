@@ -16,8 +16,6 @@ export type MotionLevel = 'full' | 'light' | 'none';
 
 interface StoredPreferences {
   mode: ExperienceMode;
-  soundEnabled: boolean;
-  volume: number;
   reduceMotion: boolean;
 }
 
@@ -31,15 +29,11 @@ export class ExperiencePreferencesService {
 
   private readonly state = signal<StoredPreferences>({
     mode: 'racing',
-    soundEnabled: false,
-    volume: 0.5,
     reduceMotion: false,
   });
   private readonly systemReduced = signal(false);
 
   readonly mode = computed(() => this.state().mode);
-  readonly soundEnabled = computed(() => this.state().soundEnabled);
-  readonly volume = computed(() => this.state().volume);
   readonly userReducedMotion = computed(() => this.state().reduceMotion);
   readonly systemReducedMotion = this.systemReduced.asReadonly();
   /** The system accessibility setting always wins over decorative effects. */
@@ -75,14 +69,6 @@ export class ExperiencePreferencesService {
     this.save({ mode });
   }
 
-  setSoundEnabled(soundEnabled: boolean): void {
-    this.save({ soundEnabled });
-  }
-
-  setVolume(volume: number): void {
-    if (Number.isFinite(volume)) this.save({ volume: Math.min(1, Math.max(0, volume)) });
-  }
-
   setReducedMotion(reduceMotion: boolean): void {
     this.save({ reduceMotion });
   }
@@ -105,10 +91,8 @@ export class ExperiencePreferencesService {
       const raw = this.document.defaultView?.localStorage.getItem(PREFERENCES_KEY);
       const stored = JSON.parse(raw ?? '{}') as Record<string, unknown>;
       const result: Partial<StoredPreferences> = {};
-      const { mode, soundEnabled, volume, reduceMotion } = stored;
+      const { mode, reduceMotion } = stored;
       if (mode === 'racing' || mode === 'street') result.mode = mode;
-      if (typeof soundEnabled === 'boolean') result.soundEnabled = soundEnabled;
-      if (typeof volume === 'number' && volume >= 0 && volume <= 1) result.volume = volume;
       if (typeof reduceMotion === 'boolean') result.reduceMotion = reduceMotion;
       return result;
     } catch {

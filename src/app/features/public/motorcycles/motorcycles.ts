@@ -15,8 +15,6 @@ import {
   toQueryParams,
 } from '@api/motorcycle.query';
 import { SITE_ORIGIN } from '@core/config/site-origin';
-import { ExperiencePreferencesService } from '@core/experience/experience-preferences';
-import { SoundService } from '@core/experience/sound';
 import { CrtButton } from '@shared/ui/button';
 import { CrtEmptyState } from '@shared/ui/empty-state';
 import { CrtLoadState } from '@shared/ui/load-state';
@@ -50,10 +48,8 @@ export class Motorcycles {
   private readonly router = inject(Router);
   private readonly siteOrigin = inject(SITE_ORIGIN);
   private readonly lastView = inject(LastShowroomView);
-  private readonly sound = inject(SoundService);
   private readonly params = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
 
-  protected readonly soundEnabled = inject(ExperiencePreferencesService).soundEnabled;
   protected readonly sorts = SORTS;
   protected readonly conditions = CONDITIONS;
   protected readonly availability = AVAILABILITY;
@@ -142,10 +138,6 @@ export class Motorcycles {
 
   protected sortValue(): string {
     return sortParam(this.filters().sort);
-  }
-
-  protected startEngine(): void {
-    void this.sound.play('ENGINE_START');
   }
 
   private go(filters: ShowroomFilters): void {

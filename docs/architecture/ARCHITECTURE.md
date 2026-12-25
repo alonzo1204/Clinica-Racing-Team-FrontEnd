@@ -3,7 +3,7 @@
 ## Estructura
 
 ```text
-src/app/core/        config, http, auth, experience (preferencias, movimiento, sonido)
+src/app/core/        config, http, auth, experience (preferencias, movimiento)
 src/app/layouts/     un layout por área
 src/app/features/    public, customer, admin; cada una con sus rutas
 src/app/api/         adaptadores por dominio y generated/{core,content,catalog,motorcycles,search} (no editar)
@@ -109,7 +109,7 @@ El navegador siempre usa `/api/v1` en su propio origen. Lo reenvían `proxy.conf
 
 ## Experiencia
 
-Las preferencias y el manejo de View Transitions cargan al arrancar; sonido, controles y biblioteca viajan en los chunks de cada área. Las APIs del navegador se usan solo en cliente. Detalle: [MOTION_SYSTEM.md](MOTION_SYSTEM.md) y [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+Las preferencias y el manejo de View Transitions cargan al arrancar; controles y biblioteca viajan en los chunks de cada área. Las APIs del navegador se usan solo en cliente. Detalle: [MOTION_SYSTEM.md](MOTION_SYSTEM.md) y [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Identidades externas (preparación)
 

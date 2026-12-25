@@ -3,8 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { SoundService } from '@core/experience/sound';
-import { SOUND_CATALOG, SoundEvent } from '@core/experience/sound-catalog';
 import { CrtAlert } from '@shared/ui/alert';
 import { AnimatedLogo } from '@shared/ui/animated-logo';
 import { CrtBadge } from '@shared/ui/badge';
@@ -52,7 +50,6 @@ import { CrtToaster, ToastService } from '@shared/ui/toast';
   styleUrl: './design-system.scss',
 })
 export class DesignSystem {
-  private readonly sound = inject(SoundService);
   protected readonly toasts = inject(ToastService);
 
   protected readonly theme = signal('dark');
@@ -67,20 +64,12 @@ export class DesignSystem {
     'danger-text',
     'success-text',
   ];
-  protected readonly events = Object.keys(SOUND_CATALOG) as SoundEvent[];
-  protected readonly catalog = SOUND_CATALOG;
   protected readonly providers = ['Google', 'Facebook', 'Apple'];
   protected readonly progress = signal(40);
   protected readonly dialogOpen = signal(false);
   protected readonly replay = signal(0);
 
-  protected play(event: SoundEvent): void {
-    void this.sound.play(event);
-  }
-
-  /** Engine sound only if the visitor enabled it; the sequence starts with it. */
-  protected async ignite(): Promise<void> {
-    await this.sound.play('ENGINE_START');
+  protected ignite(): void {
     this.replay.update((run) => run + 1);
   }
 }
