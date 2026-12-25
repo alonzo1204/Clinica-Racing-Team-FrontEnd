@@ -136,3 +136,4 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - `npm run demo` muestra datos ficticios sobre la API simulada; no se publica.
 - El backend seguía en `090703b` (sin cambios que aplicar) y no se escribió en ninguna base de datos.
 - Panel: inicio por tareas, primeros pasos y ayuda por pantalla.
+- `npm run build:firebase` genera en `dist/firebase` una prueba estática para Firebase Hosting con datos de demostración (sin SSR, ingreso ni compras; `noindex`). No es el despliegue de producción.

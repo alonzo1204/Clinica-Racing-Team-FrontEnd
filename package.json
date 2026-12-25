@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "demo": "ng build && node demo/start.mjs",
+    "build:firebase": "ng build && node scripts/firebase/build.mjs",
     "start": "ng serve",
     "build": "ng build --configuration production",
     "build:dev": "ng build --configuration development",

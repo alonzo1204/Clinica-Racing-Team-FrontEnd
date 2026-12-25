@@ -21,3 +21,7 @@ Inicial 390.44 kB; transferencia 103.28 kB.
 - `npm run e2e`: 141/141. En una corrida previa una prueba de `server.spec` agotó los 5 s de arranque; aislada pasó.
 - Demo: 20 rutas sin imágenes rotas ni huecos; sin desbordes a 360 y 1024 px.
 - Sin repetir: Firefox, WebKit, Lighthouse, dispositivos reales.
+
+## Prueba de Firebase (2026-12-25)
+
+- `npm run build:firebase` y emulador de Hosting: 9 rutas públicas sin imágenes rotas. **Sin desplegar**: falta `firebase login --reauth` y el ID del proyecto.
