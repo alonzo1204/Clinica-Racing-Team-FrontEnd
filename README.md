@@ -4,6 +4,14 @@ Sitio público, portal de clientes y panel administrativo de Clínica Racing Tea
 
 Estado: roadmap implementado (FE-MP-00 a 17), validado con **API simulada**. **No apto para producción ni cobros** ([GO / NO-GO](docs/release/GO_NO_GO.md)).
 
+## Ver la web con contenido de ejemplo
+
+```bash
+npm run demo   # http://localhost:4200
+```
+
+Datos ficticios con fotos reales, sin backend ni base de datos. Cuentas: `full@example.test` (panel en `/admin`) o `customer@example.test` (en `/account`), contraseña `stub-only-password`.
+
 ## Requisitos
 
 - Node.js 24.15 o superior (línea 24) y npm 11.

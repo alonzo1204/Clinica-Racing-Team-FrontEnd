@@ -22,8 +22,8 @@ import { Component, input } from '@angular/core';
     }
     .stripe {
       display: block;
-      width: 4rem;
-      height: var(--crt-accent-width);
+      width: 6rem;
+      height: 0.4rem;
       background: var(--crt-gradient-racing);
       transform: skewX(-30deg);
     }

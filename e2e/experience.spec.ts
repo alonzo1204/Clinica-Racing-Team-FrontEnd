@@ -42,8 +42,8 @@ test('self-hosted fonts load and nothing is requested from other hosts', async (
     await document.fonts.ready;
     return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
   });
-  expect(loaded.join()).toContain('Inter');
-  expect(loaded.join()).toContain('Barlow Condensed');
+  expect(loaded.join()).toContain('Manrope');
+  expect(loaded.join()).toContain('Saira');
   expect(external).toEqual([]);
 });
 

@@ -1,18 +1,20 @@
 // Self-hosted, Latin subset, SIL OFL 1.1 (licences next to the files in public/assets/fonts).
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/assets/fonts/inter-latin-wght.woff2') format('woff2');
+// Saira carries the width axis: headings are set wide and italic, like a racing livery.
+@each $style, $file in (normal: 'saira-latin', italic: 'saira-latin-italic') {
+  @font-face {
+    font-family: 'Saira';
+    font-style: $style;
+    font-weight: 100 900;
+    font-stretch: 50% 125%;
+    font-display: swap;
+    src: url('/assets/fonts/#{$file}.woff2') format('woff2');
+  }
 }
 
-@each $weight in 600, 700 {
-  @font-face {
-    font-family: 'Barlow Condensed';
-    font-style: normal;
-    font-weight: $weight;
-    font-display: swap;
-    src: url('/assets/fonts/barlow-condensed-latin-#{$weight}.woff2') format('woff2');
-  }
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/assets/fonts/manrope-latin.woff2') format('woff2');
 }

@@ -127,3 +127,12 @@ Google Sign-In, Facebook Login y Sign in with Apple, **solo clientes**.
 - El HTML público es `private, no-cache`: cada respuesta tiene su nonce.
 - En producción una configuración no válida impide arrancar.
 - CI construye y arranca la imagen; sin flujo de despliegue mientras no haya hosting.
+
+## Rediseño visual (2026-12-25), pedido del propietario
+
+- Tipografía Saira + Manrope; más color, profundidad y movimiento; portada con carrusel de flyers.
+- Solo fotos con licencia libre (CC0, CC BY, CC BY-SA), autohospedadas y acreditadas. No se copian fotos de tiendas ni fabricantes.
+- Las fotos decorativas no sustituyen las de productos, motos o premios: esas vienen del panel.
+- `npm run demo` muestra datos ficticios sobre la API simulada; no se publica.
+- El backend seguía en `090703b` (sin cambios que aplicar) y no se escribió en ninguna base de datos.
+- Panel: inicio por tareas, primeros pasos y ayuda por pantalla.

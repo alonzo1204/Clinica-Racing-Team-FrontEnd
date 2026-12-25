@@ -53,6 +53,7 @@
   <app-search-panel [(open)]="searchOpen" />
 }
 <main #content id="content" class="layout__main" tabindex="-1">
+  <app-page-banner [url]="url()" />
   <router-outlet />
 </main>
 <footer class="layout__footer">
@@ -76,5 +77,6 @@
     }
     <li><a routerLink="/contacto">Contacto</a></li>
     <li><a routerLink="/account">Portal de clientes</a></li>
+    <li><a routerLink="/creditos">Créditos de fotos</a></li>
   </ul>
 </footer>

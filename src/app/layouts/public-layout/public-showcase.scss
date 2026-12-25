@@ -16,7 +16,7 @@
 
   // Capped on small screens so the name shows above the enquiry bar without scrolling.
   .detail__media {
-    width: min(100%, 38svh);
+    width: min(100%, 36svh);
     margin-inline: auto;
 
     @include bp.from-desktop {

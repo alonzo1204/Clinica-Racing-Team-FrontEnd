@@ -195,14 +195,22 @@ for (const [name, width, height] of [
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     // Clipped content does not scroll, so the hero is measured on its own.
-    for (const part of [page.getByRole('heading', { level: 1 }), page.locator('.hero .actions')]) {
+    for (const part of [
+      page.getByRole('heading', { level: 1 }),
+      page.locator('app-hero-carousel .is-active .actions'),
+    ]) {
       const box = (await part.boundingBox()) ?? { x: -1, width: 0 };
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
     }
     // The ignition sequence has to finish before the picture means anything.
-    await page.waitForFunction(() =>
-      document.getAnimations().every((a) => a.playState !== 'running'),
+    // The flyers keep moving, so only the logo is waited for.
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('app-animated-logo')
+          ?.getAnimations({ subtree: true })
+          .every((a) => a.playState !== 'running') ?? false,
     );
     await page.screenshot({ path: info.outputPath(`home-${name}.png`), fullPage: true });
   });

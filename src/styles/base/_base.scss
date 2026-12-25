@@ -17,12 +17,19 @@ h1,
 h2,
 h3 {
   font-family: var(--crt-font-display);
-  font-weight: 700;
-  line-height: 1.1;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.08;
 }
 
 h1 {
   font-size: var(--crt-text-display);
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-style: italic;
   text-transform: uppercase;
 }
 

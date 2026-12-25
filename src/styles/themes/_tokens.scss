@@ -10,13 +10,13 @@
   --crt-white: #fff;
   --crt-racing-red-strong: #c4060f;
 
-  --crt-font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --crt-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --crt-font-display: 'Saira', 'Arial Narrow', system-ui, sans-serif;
+  --crt-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --crt-text-sm: 0.875rem;
   --crt-text-md: 1rem;
   --crt-text-lg: 1.25rem;
-  --crt-text-xl: clamp(1.5rem, 3vw, 2rem);
-  --crt-text-display: clamp(2rem, 6vw, 3.5rem);
+  --crt-text-xl: clamp(1.5rem, 3.2vw, 2.25rem);
+  --crt-text-display: clamp(1.75rem, 6.5vw, 4.25rem);
 
   --crt-space-1: 0.25rem;
   --crt-space-2: 0.5rem;
@@ -26,14 +26,16 @@
   --crt-space-8: 2rem;
   --crt-space-12: 3rem;
 
-  --crt-radius-sm: 4px;
-  --crt-radius-md: 8px;
+  --crt-radius-sm: 10px;
+  --crt-radius-md: 16px;
+  --crt-radius-lg: 24px;
   --crt-radius-pill: 999px;
   --crt-border-width: 1px;
   --crt-accent-width: 3px;
 
-  --crt-shadow-1: 0 1px 3px rgb(0 0 0 / 24%);
-  --crt-shadow-2: 0 8px 24px rgb(0 0 0 / 32%);
+  --crt-shadow-1: 0 2px 10px rgb(0 0 0 / 14%);
+  --crt-shadow-2: 0 18px 40px rgb(0 0 0 / 34%);
+  --crt-amber: #ffb224;
   --crt-gradient-racing: linear-gradient(
     90deg,
     var(--crt-racing-red) 0 70%,

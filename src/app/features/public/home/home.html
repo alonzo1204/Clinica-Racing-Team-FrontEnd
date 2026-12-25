@@ -1,43 +1,24 @@
-<section class="hero" [class.hero--photo]="banner()?.desktop" aria-labelledby="hero-title">
-  @if (banner()?.desktop; as desktop) {
-    <app-crt-media
-      class="hero__media"
-      ratio="auto"
-      sizes="100vw"
-      [image]="desktop"
-      [mobile]="banner()?.mobile ?? null"
-      [priority]="true"
-    />
-  }
-  <div class="hero__content crt-stagger">
-    <app-animated-logo size="lg" [alt]="''" />
-    <h1 id="hero-title">{{ banner()?.title ?? info()?.name ?? 'Clínica Racing Team' }}</h1>
-    @if (banner()?.subtitle) {
-      <p class="lead">{{ banner()?.subtitle }}</p>
-    }
-    @if (banner()?.description ?? info()?.description; as description) {
-      <p class="hero__text">{{ description }}</p>
-    }
-    <div class="actions">
-      @if (banner()?.cta; as cta) {
-        <app-cta [link]="cta" />
-      } @else {
-        <a class="cta" routerLink="/servicios">Ver servicios</a>
-      }
-      @if (whatsapp(); as url) {
-        <a class="cta cta--secondary" [href]="url" target="_blank" rel="noopener noreferrer"
-          >Escríbenos por WhatsApp</a
-        >
-      } @else {
-        <a class="cta cta--secondary" routerLink="/contacto">Contacto</a>
-      }
-    </div>
-  </div>
-</section>
+<app-hero-carousel [slides]="slides()" [whatsapp]="whatsapp()" />
 
-<nav class="shortcuts" aria-label="Accesos destacados">
+<p class="ticker" aria-hidden="true">
+  <span
+    >Repuestos · Motos · Taller · Sorteos · Comunidad · Repuestos · Motos · Taller · Sorteos ·</span
+  >
+</p>
+
+<nav class="tiles" aria-label="Accesos destacados">
   @for (item of shortcuts(); track item.label) {
-    <a [routerLink]="item.path">{{ item.label }}</a>
+    <a [routerLink]="item.path">
+      <img
+        [src]="'/assets/photos/' + item.photo + '-640.webp'"
+        alt=""
+        width="640"
+        height="427"
+        loading="lazy"
+        decoding="async"
+      />
+      <span>{{ item.label }}</span>
+    </a>
   }
 </nav>
 
@@ -110,6 +91,19 @@
     <a class="cta cta--secondary" routerLink="/sorteos">Todos los sorteos</a>
   </section>
 }
+
+<app-flyer-strip />
+
+<section class="steps" appReveal aria-labelledby="how-title">
+  <h2 id="how-title">Así participas en un sorteo</h2>
+  <ol>
+    <li><strong>Elige</strong> el sorteo y cuántos boletos quieres.</li>
+    <li><strong>Paga</strong> y sube la foto de tu comprobante.</li>
+    <li><strong>Espera</strong> la revisión de nuestro equipo.</li>
+    <li><strong>Recibe</strong> tu boleto digital y sigue el resultado.</li>
+  </ol>
+  <a class="cta" routerLink="/sorteos">Ver sorteos</a>
+</section>
 
 @if (promotions().length) {
   <section id="promociones" class="band" appReveal>

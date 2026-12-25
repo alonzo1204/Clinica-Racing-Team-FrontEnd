@@ -1,11 +1,11 @@
-# Última implementación: FE-MP-17
+# Última implementación: rediseño visual
 
-Preparación de producción; sin módulos nuevos.
-
-- Servidor: CSP con nonce y demás cabeceras, caché por tipo, `/healthz`, proxy `/api/v1` opcional, mantenimiento, logs saneados, validación de variables, apagado ordenado.
-- `Dockerfile`, `.dockerignore`, `.env.example`, trabajo `container` en CI.
-- Documentos en [docs/release](../release/GO_NO_GO.md).
+- Tipografía y estilo nuevos; fotos libres acreditadas en `/creditos`.
+- Portada: carrusel de flyers, banda de flyers, accesos con foto, pasos del sorteo.
+- Banner por sección y animaciones al desplazar.
+- Panel: inicio por tareas y ayuda en cada pantalla.
+- `npm run demo` con datos ficticios (`demo/`).
 
 ```text
-feat(frontend): finalize production readiness and release documentation [FE-MP-17]
+feat(frontend): redesign the site with photography, flyers and a simpler admin
 ```

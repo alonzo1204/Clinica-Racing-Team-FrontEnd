@@ -1,74 +1,112 @@
-.hero {
+h2 {
+  margin-top: 0;
+}
+// Moves with the scroll, so it needs no pause control.
+.ticker {
+  overflow: hidden;
+  margin: var(--crt-space-6) 0;
+  padding-block: var(--crt-space-2);
+  background: var(--crt-gradient-racing);
+  color: var(--crt-white);
+  font: italic 900 var(--crt-text-lg) var(--crt-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1deg);
+}
+.ticker span {
+  display: inline-block;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(46%, 15rem), 1fr));
+  gap: var(--crt-space-3);
+  margin-bottom: var(--crt-space-12);
+}
+.tiles a {
+  display: grid;
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  min-height: min(38rem, 82dvh);
   overflow: hidden;
-  border: var(--crt-border-width) solid var(--crt-border);
+  align-content: end;
+  min-height: 11rem;
+  padding: var(--crt-space-3);
   border-radius: var(--crt-radius-md);
-  text-align: center;
-  // Abstract composition from brand tokens: used when no authorised photo is published.
-  background:
-    linear-gradient(115deg, transparent 72%, rgb(237 7 18 / 35%) 72% 76%, transparent 76%),
-    linear-gradient(115deg, transparent 79%, rgb(0 155 57 / 35%) 79% 81%, transparent 81%),
-    repeating-linear-gradient(115deg, transparent 0 14px, rgb(255 255 255 / 3%) 14px 15px),
-    radial-gradient(circle at 50% 0, var(--crt-graphite), var(--crt-carbon-black) 70%);
+  color: var(--crt-white);
+  text-decoration: none;
 }
-.hero__media {
+.tiles img {
   position: absolute;
   inset: 0;
   z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--crt-duration-slow) var(--crt-ease-out);
 }
-.hero--photo::after {
+.tiles a::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgb(16 17 20 / 70%), rgb(16 17 20 / 88%));
+  background: linear-gradient(0deg, rgb(16 17 20 / 92%), rgb(16 17 20 / 10%));
 }
-.hero__content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  width: 100%;
-  gap: var(--crt-space-4);
-  max-width: 48rem;
-  padding: var(--crt-space-8) var(--crt-space-4);
-  color: var(--crt-ice-white);
-}
-app-animated-logo {
-  max-width: 100%;
-}
-/* The largest text of the page is not faded in: it would delay its first paint. */
-.hero__content > h1 {
-  animation: none;
-}
-
-h1,
-p {
-  margin: 0;
-}
-.shortcuts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: var(--crt-space-2);
-  margin-block: var(--crt-space-4) var(--crt-space-8);
-}
-.shortcuts a {
-  display: grid;
-  place-items: center;
-  min-height: 4rem;
-  border: var(--crt-border-width) solid var(--crt-border);
-  border-bottom: var(--crt-accent-width) solid var(--crt-accent);
-  background: var(--crt-surface-raised);
-  font: 600 var(--crt-text-lg) var(--crt-font-display);
-  letter-spacing: 0.06em;
-  text-decoration: none;
+.tiles span {
+  font: italic 900 clamp(1rem, 2.2vw, 1.6rem) var(--crt-font-display);
   text-transform: uppercase;
-  transition: transform var(--crt-duration-fast) var(--crt-ease-out);
+  border-bottom: 0.3rem solid var(--crt-racing-red);
+  justify-self: start;
 }
-.shortcuts a:hover {
-  transform: translateY(-2px);
+.tiles a:last-child {
+  grid-column: span 2;
+}
+.tiles a:hover img {
+  transform: scale(1.12);
+}
+.steps {
+  margin-block: var(--crt-space-12);
+  padding: var(--crt-space-8) var(--crt-space-4);
+  border-radius: var(--crt-radius-lg);
+  background:
+    linear-gradient(rgb(16 17 20 / 88%), rgb(16 17 20 / 88%)),
+    url('/assets/photos/road-gravel-1280.webp') center / cover;
+  text-align: center;
+}
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--crt-space-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  padding: var(--crt-space-4);
+  border: var(--crt-border-width) solid var(--crt-border);
+  border-radius: var(--crt-radius-md);
+  background: var(--crt-surface-raised);
+}
+.steps li::before {
+  content: counter(step);
+  display: block;
+  color: var(--crt-amber);
+  font: italic 900 2.75rem / 1 var(--crt-font-display);
+}
+.steps strong {
+  display: block;
+}
+@supports (animation-timeline: view()) {
+  .ticker span {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-20%);
+  }
 }

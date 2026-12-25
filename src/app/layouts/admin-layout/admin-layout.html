@@ -85,6 +85,9 @@
         </ol>
       </nav>
     }
+    @if (session.isAuthenticated()) {
+      <app-admin-help [url]="url()" />
+    }
     <router-outlet />
   </main>
 </div>

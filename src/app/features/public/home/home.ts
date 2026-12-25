@@ -6,12 +6,12 @@ import { ContentApi } from '@api/content.api';
 import { RaffleApi } from '@api/raffle.api';
 import { MotorcycleSummary } from '@api/motorcycle.models';
 import { BusinessInfoStore } from '@core/content/business-info';
-import { AnimatedLogo } from '@shared/ui/animated-logo';
 import { CrtLoadState } from '@shared/ui/load-state';
 import { CrtMedia } from '@shared/ui/media';
 import { Reveal } from '@shared/ui/reveal';
 import { CrtSectionHeading } from '@shared/ui/section-heading';
 import { whatsappUrl } from '@shared/util/links';
+import { photo } from '@shared/util/photos';
 import { businessData, usePageSeo } from '../page';
 import { ContactDetails, hasContact } from '../parts/contact-details';
 import { Cta } from '../parts/cta';
@@ -22,6 +22,8 @@ import { PromotionCard } from '../parts/promotion-card';
 import { RaffleCard } from '../parts/raffle-card';
 import { SectionBlock } from '../parts/section-block';
 import { ServiceCard } from '../parts/service-card';
+import { FlyerStrip } from './flyer-strip';
+import { HeroCarousel, Slide } from './hero-carousel';
 
 /** Sections of the home snapshot that introduce the workshop, in display order. */
 const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
@@ -30,7 +32,8 @@ const HOME_SECTIONS = ['HOME_INTRO', 'WHY_CHOOSE_US', 'WORKSHOP_INTRO'];
   selector: 'app-home',
   imports: [
     RouterLink,
-    AnimatedLogo,
+    FlyerStrip,
+    HeroCarousel,
     CrtLoadState,
     CrtMedia,
     CrtSectionHeading,
@@ -126,14 +129,58 @@ export class Home {
     const info = this.info();
     return info && hasContact(info) ? info : null;
   });
+  /** The published banner leads; the other flyers only point to pages of the site. */
+  protected readonly slides = computed<readonly Slide[]>(() => {
+    const banner = this.banner();
+    const info = this.info();
+    return [
+      {
+        kicker: banner?.subtitle ?? 'Pasión por las dos ruedas',
+        title: banner?.title ?? info?.name ?? 'Clínica Racing Team',
+        text: banner?.description ?? info?.description ?? null,
+        image: banner?.desktop ?? photo('race-knee'),
+        mobile: banner?.mobile ?? null,
+        cta: banner?.cta ?? null,
+        path: '/servicios',
+        action: 'Ver servicios',
+      },
+      {
+        kicker: 'Equípate',
+        title: 'Rueda protegido',
+        text: 'Cascos, guantes, chaquetas y repuestos en nuestro catálogo.',
+        image: photo('gloves'),
+        path: '/productos',
+        action: 'Explorar productos',
+      },
+      {
+        kicker: 'Showroom',
+        title: 'Tu próxima moto',
+        text: 'Mira fotos y ficha de cada motocicleta y consúltanos.',
+        image: photo('moto-cbr'),
+        path: '/motocicletas',
+        action: 'Ver motocicletas',
+      },
+      {
+        kicker: 'Sorteos',
+        title: 'Participa y gana',
+        text: 'Compra tu boleto en línea y sigue cada etapa del sorteo.',
+        image: photo('race-yellow'),
+        path: '/sorteos',
+        action: 'Ver sorteos',
+      },
+    ];
+  });
   /** Only destinations that exist: pages, or sections that have something to show. */
   protected readonly shortcuts = computed(() => [
-    { label: 'Servicios', path: '/servicios' },
-    { label: 'Proyectos', path: '/proyectos' },
-    { label: 'Productos', path: '/productos' },
-    { label: 'Motocicletas', path: '/motocicletas' },
-    ...(this.promotions().length ? [{ label: 'Promociones', path: '/promociones' }] : []),
-    { label: 'Contacto', path: '/contacto' },
+    { label: 'Servicios', path: '/servicios', photo: 'workshop-repair' },
+    { label: 'Proyectos', path: '/proyectos', photo: 'engine' },
+    { label: 'Productos', path: '/productos', photo: 'jacket' },
+    { label: 'Motocicletas', path: '/motocicletas', photo: 'moto-ducati' },
+    { label: 'Sorteos', path: '/sorteos', photo: 'race-side' },
+    ...(this.promotions().length
+      ? [{ label: 'Promociones', path: '/promociones', photo: 'wheel' }]
+      : []),
+    { label: 'Contacto', path: '/contacto', photo: 'road-valley' },
   ]);
   protected readonly empty = computed(() => {
     const home = this.home();

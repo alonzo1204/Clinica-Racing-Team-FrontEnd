@@ -9,7 +9,11 @@ import { adminFinanceApi } from './admin-finance.mjs';
 import { adminOperationsApi } from './admin-operations.mjs';
 import { adminRafflesApi } from './admin-raffles.mjs';
 import { checkoutApi } from './checkout.mjs';
-import { publicContent } from './content.mjs';
+
+// `npm run demo` swaps the test fixtures for a full showroom (demo/content.mjs).
+const { publicContent } = await import(
+  process.env.CRT_DEMO ? '../../demo/content.mjs' : './content.mjs'
+);
 
 const port = Number(process.env.PORT ?? 4000);
 const appPort = port + 1;

@@ -8,6 +8,7 @@ import { CrtButton } from '@shared/ui/button';
 import { ExperienceControls } from '@shared/ui/experience-controls';
 import { SessionBar } from '../session-bar';
 import { ADMIN_NAV } from './admin-nav';
+import { AdminHelp } from './admin-help';
 
 @Component({
   selector: 'app-admin-layout',
@@ -19,6 +20,7 @@ import { ADMIN_NAV } from './admin-nav';
     ExperienceControls,
     CrtButton,
     AdminConfirmDialog,
+    AdminHelp,
   ],
   host: { class: 'layout', 'data-theme': 'light' },
   templateUrl: './admin-layout.html',
@@ -39,7 +41,7 @@ export class AdminLayout {
     })).filter(({ links }) => links.length),
   );
 
-  private readonly url = toSignal(
+  protected readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map((event) => event.urlAfterRedirects),

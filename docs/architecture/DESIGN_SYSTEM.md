@@ -36,7 +36,11 @@ El rojo de marca no se usa en texto pequeño sobre fondo oscuro.
 
 ## Tipografía
 
-Barlow Condensed 600 y 700 (títulos) e Inter variable (texto). WOFF2 autohospedados, subconjunto latino, `font-display: swap`, precarga de Inter y Barlow 700. Licencias SIL OFL 1.1 junto a los archivos en `public/assets/fonts`. Origen: paquetes `@fontsource` (copiados, no son dependencias).
+Saira variable (títulos: 800–900, ancho 110–115 %, cursiva) y Manrope variable (texto). WOFF2 autohospedados, subconjunto latino, `font-display: swap`, precarga de Manrope y Saira cursiva. Licencias SIL OFL 1.1 junto a los archivos en `public/assets/fonts`. Origen: paquetes `@fontsource-variable` (copiados, no son dependencias).
+
+## Fotografías y flyers (rediseño de diciembre de 2026)
+
+`public/assets/photos` (640 y 1280 px, WebP), con autor y licencia en `credits.json`, visibles en `/creditos`. Son decorativas: nunca se presentan como un producto en venta; las fotos reales se cargan desde el panel. Los flyers son HTML sobre foto (portada, banda y banner por sección), así el texto sigue siendo accesible. Todo movimiento automático se puede pausar y se apaga con movimiento reducido.
 
 ## Componentes (`src/app/shared/ui`)
 

@@ -65,6 +65,7 @@ export const PUBLIC_ROUTES: Routes = [
       { path: 'buscar', loadComponent: () => import('./search/search').then((m) => m.Search) },
       { path: 'galeria', loadComponent: () => import('./gallery/gallery').then((m) => m.Gallery) },
       { path: 'contacto', loadComponent: () => import('./contact/contact').then((m) => m.Contact) },
+      { path: 'creditos', loadComponent: () => import('./credits').then((m) => m.Credits) },
       {
         path: '**',
         title: 'Página no encontrada · CRT',

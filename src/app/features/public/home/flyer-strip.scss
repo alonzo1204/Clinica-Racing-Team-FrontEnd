@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  margin-block: var(--crt-space-12);
+}
+.window {
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 40s linear infinite;
+}
+.track.is-paused,
+.window:hover .track,
+.window:focus-within .track {
+  animation-play-state: paused;
+}
+ul {
+  display: flex;
+  gap: var(--crt-space-4);
+  margin: 0;
+  padding: 0 var(--crt-space-4) 0 0;
+  list-style: none;
+}
+a {
+  display: grid;
+  position: relative;
+  align-content: end;
+  justify-items: start;
+  width: min(72vw, 19rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--crt-space-4);
+  border-radius: var(--crt-radius-md);
+  color: var(--crt-white);
+  text-decoration: none;
+}
+img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--crt-duration-slow) var(--crt-ease-out);
+}
+a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgb(16 17 20 / 95%) 15%, transparent 70%);
+}
+a:hover img {
+  transform: scale(1.1);
+}
+strong {
+  font: italic 900 1.6rem / 1.05 var(--crt-font-display);
+  font-stretch: 110%;
+  text-transform: uppercase;
+}
+span {
+  margin-top: var(--crt-space-2);
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--crt-radius-pill);
+  background: var(--crt-racing-red-strong);
+  font-weight: 700;
+}
+button {
+  display: block;
+  min-height: var(--crt-target-size);
+  margin: var(--crt-space-3) 0 0 auto;
+  padding-inline: var(--crt-space-4);
+  border: var(--crt-border-width) solid var(--crt-border-strong);
+  border-radius: var(--crt-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: 600 var(--crt-text-sm) var(--crt-font-body);
+  cursor: pointer;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+// Without motion the band is an ordinary scrollable row.
+:host-context([data-motion='none']) {
+  .window {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+  }
+  ul[aria-hidden='true'],
+  button {
+    display: none;
+  }
+}

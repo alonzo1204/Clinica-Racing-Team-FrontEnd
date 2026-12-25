@@ -13,6 +13,7 @@ import { BusinessInfoStore } from '@core/content/business-info';
 import { SearchPanel } from '@features/public/search/search-panel';
 import { ExperienceControls } from '@shared/ui/experience-controls';
 import { whatsappUrl } from '@shared/util/links';
+import { PageBanner } from './page-banner';
 
 /**
  * Also owns the styles shared by the public pages (hence no encapsulation): they travel with
@@ -20,7 +21,14 @@ import { whatsappUrl } from '@shared/util/links';
  */
 @Component({
   selector: 'app-public-layout',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, ExperienceControls, SearchPanel],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    ExperienceControls,
+    SearchPanel,
+    PageBanner,
+  ],
   host: {
     class: 'layout public',
     'data-theme': 'dark',
@@ -29,12 +37,19 @@ import { whatsappUrl } from '@shared/util/links';
   },
   encapsulation: ViewEncapsulation.None,
   templateUrl: './public-layout.html',
-  styleUrls: ['./public-layout.scss', './public-content.scss', './public-showcase.scss'],
+  styleUrls: [
+    './public-layout.scss',
+    './public-content.scss',
+    './public-showcase.scss',
+    './public-vivid.scss',
+  ],
 })
 export class PublicLayout {
   private readonly business = inject(BusinessInfoStore);
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
 
+  private readonly router = inject(Router);
+  protected readonly url = signal(this.router.url);
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
   protected readonly info = this.business.info;
@@ -55,13 +70,12 @@ export class PublicLayout {
   ];
 
   constructor() {
-    inject(Router)
-      .events.pipe(takeUntilDestroyed())
-      .subscribe((event) => {
-        if (!(event instanceof NavigationEnd)) return;
-        this.menuOpen.set(false);
-        this.searchOpen.set(false);
-      });
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (!(event instanceof NavigationEnd)) return;
+      this.url.set(event.urlAfterRedirects);
+      this.menuOpen.set(false);
+      this.searchOpen.set(false);
+    });
   }
 
   /** Without JavaScript, or in a new tab, the link leads to the search page. */

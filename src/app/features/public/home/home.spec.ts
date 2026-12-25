@@ -42,7 +42,8 @@ describe('home page', () => {
     const root: HTMLElement = fixture.nativeElement;
 
     expect(root.textContent).toContain('Pronto publicaremos');
-    expect(headings(root)).toEqual(['Contacto']);
+    // The fixed guide to raffles stays; no content section appears without content.
+    expect(headings(root)).toEqual(['Así participas en un sorteo', 'Contacto']);
     expect(root.querySelector('#productos')).toBeNull();
   });
 

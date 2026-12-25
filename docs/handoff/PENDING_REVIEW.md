@@ -1,5 +1,11 @@
 # Pendientes y revisión
 
+## Revisar del rediseño
+
+- Aprobar el estilo con `npm run demo`.
+- Cambiar las fotos decorativas por fotos propias del taller.
+- Repetir Lighthouse (hay más imágenes y movimiento), Firefox, WebKit y móvil real.
+
 ## Revisar de FE-MP-17
 
 - Decidir hosting y dominio ([guía](../release/DEPLOYMENT_GUIDE.md)); verificar en staging la red privada, la IP real y las cookies.

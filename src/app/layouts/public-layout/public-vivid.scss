@@ -1,0 +1,99 @@
+// Colour, depth and movement of the public pages. Transforms only: nothing starts invisible.
+.public {
+  .layout__main {
+    overflow-x: clip;
+  }
+
+  &.layout {
+    background:
+      radial-gradient(60rem 30rem at 0% 0%, rgb(237 7 18 / 16%), transparent 70%),
+      radial-gradient(50rem 30rem at 100% 35%, rgb(0 155 57 / 10%), transparent 70%),
+      var(--crt-surface);
+  }
+
+  .layout__nav a {
+    border-radius: var(--crt-radius-pill);
+    border: 0;
+    font-weight: 700;
+    transition:
+      background-color var(--crt-duration-fast),
+      transform var(--crt-duration-fast);
+
+    &:hover {
+      background: rgb(255 255 255 / 10%);
+      transform: translateY(-2px);
+    }
+
+    &.is-active {
+      background: var(--crt-racing-red-strong);
+      color: var(--crt-white);
+    }
+  }
+
+  .cta,
+  .search-toggle,
+  .menu-toggle {
+    border-radius: var(--crt-radius-pill);
+  }
+
+  .cta {
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgb(237 7 18 / 30%);
+  }
+
+  .cta--secondary {
+    box-shadow: none;
+  }
+
+  .cards app-crt-media img {
+    transition: transform var(--crt-duration-slow) var(--crt-ease-out);
+  }
+
+  .cards > li:hover app-crt-media img {
+    transform: scale(1.08);
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .price {
+    color: var(--crt-amber);
+    font-family: var(--crt-font-display);
+    font-size: var(--crt-text-lg);
+    font-weight: 800;
+  }
+
+  .layout__footer {
+    margin-top: var(--crt-space-12);
+    padding-block: var(--crt-space-8);
+    border-top: 0;
+    border-image: var(--crt-gradient-racing) 1;
+    border-top: 0.35rem solid;
+    background: var(--crt-graphite);
+  }
+
+  @supports (animation-timeline: view()) {
+    .cards > li,
+    .band > app-crt-section-heading,
+    .steps li {
+      animation: public-slide-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes public-slide-up {
+  from {
+    transform: translateY(1rem) scale(0.97);
+  }
+}
+
+:root[data-motion='none'] .public {
+  .cards > li,
+  .band > app-crt-section-heading,
+  .steps li {
+    animation: none;
+  }
+}

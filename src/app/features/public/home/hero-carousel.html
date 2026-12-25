@@ -1,0 +1,70 @@
+<div class="stage">
+  @for (slide of slides(); track slide.path + $index) {
+    <div
+      class="slide"
+      role="group"
+      aria-roledescription="diapositiva"
+      [attr.aria-label]="$index + 1 + ' de ' + $count"
+      [class.is-active]="$index === index()"
+      [attr.inert]="$index === index() ? null : ''"
+    >
+      <app-crt-media
+        class="photo"
+        ratio="auto"
+        sizes="(min-width: 75rem) 75rem, 100vw"
+        [image]="slide.image"
+        [mobile]="slide.mobile ?? null"
+        [priority]="$first"
+      />
+      <div class="copy">
+        @if ($first) {
+          <app-animated-logo size="md" [alt]="''" />
+        }
+        <p class="kicker">{{ slide.kicker }}</p>
+        @if ($first) {
+          <h1>{{ slide.title }}</h1>
+        } @else {
+          <p class="title">{{ slide.title }}</p>
+        }
+        @if (slide.text) {
+          <p class="text">{{ slide.text }}</p>
+        }
+        <div class="actions">
+          @if (slide.cta) {
+            <app-cta [link]="slide.cta" />
+          } @else {
+            <a class="cta" [routerLink]="slide.path">{{ slide.action }}</a>
+          }
+          @if ($first && whatsapp(); as url) {
+            <a class="cta cta--secondary" [href]="url" target="_blank" rel="noopener noreferrer"
+              >Escríbenos por WhatsApp</a
+            >
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+<div class="controls">
+  <button type="button" aria-label="Flyer anterior" (click)="step(-1)">‹</button>
+  <button
+    type="button"
+    [attr.aria-label]="paused() ? 'Reanudar carrusel' : 'Pausar carrusel'"
+    (click)="paused.set(!paused())"
+  >
+    <span aria-hidden="true">{{ paused() ? '▶' : '❚❚' }}</span>
+  </button>
+  <button type="button" aria-label="Flyer siguiente" (click)="step(1)">›</button>
+  <div class="dots">
+    @for (slide of slides(); track slide.path + $index) {
+      <button
+        type="button"
+        [class.is-active]="$index === index()"
+        [class.is-running]="$index === index() && running()"
+        [attr.aria-label]="'Ver flyer ' + ($index + 1) + ': ' + slide.kicker"
+        [attr.aria-current]="$index === index()"
+        (click)="index.set($index)"
+      ></button>
+    }
+  </div>
+</div>
