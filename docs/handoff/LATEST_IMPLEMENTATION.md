@@ -1,19 +1,12 @@
-# Última implementación: FE-MP-15
+# Última implementación: FE-MP-16
 
-Operación y analítica (CSR, diferido). Sin dependencias nuevas ni sondeo; cliente generado `admin-operations`.
+Auditoría y corrección; sin módulos nuevos. Detalle en [docs/audit](../audit/FINAL_FUNCTIONAL_AUDIT.md).
 
-| Ruta (`/admin`)         | Contenido                                                                 | Permiso          |
-| ----------------------- | ------------------------------------------------------------------------- | ---------------- |
-| `/automation`           | Procesos, ejecuciones e historial; pausar, ejecutar, reintentar, cancelar | `automation.*`   |
-| `/automation/monitoreo` | Cola, procesos, integraciones, incidentes, Telegram                       | `automation.*`   |
-| `/notificaciones`       | Correo y SMS: resumen, estados y reintento                                | `delivery.*`     |
-| `/analytics`            | Interacciones por periodo, búsquedas y promociones                        | `analytics.read` |
-
-- Toda orden pide motivo (salvo reenvíos, que el contrato no admite), confirmación, una sola a la vez y sin repetición automática.
-- Procesos sensibles o desconocidos: sin ejecutar ni reintentar. El contenido de una ejecución nunca se lee.
-- «Enviado» no se presenta como entregado; salud solo según lo que informa el servidor.
-- El inicio del panel muestra la cola si hay `automation.read`.
+- Contrato `090703b`: anular movimientos (`payment.void`), `VOIDED`, liberar casos.
+- Corregido: texto superpuesto en premios (P1), foco en Safari, pasos del checkout, casilla de bases, etiquetas de analítica, nombre del botón de contraseña, descripciones.
+- Rendimiento: compresión en SSR (`compression`), LCP del inicio.
+- Nueva prueba `e2e/quality.spec.ts` (axe y reflujo a 320 px en 61 rutas).
 
 ```text
-feat(frontend): implement automation command center and business analytics [FE-MP-15]
+feat(frontend): complete UX security performance and quality audit [FE-MP-16]
 ```

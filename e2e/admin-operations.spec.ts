@@ -55,7 +55,7 @@ test('a sent notice is not a delivered one, and only failures are retried', asyn
 test('analytics follow the period and fit a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await signIn(page, '/admin/analytics');
-  const row = page.getByRole('row', { name: /PRODUCT_VIEW/ });
+  const row = page.getByRole('row', { name: /Vistas de productos/ });
   await expect(row).toContainText('30');
   await page.getByLabel('Periodo').selectOption('7');
   await expect(row).toContainText('7');

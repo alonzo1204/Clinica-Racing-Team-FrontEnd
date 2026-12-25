@@ -33,6 +33,10 @@ import { AdminPaymentMovementsGet200Response } from '../model/adminPaymentMoveme
 // @ts-ignore
 import { AdminPaymentMovementsIdGet200Response } from '../model/adminPaymentMovementsIdGet200Response';
 // @ts-ignore
+import { AdminPaymentMovementsIdVoidPost200Response } from '../model/adminPaymentMovementsIdVoidPost200Response';
+// @ts-ignore
+import { AdminPaymentMovementsIdVoidPostRequest } from '../model/adminPaymentMovementsIdVoidPostRequest';
+// @ts-ignore
 import { AdminPaymentMovementsPost200Response } from '../model/adminPaymentMovementsPost200Response';
 // @ts-ignore
 import { AdminPaymentMovementsPostRequest } from '../model/adminPaymentMovementsPostRequest';
@@ -1008,10 +1012,10 @@ export class DefaultService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED', observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AdminPaymentMovementsGet200Response>;
-    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED', observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AdminPaymentMovementsGet200Response>>;
-    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED', observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AdminPaymentMovementsGet200Response>>;
-    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED', observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED' | 'VOIDED', observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AdminPaymentMovementsGet200Response>;
+    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED' | 'VOIDED', observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AdminPaymentMovementsGet200Response>>;
+    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED' | 'VOIDED', observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AdminPaymentMovementsGet200Response>>;
+    public adminPaymentMovementsGet(page?: number, pageSize?: number, status?: 'UNMATCHED' | 'REVIEW' | 'CONSUMED' | 'VOIDED', observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
 
         let localVarQueryParameters = new OpenApiHttpParams(this.encoder);
 
@@ -1135,6 +1139,93 @@ export class DefaultService extends BaseService {
         return this.httpClient.request<AdminPaymentMovementsIdGet200Response>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
+                responseType: <any>responseType_,
+                ...(withCredentials ? { withCredentials } : {}),
+                headers: localVarHeaders,
+                observe: observe,
+                ...(localVarTransferCache !== undefined ? { transferCache: localVarTransferCache } : {}),
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Void a manual, unconsumed movement (payment.void). Nothing is deleted
+     * @endpoint post /admin/payment-movements/{id}/void
+     * @param id 
+     * @param origin 
+     * @param xCRTCSRF 
+     * @param adminPaymentMovementsIdVoidPostRequest 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     * @param options additional options
+     */
+    public adminPaymentMovementsIdVoidPost(id: string, origin: string, xCRTCSRF: any, adminPaymentMovementsIdVoidPostRequest: AdminPaymentMovementsIdVoidPostRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AdminPaymentMovementsIdVoidPost200Response>;
+    public adminPaymentMovementsIdVoidPost(id: string, origin: string, xCRTCSRF: any, adminPaymentMovementsIdVoidPostRequest: AdminPaymentMovementsIdVoidPostRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AdminPaymentMovementsIdVoidPost200Response>>;
+    public adminPaymentMovementsIdVoidPost(id: string, origin: string, xCRTCSRF: any, adminPaymentMovementsIdVoidPostRequest: AdminPaymentMovementsIdVoidPostRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AdminPaymentMovementsIdVoidPost200Response>>;
+    public adminPaymentMovementsIdVoidPost(id: string, origin: string, xCRTCSRF: any, adminPaymentMovementsIdVoidPostRequest: AdminPaymentMovementsIdVoidPostRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling adminPaymentMovementsIdVoidPost.');
+        }
+        if (origin === null || origin === undefined) {
+            throw new Error('Required parameter origin was null or undefined when calling adminPaymentMovementsIdVoidPost.');
+        }
+        if (xCRTCSRF === null || xCRTCSRF === undefined) {
+            throw new Error('Required parameter xCRTCSRF was null or undefined when calling adminPaymentMovementsIdVoidPost.');
+        }
+        if (adminPaymentMovementsIdVoidPostRequest === null || adminPaymentMovementsIdVoidPostRequest === undefined) {
+            throw new Error('Required parameter adminPaymentMovementsIdVoidPostRequest was null or undefined when calling adminPaymentMovementsIdVoidPost.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+        if (origin !== undefined && origin !== null) {
+            localVarHeaders = localVarHeaders.set('Origin', String(origin));
+        }
+        if (xCRTCSRF !== undefined && xCRTCSRF !== null) {
+            localVarHeaders = localVarHeaders.set('X-CRT-CSRF', String(xCRTCSRF));
+        }
+
+        // authentication (adminJWT) required
+        localVarHeaders = this.configuration.addCredentialToHeaders('adminJWT', 'Authorization', localVarHeaders, 'Bearer ');
+
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        const localVarHttpContext: HttpContext = options?.context ?? new HttpContext();
+
+        const localVarTransferCache: boolean = options?.transferCache ?? true;
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/admin/payment-movements/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/void`;
+        const { basePath, withCredentials } = this.configuration;
+        return this.httpClient.request<AdminPaymentMovementsIdVoidPost200Response>('post', `${basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: adminPaymentMovementsIdVoidPostRequest,
                 responseType: <any>responseType_,
                 ...(withCredentials ? { withCredentials } : {}),
                 headers: localVarHeaders,

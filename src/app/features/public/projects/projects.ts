@@ -36,6 +36,10 @@ export class Projects {
 
   constructor() {
     usePageStatus(this.projects);
-    usePageSeo(() => ({ path: '/proyectos', title: 'Proyectos · CRT' }));
+    usePageSeo(() => ({
+      path: '/proyectos',
+      title: 'Proyectos · CRT',
+      description: 'Trabajos realizados y publicados por Clínica Racing Team.',
+    }));
   }
 }

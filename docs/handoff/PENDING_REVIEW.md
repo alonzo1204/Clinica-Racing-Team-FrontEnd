@@ -1,5 +1,11 @@
 # Pendientes y revisión
 
+## Revisar de FE-MP-16
+
+- Aprobar las correcciones visuales y probar en iPhone, Android y lector de pantalla.
+- Quedan menos de 10 kB hasta el aviso de presupuesto inicial.
+- Los diálogos del panel no devuelven el foco en Safari; las fotos de premios se recortan a 4:3.
+
 ## Revisar de FE-MP-15
 
 - Probar contra un backend aislado: pausa, ejecución, reintento, cancelación, incidentes y reenvíos. Nada se ejecutó contra un servidor real.
@@ -11,7 +17,7 @@
 ## Revisar de FE-MP-14 (antes de operar dinero)
 
 - Probar aprobación, rechazo, conciliación, 409, emisión y comprobantes contra un backend aislado, con comprobantes ficticios.
-- El contrato publicado no incluye `POST /admin/payment-movements/{id}/void` ni la acción `RELEASE` que existen en el código `70144c4`: no se implementaron. Un movimiento mal registrado no se puede anular desde el panel.
+- Anular movimientos y liberar casos: implementados en FE-MP-16, sin probar contra un backend real.
 - Tres lecturas (proveedores, conciliación, OCR) no tienen esquema en el contrato: se validan campo a campo.
 - La bandeja solo filtra por estado (el API además por sorteo); no hay filtro por método, referencia, cliente, importe ni fecha.
 - Sin reintentos de OCR ni de eventos de proveedor desde el panel.
@@ -70,9 +76,9 @@
 - La búsqueda no incluye promociones ni sorteos, ni devuelve descripción o total; una marca no dice si vende productos o motos.
 - No hay ubicación de banner para `/promociones`.
 
-## Bloqueo: Railway responde 502
+## Bloqueo: Railway responde 404
 
-Revisar en Railway los logs de arranque, variables, base de datos y puerto del dominio (detalle en [API_COMPATIBILITY.md](../contracts/API_COMPATIBILITY.md)). Después: `npm run cloud:check` y revisar contenido, catálogo, motos, imágenes, SSR, caché y WhatsApp con datos reales.
+El dominio no está asociado a ningún servicio (antes, 502). Desplegar el backend siguiendo su guía de Railway y revisar el dominio; después: `npm run cloud:check` ([brechas](../audit/INTEGRATION_GAPS.md)).
 
 ## Revisar de FE-MP-06
 
@@ -98,8 +104,7 @@ Configuración del negocio (nombre, WhatsApp, teléfonos, correo, dirección, ho
 ## Revisar de FE-MP-03
 
 - Aprobar visualmente el encendido del logo (ahora abre el hero) y escuchar los sonidos.
-- Probar en Safari, Firefox y móviles reales.
-- Auditoría de accesibilidad con herramienta y lector de pantalla; medir LCP, INP y CLS.
+- Probar en móviles reales y con lector de pantalla; medir LCP, INP y CLS de campo.
 
 ## Bloquea dar FE-MP-02 por cumplido
 

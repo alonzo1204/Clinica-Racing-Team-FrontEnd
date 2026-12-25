@@ -40,8 +40,7 @@
       matSuffix
       matButton
       type="button"
-      aria-label="Mostrar contraseña"
-      [attr.aria-pressed]="showPassword()"
+      [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Ver contraseña'"
       (click)="showPassword.set(!showPassword())"
     >
       {{ showPassword() ? 'Ocultar' : 'Ver' }}

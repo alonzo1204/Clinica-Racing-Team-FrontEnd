@@ -7,9 +7,11 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { AdminPaymentMovementsIdGet200ResponseDataVoiding } from './adminPaymentMovementsIdGet200ResponseDataVoiding';
 
 
 export interface AdminPaymentMovementsIdGet200ResponseData { 
+    voiding?: AdminPaymentMovementsIdGet200ResponseDataVoiding | null;
     id: string | null;
     version: number;
     method_id: string | null;
@@ -46,6 +48,7 @@ export namespace AdminPaymentMovementsIdGet200ResponseData {
         Unmatched: 'UNMATCHED',
         Review: 'REVIEW',
         Consumed: 'CONSUMED',
+        Voided: 'VOIDED',
     } as const;
     export type StatusEnum = typeof StatusEnum[keyof typeof StatusEnum];
     export const ChannelEnum = {

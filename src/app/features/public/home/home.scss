@@ -41,6 +41,11 @@
 app-animated-logo {
   max-width: 100%;
 }
+/* The largest text of the page is not faded in: it would delay its first paint. */
+.hero__content > h1 {
+  animation: none;
+}
+
 h1,
 p {
   margin: 0;

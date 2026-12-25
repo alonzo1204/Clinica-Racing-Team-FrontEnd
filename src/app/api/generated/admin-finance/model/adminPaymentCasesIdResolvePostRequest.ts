@@ -19,6 +19,7 @@ export namespace AdminPaymentCasesIdResolvePostRequest {
         DismissDuplicate: 'DISMISS_DUPLICATE',
         EscalatedForRefund: 'ESCALATED_FOR_REFUND',
         NoMatchConfirmed: 'NO_MATCH_CONFIRMED',
+        Release: 'RELEASE',
     } as const;
     export type ActionEnum = typeof ActionEnum[keyof typeof ActionEnum];
 }

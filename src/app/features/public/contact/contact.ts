@@ -47,7 +47,10 @@ export class Contact {
     usePageSeo(() => ({
       path: '/contacto',
       title: 'Contacto · CRT',
-      description: this.business.info()?.contact ?? this.business.info()?.seo.description,
+      description:
+        this.business.info()?.contact ??
+        this.business.info()?.seo.description ??
+        'Canales de contacto, dirección y horarios de Clínica Racing Team.',
       structuredData: businessData(this.business.info()),
     }));
   }

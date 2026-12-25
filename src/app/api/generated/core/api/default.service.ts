@@ -25,6 +25,8 @@ import { AdminAuthMeGet200Response } from '../model/adminAuthMeGet200Response';
 // @ts-ignore
 import { AdminAuthRecoveryRequestPost200Response } from '../model/adminAuthRecoveryRequestPost200Response';
 // @ts-ignore
+import { AdminAuthRefreshPost200Response } from '../model/adminAuthRefreshPost200Response';
+// @ts-ignore
 import { CustomerAuthLoginPost200Response } from '../model/customerAuthLoginPost200Response';
 // @ts-ignore
 import { CustomerLogin } from '../model/customerLogin';
@@ -331,9 +333,9 @@ export class DefaultService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AdminAuthLoginPost200Response>;
-    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AdminAuthLoginPost200Response>>;
-    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AdminAuthLoginPost200Response>>;
+    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<AdminAuthRefreshPost200Response>;
+    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<AdminAuthRefreshPost200Response>>;
+    public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<AdminAuthRefreshPost200Response>>;
     public adminAuthRefreshPost(origin: string, xCRTCSRF: any, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (origin === null || origin === undefined) {
             throw new Error('Required parameter origin was null or undefined when calling adminAuthRefreshPost.');
@@ -377,7 +379,7 @@ export class DefaultService extends BaseService {
 
         let localVarPath = `/admin/auth/refresh`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<AdminAuthLoginPost200Response>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<AdminAuthRefreshPost200Response>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

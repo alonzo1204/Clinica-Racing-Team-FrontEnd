@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/alonzo1204/Clinica-Racing-Team-BackEnd",
-  "commit": "70144c475a55d10e6a302ae6f30d310c0303596c",
-  "sha256": "ebfc8a65a21beede508a78208f99c13232bb9a76353c05f213ade5c46e514c38",
+  "commit": "090703b9cf71b9a00a872de092eb9a9f87460964",
+  "sha256": "51493b8ecad56deaa6bd7ccd6f537a01e1d447f1b90a4982802782f48e57cecd",
   "openapi": "3.1.0",
   "apiVersion": "0.1.0",
   "basePath": "/api/v1",

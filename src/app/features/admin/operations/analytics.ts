@@ -7,6 +7,7 @@ import { CrtLoadState } from '@shared/ui/load-state';
 import { shortDate } from '../shared/common-fields';
 import { BarRow, BarTable } from '../shared/bar-table';
 import { AdminPageHeader } from '../shared/page-header';
+import { INTERACTION } from './labels';
 
 const rows = (
   list:
@@ -21,7 +22,9 @@ const rows = (
     | undefined,
 ): BarRow[] =>
   (list ?? []).map((item) => ({
-    label: [item.term ?? item.type, item.id].filter(Boolean).join(' · '),
+    label: [item.term ?? INTERACTION[item.type ?? ''] ?? item.type, item.id]
+      .filter(Boolean)
+      .join(' · '),
     value: Number(item.current),
     previous: Number(item.previous),
   }));

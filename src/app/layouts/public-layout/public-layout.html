@@ -31,7 +31,7 @@
       class="menu-toggle"
       aria-controls="main-nav"
       [attr.aria-expanded]="menuOpen()"
-      (click)="menuOpen.set(!menuOpen())"
+      (click)="toggle.focus(); menuOpen.set(!menuOpen())"
     >
       Menú
     </button>

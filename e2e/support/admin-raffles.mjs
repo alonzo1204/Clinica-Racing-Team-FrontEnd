@@ -101,6 +101,9 @@ export function adminRafflesApi(req, url, body, reply) {
     bump(item, {});
     return done(201, prize);
   }
+  if (action === 'terms' && !post) {
+    return done(200, { ...pageOf([]), eventVersion: item.version });
+  }
   if (action === 'tickets/summary') {
     return done(200, { capacity: item.capacity, issued: 2, reserved: 0, available: 98 });
   }

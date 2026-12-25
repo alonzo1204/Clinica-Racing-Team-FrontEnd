@@ -4,6 +4,7 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import compression from 'compression';
 import express from 'express';
 import { join } from 'node:path';
 import { originFrom } from './app/core/server/server-env';
@@ -13,6 +14,9 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+/** Text responses travel compressed; rendered pages carry no secrets. */
+app.use(compression());
 
 /** Private areas are client rendered and must never be indexed. */
 app.use(['/account', '/admin'], (_req, res, next) => {

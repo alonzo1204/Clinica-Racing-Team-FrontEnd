@@ -12,11 +12,15 @@ import { adminOperation } from '../shared/operation';
 import { AdminPageHeader } from '../shared/page-header';
 import { CLASSIFICATION } from './labels';
 
-const ACTIONS: readonly (readonly [CaseAction, string])[] = [
-  ['CLAIM', 'Tomar el caso'],
+type Choice = readonly [CaseAction, string];
+
+const CLAIM: readonly Choice[] = [['CLAIM', 'Tomar el caso']];
+/** Only the assignee can resolve; releasing works only if the assignee was deactivated. */
+const ACTIONS: readonly Choice[] = [
   ['DISMISS_DUPLICATE', 'Descartar como duplicado'],
   ['NO_MATCH_CONFIRMED', 'Confirmar sin coincidencia'],
   ['ESCALATED_FOR_REFUND', 'Derivar para devolución'],
+  ['RELEASE', 'Liberar (revisor desactivado)'],
 ];
 
 @Component({
@@ -52,7 +56,7 @@ const ACTIONS: readonly (readonly [CaseAction, string])[] = [
             }
             @if (item.status !== 'RESOLVED' && session.has('payment.reconcile')) {
               <div class="actions">
-                @for (action of actions; track action[0]) {
+                @for (action of actionsFor(item.status); track action[0]) {
                   <button
                     appCrtButton
                     variant="ghost"
@@ -83,7 +87,6 @@ export class FinanceCases {
   private readonly api = inject(AdminFinanceApi);
   protected readonly session = inject(AdminSession);
   protected readonly op = adminOperation();
-  protected readonly actions = ACTIONS;
   protected readonly date = shortDate;
   protected readonly page = signal(1);
   protected readonly status = signal<CaseStatus | ''>('OPEN');
@@ -91,6 +94,10 @@ export class FinanceCases {
     params: () => ({ page: this.page(), status: this.status() }),
     stream: ({ params }) => this.api.cases(params.page, params.status),
   });
+
+  protected actionsFor(status: unknown): readonly Choice[] {
+    return status === 'OPEN' ? CLAIM : ACTIONS;
+  }
 
   protected reason(value: unknown): string {
     return CLASSIFICATION[value as keyof typeof CLASSIFICATION] ?? String(value);

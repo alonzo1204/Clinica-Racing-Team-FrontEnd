@@ -12,6 +12,7 @@ export const FULL_PERMISSIONS = [
   'payment.approve',
   'payment.reconcile',
   'payment.verify',
+  'payment.void',
   'payment.review',
   'payment.evidence.read',
   'payment.method.read',

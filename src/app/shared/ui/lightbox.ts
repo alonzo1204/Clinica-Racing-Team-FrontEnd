@@ -13,7 +13,11 @@ import { CrtButton } from './button';
     <ul class="grid">
       @for (image of showGrid() ? images() : []; track $index) {
         <li>
-          <button type="button" class="thumb" (click)="show($index)">
+          <button
+            type="button"
+            class="thumb"
+            (click)="$any($event.currentTarget).focus(); show($index)"
+          >
             <img
               [src]="image.url"
               [srcset]="image.srcset"

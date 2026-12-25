@@ -12,6 +12,7 @@
       <option value="UNMATCHED">Sin asociar</option>
       <option value="REVIEW">En revisión</option>
       <option value="CONSUMED">Aplicado</option>
+      <option value="VOIDED">Anulado</option>
     </select>
   </label>
   @if (movements.isLoading() || movements.error()) {
@@ -25,6 +26,9 @@
             <th scope="col">Estado</th>
             <th scope="col">Operación</th>
             <th scope="col">Recibido</th>
+            @if (session.has('payment.void')) {
+              <th scope="col">Acciones</th>
+            }
           </tr>
         </thead>
         <tbody>
@@ -34,10 +38,26 @@
               <td>{{ labels[row.status!] ?? row.status }}</td>
               <td>{{ date(row.operation_at) }}</td>
               <td>{{ date(row.received_at) }}</td>
+              @if (session.has('payment.void')) {
+                <td>
+                  @if (voidable(row)) {
+                    <button
+                      appCrtButton
+                      variant="ghost"
+                      type="button"
+                      [disabled]="op.busy()"
+                      [attr.aria-label]="'Anular movimiento de ' + money(row.amount, row.currency)"
+                      (click)="startVoid(row)"
+                    >
+                      Anular
+                    </button>
+                  }
+                </td>
+              }
             </tr>
           } @empty {
             <tr>
-              <td colspan="4">Sin movimientos.</td>
+              <td [attr.colspan]="session.has('payment.void') ? 5 : 4">Sin movimientos.</td>
             </tr>
           }
         </tbody>
@@ -51,11 +71,39 @@
   }
 }
 
+@if (voiding(); as target) {
+  <section aria-labelledby="void-title">
+    <h2 id="void-title">Anular movimiento de {{ target.label }}</h2>
+    <form [formGroup]="voidForm" (ngSubmit)="confirmVoid()" novalidate>
+      <label class="field">
+        Motivo
+        <select formControlName="reason">
+          <option value="">Elige un motivo</option>
+          @for (item of voidReasons; track item[0]) {
+            <option [value]="item[0]">{{ item[1] }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Explicación (10 a 200 caracteres, sin datos personales)
+        <textarea rows="3" maxlength="200" formControlName="note"></textarea>
+      </label>
+      <div class="actions">
+        <button appCrtButton type="submit" [disabled]="op.busy()">Anular movimiento</button>
+        <button appCrtButton variant="ghost" type="button" (click)="voiding.set(null)">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
 @if (session.has('payment.verify')) {
   <section aria-labelledby="record">
     <h2 id="record">Registrar un movimiento comprobado</h2>
     <p class="note">
-      Solo lo que viste en el estado de cuenta. El panel no permite borrarlo ni anularlo.
+      Solo lo que viste en el estado de cuenta. No se puede borrar; un registro manual sin usar se
+      puede anular con permiso y motivo.
     </p>
     <form [formGroup]="form" (ngSubmit)="record()" novalidate>
       <label class="field">

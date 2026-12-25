@@ -11,7 +11,8 @@
     padding: 0;
     list-style: none;
 
-    > li > * {
+    // A card component fills its cell; a cell with several elements keeps their own height.
+    > li > :only-child {
       height: 100%;
     }
   }

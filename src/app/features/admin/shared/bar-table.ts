@@ -70,6 +70,10 @@ export interface BarRow {
       text-align: left;
       overflow-wrap: anywhere;
     }
+    /* Column headings break between words, never inside one. */
+    thead th {
+      overflow-wrap: normal;
+    }
     .bar {
       display: block;
       height: var(--crt-space-2);

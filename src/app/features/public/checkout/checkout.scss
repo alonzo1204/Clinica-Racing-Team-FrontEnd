@@ -4,6 +4,21 @@
   display: block;
 }
 
+/* The labels already carry the step number. */
+.steps {
+  justify-content: center;
+  gap: var(--crt-space-4);
+  padding: 0;
+  list-style: none;
+  color: var(--crt-text-muted);
+}
+
+.steps [aria-current] {
+  border-bottom: var(--crt-accent-width) solid var(--crt-accent);
+  color: var(--crt-text);
+  font-weight: 700;
+}
+
 .total {
   font-size: var(--crt-text-lg);
 }

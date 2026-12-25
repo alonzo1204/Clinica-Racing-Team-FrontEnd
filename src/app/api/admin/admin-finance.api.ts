@@ -17,10 +17,17 @@ type RaffleArgs<M extends keyof RaffleService> = RaffleService[M] extends (
   ? A
   : never;
 
-export type MovementStatus = 'UNMATCHED' | 'REVIEW' | 'CONSUMED';
+export type MovementStatus = 'UNMATCHED' | 'REVIEW' | 'CONSUMED' | 'VOIDED';
 export type CaseStatus = 'OPEN' | 'REVIEWING' | 'RESOLVED';
 export type CaseAction =
-  'CLAIM' | 'DISMISS_DUPLICATE' | 'ESCALATED_FOR_REFUND' | 'NO_MATCH_CONFIRMED';
+  'CLAIM' | 'RELEASE' | 'DISMISS_DUPLICATE' | 'ESCALATED_FOR_REFUND' | 'NO_MATCH_CONFIRMED';
+export type VoidReason =
+  | 'WRONG_AMOUNT'
+  | 'WRONG_REFERENCE'
+  | 'WRONG_DESTINATION'
+  | 'WRONG_DATE'
+  | 'DUPLICATE_ENTRY'
+  | 'NOT_IN_STATEMENT';
 export type RejectReason =
   'UNREADABLE' | 'INVALID_REFERENCE' | 'WRONG_DESTINATION' | 'AMOUNT_MISMATCH' | 'OTHER';
 export type DecisionReason = 'STATEMENT_CHECKED' | 'PROVIDER_PORTAL_CHECKED';
@@ -220,6 +227,19 @@ export class AdminFinanceApi {
   recordMovement(body: object): Observable<unknown> {
     const movement = body as Args<'adminPaymentMovementsPost'>[2];
     return this.api.adminPaymentMovementsPost(O, C, movement, 'body', false, options());
+  }
+
+  /** Only a manual, unused entry. The server keeps the row and records who voided it and why. */
+  voidMovement(id: string, version: number, reason: VoidReason, note: string): Observable<unknown> {
+    return this.api.adminPaymentMovementsIdVoidPost(
+      id,
+      O,
+      C,
+      { version, reason, note },
+      'body',
+      false,
+      options(),
+    );
   }
 
   cases(page: number, status: CaseStatus | '') {

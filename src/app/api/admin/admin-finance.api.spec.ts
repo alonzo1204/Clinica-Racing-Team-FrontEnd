@@ -45,6 +45,17 @@ describe('AdminFinanceApi', () => {
     expect(amount).toBe('12345678901234.10');
   });
 
+  it('voids a movement with its version, reason and note', () => {
+    const { api, http } = setup();
+    api.voidMovement('m', 3, 'WRONG_AMOUNT', 'importe mal digitado').subscribe();
+    const sent = http.expectOne((r) => r.url.endsWith('/admin/payment-movements/m/void'));
+    expect(sent.request.body).toEqual({
+      version: 3,
+      reason: 'WRONG_AMOUNT',
+      note: 'importe mal digitado',
+    });
+  });
+
   it('refuses an unreadable answer', () => {
     const { api, http } = setup();
     let failed = false;

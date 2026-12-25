@@ -12,7 +12,7 @@
   }
 </app-crt-section-heading>
 
-<ol class="actions" aria-label="Pasos">
+<ol class="actions steps" aria-label="Pasos">
   <li [attr.aria-current]="!purchase() ? 'step' : null">1. Tus boletos</li>
   <li [attr.aria-current]="paying() ? 'step' : null">2. Pago</li>
   <li [attr.aria-current]="purchase() && !paying() ? 'step' : null">3. Estado</li>

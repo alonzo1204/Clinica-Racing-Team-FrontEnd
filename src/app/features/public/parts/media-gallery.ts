@@ -12,7 +12,7 @@ import { CrtMedia } from '@shared/ui/media';
       type="button"
       class="main"
       [disabled]="!images().length"
-      (click)="viewing.set(selected())"
+      (click)="$any($event.currentTarget).focus(); viewing.set(selected())"
     >
       <app-crt-media
         fit="contain"

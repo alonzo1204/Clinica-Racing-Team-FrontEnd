@@ -79,3 +79,18 @@ test('the payment tray fits a phone', async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('voids a mistyped movement only with a reason and a confirmation', async ({ page }) => {
+  await signIn(page, '/admin/finanzas/movimientos');
+  // The smaller entry, so the approval test keeps its movement.
+  await page.getByRole('button', { name: /Anular movimiento de .*19\.99/ }).click();
+  const form = page.getByRole('region', { name: /Anular movimiento de/ });
+  await form.getByRole('button', { name: 'Anular movimiento' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'Elige el motivo' })).toBeVisible();
+
+  await form.getByLabel('Motivo').selectOption('WRONG_AMOUNT');
+  await form.getByLabel(/Explicación/).fill('Importe mal digitado');
+  await form.getByRole('button', { name: 'Anular movimiento' }).click();
+  await dialog(page).getByRole('button', { name: 'Anular', exact: true }).click();
+  await expect(page.getByRole('cell', { name: 'Anulado' })).toBeVisible();
+});

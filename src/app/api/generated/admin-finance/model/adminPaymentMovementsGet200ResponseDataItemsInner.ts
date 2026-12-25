@@ -36,6 +36,7 @@ export namespace AdminPaymentMovementsGet200ResponseDataItemsInner {
         Unmatched: 'UNMATCHED',
         Review: 'REVIEW',
         Consumed: 'CONSUMED',
+        Voided: 'VOIDED',
     } as const;
     export type StatusEnum = typeof StatusEnum[keyof typeof StatusEnum];
 }

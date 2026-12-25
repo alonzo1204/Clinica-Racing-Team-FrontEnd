@@ -63,9 +63,21 @@ export function adminFinanceApi(req, res, url, body, reply) {
     res.end(Buffer.from('89504e470d0a1a0a', 'hex'));
     return true;
   }
+  if (path === 'payment-methods' && req.method === 'GET') {
+    const method = { id: 'method-1', version: 1, active: true, name: 'Billetera de prueba' };
+    const rest = { type: 'YAPE', currency: 'PEN', holder: 'Titular ficticio' };
+    const destination = { destination: '000 000 000', instructions: 'Dato de prueba' };
+    return done(200, pageOf([{ ...method, ...rest, ...destination }]));
+  }
   if (path === 'payment-movements') return done(200, pageOf(movements));
   const one = movements.find((item) => path === `payment-movements/${item.id}`);
   if (one) return done(200, one);
+  const voided = movements.find((item) => path === `payment-movements/${item.id}/void`);
+  if (voided) {
+    if (body.version !== voided.version || voided.status === 'VOIDED') return done(409);
+    Object.assign(voided, { status: 'VOIDED', version: voided.version + 1 });
+    return done(200, { id: voided.id, status: voided.status, version: voided.version });
+  }
   if (path === 'payments/approve') {
     if (body.purchaseVersion !== purchase.version) return done(409);
     if (body.movementId !== MOVEMENT) {

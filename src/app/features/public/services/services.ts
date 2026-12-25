@@ -38,7 +38,9 @@ export class Services {
     usePageSeo(() => ({
       path: '/servicios',
       title: 'Servicios · CRT',
-      description: this.business.info()?.seo.description,
+      description:
+        this.business.info()?.seo.description ??
+        'Servicios publicados por Clínica Racing Team para tu motocicleta.',
     }));
   }
 }

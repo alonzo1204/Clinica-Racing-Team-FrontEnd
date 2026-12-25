@@ -25,6 +25,6 @@ export class AnimatedLogo {
   protected readonly sizes = {
     sm: '10rem',
     md: '20rem',
-    lg: '(min-width: 48rem) 40rem, 90vw',
+    lg: '(min-width: 48rem) 40rem, 84vw',
   };
 }

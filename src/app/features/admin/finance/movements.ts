@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AdminFinanceApi, MovementStatus } from '@api/admin/admin-finance.api';
+import { AdminFinanceApi, MovementStatus, VoidReason } from '@api/admin/admin-finance.api';
 import { AdminSession } from '@core/auth/admin-session';
 import { CrtButton } from '@shared/ui/button';
 import { CrtLoadState } from '@shared/ui/load-state';
@@ -13,6 +13,15 @@ import { shortDate } from '../shared/common-fields';
 import { adminOperation } from '../shared/operation';
 import { AdminPageHeader } from '../shared/page-header';
 import { CHANNELS, MOVEMENT } from './labels';
+
+const VOID_REASONS: readonly (readonly [VoidReason, string])[] = [
+  ['WRONG_AMOUNT', 'Importe equivocado'],
+  ['WRONG_REFERENCE', 'Número de operación equivocado'],
+  ['WRONG_DESTINATION', 'Destino equivocado'],
+  ['WRONG_DATE', 'Fecha u hora equivocada'],
+  ['DUPLICATE_ENTRY', 'Registrado dos veces'],
+  ['NOT_IN_STATEMENT', 'No figura en el estado de cuenta'],
+];
 
 const REF = [Validators.required, Validators.pattern(/^[a-zA-Z0-9./_-]{1,80}$/)];
 
@@ -66,7 +75,63 @@ export class FinanceMovements {
     operationAt: ['', Validators.required],
   });
 
+  protected readonly voidReasons = VOID_REASONS;
+  protected readonly voiding = signal<{ id: string; version: number; label: string } | null>(null);
+  protected readonly voidForm = this.fb.group({
+    reason: ['', Validators.required],
+    note: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
+  });
+
+  /** Mirrors the server rule; the server is the one that enforces it. */
+  protected voidable(row: { source?: string | null; status?: string | null }): boolean {
+    return row.source === 'MANUAL' && (row.status === 'UNMATCHED' || row.status === 'REVIEW');
+  }
+
+  protected startVoid(row: {
+    id?: string | null;
+    version?: number | null;
+    amount?: string | null;
+    currency?: string | null;
+  }): void {
+    if (!row.id || !row.version) return;
+    this.voidForm.reset();
+    this.voiding.set({
+      id: row.id,
+      version: row.version,
+      label: money(row.amount, row.currency) ?? '',
+    });
+  }
+
+  protected async confirmVoid(): Promise<void> {
+    const target = this.voiding();
+    if (!target) return;
+    const { reason, note } = this.voidForm.getRawValue();
+    if (this.voidForm.invalid || note.trim().length < 10) {
+      this.voidForm.markAllAsTouched();
+      this.op.error.set('Elige el motivo y explica lo ocurrido con al menos 10 caracteres.');
+      return;
+    }
+    const saved = await this.op.run({
+      ask: {
+        title: 'Anular movimiento',
+        message: `Se anulará el movimiento de ${target.label}. No se borra y no se puede deshacer.`,
+        action: 'Anular',
+      },
+      task: () =>
+        firstValueFrom(
+          this.api.voidMovement(target.id, target.version, reason as VoidReason, note.trim()),
+        ),
+      done: 'Movimiento anulado.',
+      reload: () => {
+        this.voiding.set(null);
+        this.movements.reload();
+      },
+    });
+    if (saved) this.voidForm.reset();
+  }
+
   protected choose(status: string): void {
+    this.voiding.set(null);
     this.status.set(status as MovementStatus | '');
     this.page.set(1);
   }

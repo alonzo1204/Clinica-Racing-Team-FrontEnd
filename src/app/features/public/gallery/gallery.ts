@@ -44,6 +44,7 @@ export class Gallery {
     usePageSeo(() => ({
       path: '/galeria',
       title: 'Galería · CRT',
+      description: 'Fotografías de trabajos publicados por Clínica Racing Team.',
       image: this.images()[0]?.url,
     }));
   }

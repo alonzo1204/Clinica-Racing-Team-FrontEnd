@@ -29,7 +29,7 @@ label {
   min-width: 0;
 }
 
-input:not([type='radio']),
+input:not([type='radio'], [type='checkbox']),
 select {
   width: 100%;
   min-height: var(--crt-target-size);
@@ -47,6 +47,13 @@ select {
   gap: var(--crt-space-2);
   min-height: var(--crt-target-size);
   font-weight: 400;
+}
+
+.choice input {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--crt-accent);
 }
 
 .hint {

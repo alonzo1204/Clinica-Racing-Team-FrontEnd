@@ -68,6 +68,8 @@ export class PublicLayout {
   protected openSearch(event: MouseEvent): void {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
+    // Safari does not focus what is clicked: the dialog returns the focus to what had it.
+    (event.currentTarget as HTMLElement).focus();
     this.menuOpen.set(false);
     this.searchOpen.set(true);
   }
