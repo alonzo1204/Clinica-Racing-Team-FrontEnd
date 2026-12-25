@@ -146,3 +146,7 @@ playwright/.cache/
 
 # Local branding drop folder (originals are versioned in docs/branding)
 branding-source/
+
+# Local photo replacement (scripts/local-photos)
+/scripts/local-photos/photos/
+/scripts/local-photos/backup.json

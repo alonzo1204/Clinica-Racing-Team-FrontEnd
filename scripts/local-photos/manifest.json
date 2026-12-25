@@ -1,0 +1,364 @@
+{
+  "motorcycle": [
+    {
+      "match": "Ninja ZX-6R",
+      "file": "photos/kawasaki-ninja-zx-6r.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kawasaki_Ninja_ZX-6R_ZX636G.jpg/1280px-Kawasaki_Ninja_ZX-6R_ZX636G.jpg",
+      "credit": {
+        "title": "Kawasaki Ninja ZX-6R ZX636G.jpg",
+        "author": "Sound Media",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_ZX636G.jpg"
+      }
+    },
+    {
+      "match": "Z900",
+      "file": "photos/kawasaki-z900.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/KawasakiZ900.jpg/1280px-KawasakiZ900.jpg",
+      "credit": {
+        "title": "KawasakiZ900.jpg",
+        "author": "T.doi.z900",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:KawasakiZ900.jpg"
+      }
+    },
+    {
+      "match": "Ninja 650",
+      "file": "photos/kawasaki-ninja-650.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Kawasaki_Ninja_650_SlantView.jpg/1280px-Kawasaki_Ninja_650_SlantView.jpg",
+      "credit": {
+        "title": "Kawasaki Ninja 650 SlantView.jpg",
+        "author": "サフィル",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_650_SlantView.jpg"
+      }
+    },
+    {
+      "match": "Versys 650",
+      "file": "photos/kawasaki-versys-650.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Kawasaki_Versys_650_EICMA_2024.jpg",
+      "credit": {
+        "title": "Kawasaki Versys 650 EICMA 2024.jpg",
+        "author": "AVMOTO",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_650_EICMA_2024.jpg"
+      }
+    },
+    {
+      "match": "MT-03",
+      "file": "photos/yamaha-mt-03.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg/1280px-YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg",
+      "credit": {
+        "title": "YAMAHA MT-03 at the Tokyo Motor Show 2015.jpg",
+        "author": "PekePON",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:YAMAHA_MT-03_at_the_Tokyo_Motor_Show_2015.jpg"
+      }
+    },
+    {
+      "match": "MT-09",
+      "file": "photos/yamaha-mt-09.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2022_Yamaha_MT-09.jpg/1280px-2022_Yamaha_MT-09.jpg",
+      "credit": {
+        "title": "2022 Yamaha MT-09.jpg",
+        "author": "Kuro202",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+      }
+    },
+    {
+      "match": "YZF-R3",
+      "file": "photos/yamaha-yzf-r3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/5-YZF_R3_2021.jpg",
+      "credit": {
+        "title": "5-YZF R3 2021.jpg",
+        "author": "Kuro202",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:5-YZF_R3_2021.jpg"
+      }
+    },
+    {
+      "match": "YZF-R7",
+      "file": "photos/yamaha-yzf-r7.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2021_Yamaha_YZF-R7.jpg/1280px-2021_Yamaha_YZF-R7.jpg",
+      "credit": {
+        "title": "2021 Yamaha YZF-R7.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2021_Yamaha_YZF-R7.jpg"
+      }
+    },
+    {
+      "match": "Ténéré 700",
+      "file": "photos/yamaha-tenere-700.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Yamaha_T%C3%A9n%C3%A9r%C3%A9_700_2025.jpg/1280px-Yamaha_T%C3%A9n%C3%A9r%C3%A9_700_2025.jpg",
+      "credit": {
+        "title": "Yamaha Ténéré 700 2025.jpg",
+        "author": "AVMOTO",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yamaha_T%C3%A9n%C3%A9r%C3%A9_700_2025.jpg"
+      }
+    },
+    {
+      "match": "NX500",
+      "file": "photos/honda-nx500.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2023_Honda_NX500.jpg/1280px-2023_Honda_NX500.jpg",
+      "credit": {
+        "title": "2023 Honda NX500.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_NX500.jpg"
+      }
+    },
+    {
+      "match": "CB650R",
+      "file": "photos/honda-cb650r.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2023_Honda_CB650R_Standard.jpg/1280px-2023_Honda_CB650R_Standard.jpg",
+      "credit": {
+        "title": "2023 Honda CB650R Standard.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_CB650R_Standard.jpg"
+      }
+    },
+    {
+      "match": "CBR650R",
+      "file": "photos/honda-cbr650r.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/2023_Honda_CBR650R_Standard.jpg/1280px-2023_Honda_CBR650R_Standard.jpg",
+      "credit": {
+        "title": "2023 Honda CBR650R Standard.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_CBR650R_Standard.jpg"
+      }
+    },
+    {
+      "match": "CRF1100L Africa Twin",
+      "file": "photos/honda-crf1100l-africa-twin.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/2025_Honda_CRF1100L_Africa_Twin_DCT.jpg/1280px-2025_Honda_CRF1100L_Africa_Twin_DCT.jpg",
+      "credit": {
+        "title": "2025 Honda CRF1100L Africa Twin DCT.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2025_Honda_CRF1100L_Africa_Twin_DCT.jpg"
+      }
+    },
+    {
+      "match": "CBR1000RR-R Fireblade SP",
+      "file": "photos/honda-cbr1000rr-r-fireblade-sp.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_%2820241102%29.jpg/1280px-2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_%2820241102%29.jpg",
+      "credit": {
+        "title": "2023 Honda CBR1000RR-R Fireblade SP 30th Anniversary Edition (20241102).jpg",
+        "author": "オーバードライブ83",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_(20241102).jpg"
+      }
+    },
+    {
+      "match": "GSX-8S",
+      "file": "photos/suzuki-gsx-8s.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Suzuki_GSX-8S%2C_Auto_2024%2C_Zurich_%28PANA0820%29.jpg/1280px-Suzuki_GSX-8S%2C_Auto_2024%2C_Zurich_%28PANA0820%29.jpg",
+      "credit": {
+        "title": "Suzuki GSX-8S, Auto 2024, Zurich (PANA0820).jpg",
+        "author": "Matti Blume",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8S,_Auto_2024,_Zurich_(PANA0820).jpg"
+      }
+    },
+    {
+      "match": "V-Strom 800DE",
+      "file": "photos/suzuki-v-strom-800de.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Suzuki_V-Strom_800DE_%284%29.png",
+      "credit": {
+        "title": "Suzuki V-Strom 800DE (4).png",
+        "author": "GIM - Giri in Moto",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(4).png"
+      }
+    },
+    {
+      "match": "V-Strom 650XT",
+      "file": "photos/suzuki-v-strom-650xt.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2015_Suzuki_V-Strom_650XT_ABS.JPG/1280px-2015_Suzuki_V-Strom_650XT_ABS.JPG",
+      "credit": {
+        "title": "2015 Suzuki V-Strom 650XT ABS.JPG",
+        "author": "Nevilleg",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2015_Suzuki_V-Strom_650XT_ABS.JPG"
+      }
+    },
+    {
+      "match": "Hayabusa",
+      "file": "photos/suzuki-hayabusa.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Suzuki_Hayabusa_2025.jpg/1280px-Suzuki_Hayabusa_2025.jpg",
+      "credit": {
+        "title": "Suzuki Hayabusa 2025.jpg",
+        "author": "AVMOTO",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Hayabusa_2025.jpg"
+      }
+    },
+    {
+      "match": "Gixxer SF 250",
+      "file": "photos/suzuki-gixxer-sf-250.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/2021_Suzuki_Gixxer_SF_250_100th_Anniversary_MotoGP_Edition_01.jpg/1280px-2021_Suzuki_Gixxer_SF_250_100th_Anniversary_MotoGP_Edition_01.jpg",
+      "credit": {
+        "title": "2021 Suzuki Gixxer SF 250 100th Anniversary MotoGP Edition 01.jpg",
+        "author": "Haysnawri10",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2021_Suzuki_Gixxer_SF_250_100th_Anniversary_MotoGP_Edition_01.jpg"
+      }
+    },
+    {
+      "match": "R 1300 GS",
+      "file": "photos/bmw-r-1300-gs.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/2024_BMW_R1300GS_Option_719_Tramuntana_mod.jpg/1280px-2024_BMW_R1300GS_Option_719_Tramuntana_mod.jpg",
+      "credit": {
+        "title": "2024 BMW R1300GS Option 719 Tramuntana mod.jpg",
+        "author": "Franken-Guzzista",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_R1300GS_Option_719_Tramuntana_mod.jpg"
+      }
+    },
+    {
+      "match": "F 900 R",
+      "file": "photos/bmw-f-900-r.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/BMW_F900R_%281crop%29.jpg/1280px-BMW_F900R_%281crop%29.jpg",
+      "credit": {
+        "title": "BMW F900R (1crop).jpg",
+        "author": "Wiki LIC",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BMW_F900R_(1crop).jpg"
+      }
+    },
+    {
+      "match": "G 310 R",
+      "file": "photos/bmw-g-310-r.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/BMW_G_310_R.jpg",
+      "credit": {
+        "title": "BMW G 310 R.jpg",
+        "author": "Erluw",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BMW_G_310_R.jpg"
+      }
+    },
+    {
+      "match": "Multistrada V4",
+      "file": "photos/ducati-multistrada-v4.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Ducati_Multistrada_V4_Rally_2023.jpg/1280px-Ducati_Multistrada_V4_Rally_2023.jpg",
+      "credit": {
+        "title": "Ducati Multistrada V4 Rally 2023.jpg",
+        "author": "2022mmbcu",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_V4_Rally_2023.jpg"
+      }
+    },
+    {
+      "match": "Streetfighter V4",
+      "file": "photos/ducati-streetfighter-v4.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ducati_Streetfighter_V4S.jpg/1280px-Ducati_Streetfighter_V4S.jpg",
+      "credit": {
+        "title": "Ducati Streetfighter V4S.jpg",
+        "author": "802xr",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_V4S.jpg"
+      }
+    },
+    {
+      "match": "390 Duke",
+      "file": "photos/ktm-390-duke.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KTM_390_Duke_2017.jpg/1280px-KTM_390_Duke_2017.jpg",
+      "credit": {
+        "title": "KTM 390 Duke 2017.jpg",
+        "author": "Slink21",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:KTM_390_Duke_2017.jpg"
+      }
+    },
+    {
+      "match": "Trident 660",
+      "file": "photos/triumph-trident-660.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Triumph_Trident_660_%281%29.jpg/1280px-Triumph_Trident_660_%281%29.jpg",
+      "credit": {
+        "title": "Triumph Trident 660 (1).jpg",
+        "author": "Cjp24",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_660_(1).jpg"
+      }
+    },
+    {
+      "match": "Speed 400",
+      "file": "photos/triumph-speed-400.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Triumph_Speed_400.jpg/1280px-Triumph_Speed_400.jpg",
+      "credit": {
+        "title": "Triumph Speed 400.jpg",
+        "author": "Corvettec6r",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_400.jpg"
+      }
+    },
+    {
+      "match": "TRK 502X",
+      "file": "photos/benelli-trk-502x.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Benelli_TRK_502X_-_groc.jpg/1280px-Benelli_TRK_502X_-_groc.jpg",
+      "credit": {
+        "title": "Benelli TRK 502X - groc.jpg",
+        "author": "Herodotptlomeu",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_502X_-_groc.jpg"
+      }
+    },
+    {
+      "match": "Rebel 500",
+      "file": "photos/honda-rebel-500.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2026_Honda_Rebel_500_e-Clutch.jpg/1280px-2026_Honda_Rebel_500_e-Clutch.jpg",
+      "credit": {
+        "title": "2026 Honda Rebel 500 e-Clutch.jpg",
+        "author": "Chanokchon",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2026_Honda_Rebel_500_e-Clutch.jpg"
+      }
+    },
+    {
+      "match": "Ninja 500",
+      "file": "photos/kawasaki-ninja-500.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Kawasaki_Ninja_500.jpg/1280px-Kawasaki_Ninja_500.jpg",
+      "credit": {
+        "title": "Kawasaki Ninja 500.jpg",
+        "author": "Kidfly182",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_500.jpg"
+      }
+    },
+    {
+      "match": "S 1000 RR",
+      "file": "../../public/assets/photos/moto-s1000-1280.webp"
+    }
+  ],
+  "service": [
+    {
+      "match": "Mantenimiento preventivo",
+      "file": "../../public/assets/photos/workshop-hands-1280.webp"
+    },
+    {
+      "match": "Servicio de frenos",
+      "file": "../../public/assets/photos/brake-front-1280.webp"
+    },
+    {
+      "match": "Kit de arrastre",
+      "file": "../../public/assets/photos/sprocket-1280.webp"
+    },
+    {
+      "match": "Diagnóstico eléctrico",
+      "file": "../../public/assets/photos/speedometer-1280.webp"
+    },
+    {
+      "match": "Cambio de neumáticos",
+      "file": "../../public/assets/photos/tires-1280.webp"
+    },
+    {
+      "match": "Puesta a punto de pista",
+      "file": "../../public/assets/photos/race-knee-1280.webp"
+    }
+  ]
+}
