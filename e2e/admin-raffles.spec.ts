@@ -51,6 +51,7 @@ test('pausing is confirmed and sent once', async ({ page }) => {
   page.on('request', (r) => r.url().endsWith('/pause') && calls++);
   await page.getByRole('button', { name: 'Pausar venta' }).click();
   await dialog(page).getByRole('button', { name: 'Cancelar' }).click();
+  await expect(dialog(page)).toBeHidden();
   expect(calls).toBe(0);
   await page.getByRole('button', { name: 'Pausar venta' }).click();
   await dialog(page).getByRole('button', { name: 'Pausar venta' }).click();
