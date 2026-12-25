@@ -63,26 +63,20 @@ const campaign = {
   endsAt: soon(12),
 };
 
+// Every item is named after what its photograph shows, with a single picture of that object.
 const catalogue = [
-  ['casco-integral-pista', 'Casco integral de pista', 0, '690.00', ['helmet'], '590.00'],
-  [
-    'guantes-racing-rojos',
-    'Guantes racing con protecciones',
-    0,
-    '289.00',
-    ['gloves', 'gloves-black'],
-    '239.00',
-  ],
-  ['chaqueta-cuero', 'Chaqueta de cuero clásica', 0, '850.00', ['jacket']],
-  ['botas-de-ruta', 'Botas de ruta reforzadas', 0, '520.00', ['boots', 'boots-blue']],
-  ['guantes-touring', 'Guantes touring negros', 0, '199.00', ['gloves-black']],
-  ['disco-de-freno', 'Disco de freno flotante', 1, '430.00', ['brake', 'brake-front']],
-  ['escape-deportivo', 'Silenciador de escape deportivo', 2, '960.00', ['exhaust'], '840.00'],
-  ['juego-de-llantas', 'Juego de llantas deportivas', 3, '780.00', ['tires', 'wheel']],
-  ['pinon-de-acero', 'Piñón de acero', 4, '75.00', ['sprocket']],
-  ['bujia', 'Bujía de encendido', 4, '28.00', ['sparkplug']],
-  ['velocimetro-clasico', 'Velocímetro de estilo clásico', 4, '240.00', ['speedometer']],
-  ['botas-pista', 'Botas deportivas', 0, '610.00', ['boots-blue']],
+  ['casco-integral-pista', 'Casco integral gráfico azul', 0, '690.00', ['helmet'], '590.00'],
+  ['guantes-racing-rojos', 'Guantes Dainese racing rojos', 0, '689.00', ['gloves'], '590.00'],
+  ['chaqueta-cuero', 'Chaqueta de cuero cruzada negra', 0, '850.00', ['jacket']],
+  ['botas-de-ruta', 'Botas Alpinestars negras', 0, '720.00', ['boots']],
+  ['guantes-pista', 'Guantes de pista con protecciones', 0, '319.00', ['gloves-black']],
+  ['disco-de-freno', 'Disco flotante con pinza Tokico', 1, '430.00', ['brake']],
+  ['escape-deportivo', 'Silenciador Yoshimura', 2, '960.00', ['exhaust'], '840.00'],
+  ['juego-de-llantas', 'Neumáticos deportivos', 3, '780.00', ['tires']],
+  ['pinon-de-acero', 'Piñones de acero', 4, '75.00', ['sprocket']],
+  ['bujia', 'Bujía Brisk L15Y', 4, '28.00', ['sparkplug']],
+  ['velocimetro-clasico', 'Velocímetro cromado clásico', 4, '240.00', ['speedometer']],
+  ['botas-pista', 'Botas deportivas negro y azul', 0, '610.00', ['boots-blue']],
 ];
 const products = catalogue.map(([slug, name, category, price, photos, offer], i) => ({
   id: uuid(100 + i),
@@ -112,12 +106,12 @@ const products = catalogue.map(([slug, name, category, price, photos, offer], i)
 }));
 
 const fleet = [
-  ['deportiva-1000', 'Superdeportiva 1000', 'moto-s1000', 999, 2021, '52900.00'],
-  ['deportiva-600', 'Deportiva 600 azul', 'moto-r6', 599, 2019, '32900.00'],
-  ['naked-italiana', 'Naked bicilíndrica', 'moto-ducati', 1099, 2018, '39500.00'],
-  ['roadster-roja', 'Roadster touring roja', 'moto-bmw-r', 1150, 2016, '27900.00'],
-  ['sport-amarilla', 'Sport 600 amarilla', 'moto-cbr', 599, 2015, '19900.00'],
-  ['clasica-scrambler', 'Clásica scrambler', 'moto-classic', 450, 1972, '14500.00'],
+  ['deportiva-1000', 'BMW S 1000 RR', 'moto-s1000', 999, 2021, '52900.00'],
+  ['deportiva-600', 'Yamaha YZF-R6', 'moto-r6', 599, 2019, '32900.00'],
+  ['naked-italiana', 'Ducati Monster', 'moto-ducati', 1099, 2018, '39500.00'],
+  ['roadster-roja', 'BMW R 1150 R', 'moto-bmw-r', 1150, 2016, '27900.00'],
+  ['sport-amarilla', 'Honda CBR 600', 'moto-cbr', 599, 2015, '19900.00'],
+  ['clasica-scrambler', 'Honda scrambler clásica', 'moto-classic', 450, 1972, '14500.00'],
 ];
 const motorcycles = fleet.map(([slug, title, photo, cc, year, price], i) => ({
   id: uuid(200 + i),
@@ -144,7 +138,7 @@ const motorcycles = fleet.map(([slug, title, photo, cc, year, price], i) => ({
   currency: 'PEN',
   availability: 'AVAILABLE',
   featured: i < 3,
-  images: gallery([photo, 'engine', 'speedometer'], title),
+  images: gallery([photo], title),
   url: null,
   whatsappUrl: null,
 }));
@@ -152,7 +146,7 @@ const motorcycles = fleet.map(([slug, title, photo, cc, year, price], i) => ({
 const services = [
   ['mantenimiento', 'Mantenimiento general', 'workshop-hands'],
   ['frenos', 'Revisión de frenos', 'brake-front'],
-  ['motor', 'Diagnóstico de motor', 'engine'],
+  ['motor', 'Diagnóstico de motor', 'engine-classic'],
   ['llantas', 'Cambio de llantas', 'wheel'],
 ].map(([slug, name, photo], i) => ({
   id: uuid(40 + i),
@@ -196,9 +190,16 @@ const about = {
 
 const raffles = () =>
   [
-    ['sorteo-de-prueba', 'Gran sorteo: superdeportiva 1000', 'OPEN', 'moto-s1000', '25.00', 5],
+    ['sorteo-de-prueba', 'Gran sorteo: BMW S 1000 RR', 'OPEN', 'moto-s1000', '25.00', 5],
     ['sorteo-equipo-completo', 'Sorteo equipo completo de piloto', 'OPEN', 'helmet', '10.00', 9],
-    ['sorteo-finalizado', 'Sorteo scrambler clásica', 'COMPLETED', 'moto-classic', '15.00', -20],
+    [
+      'sorteo-finalizado',
+      'Sorteo Honda scrambler clásica',
+      'COMPLETED',
+      'moto-classic',
+      '15.00',
+      -20,
+    ],
   ].map(([slug, name, state, photo, unitPrice, days], i) => ({
     id: uuid(301 + i),
     slug,

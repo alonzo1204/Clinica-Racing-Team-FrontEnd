@@ -2,6 +2,8 @@
 
 **Rediseño visual** (2026-12-25), pedido del propietario tras FE-MP-17: publicado y validado con **API simulada**.
 
+Segunda ronda del mismo día: header nuevo, flyers grandes por sección y al pie, y demo en el puerto 4300 con artículos nombrados según su foto.
+
 **Decisión: [NO-GO](../release/GO_NO_GO.md)** sin cambios: no hay backend desplegado. **No habilitar cobros.**
 
 [Informe final](FINAL_PROJECT_REPORT.md) · [Implementación](LATEST_IMPLEMENTATION.md) · [Pruebas](TEST_RESULTS.md) · [Pendientes](PENDING_REVIEW.md)

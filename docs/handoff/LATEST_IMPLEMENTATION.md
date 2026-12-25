@@ -9,3 +9,9 @@
 ```text
 feat(frontend): redesign the site with photography, flyers and a simpler admin
 ```
+
+## Segunda ronda (2026-12-25)
+
+- Header: logo oficial grande con encendido, cuatro enlaces y panel "Más" con fotos; fijo en escritorio.
+- Flyer grande por sección con tres fotos rotando y botón de pausa; dos flyers cruzados al pie.
+- Demo: puerto 4300 (no choca con `npm start`) y nombres que corresponden a cada foto.

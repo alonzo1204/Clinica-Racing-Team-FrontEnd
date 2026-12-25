@@ -3,12 +3,7 @@
 >
 <header class="layout__header">
   <a routerLink="/" class="layout__brand">
-    <img
-      src="assets/branding/logo-crt-320.webp"
-      alt="Clínica Racing Team, ir al inicio"
-      width="160"
-      height="55"
-    />
+    <app-animated-logo alt="Clínica Racing Team, ir al inicio" />
   </a>
   <div class="layout__tools">
     <a
@@ -38,23 +33,49 @@
   </div>
   <nav id="main-nav" class="layout__nav" aria-label="Principal" [class.is-open]="menuOpen()">
     @for (link of links; track link.path) {
-      <a
-        [routerLink]="link.path"
-        routerLinkActive="is-active"
-        ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-        >{{ link.label }}</a
-      >
+      <a [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{
+        link.label
+      }}</a>
     }
-    <a routerLink="/account">Mi cuenta</a>
+    <div class="more" (focusout)="leaveMore($event)">
+      <button
+        type="button"
+        class="more__toggle"
+        aria-controls="more-nav"
+        [attr.aria-expanded]="moreOpen()"
+        (click)="$any($event.currentTarget).focus(); moreOpen.set(!moreOpen())"
+      >
+        Más
+      </button>
+      <div id="more-nav" class="more__panel" [class.is-open]="moreOpen()">
+        @for (link of more; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          >
+            <img
+              [src]="'/assets/photos/' + link.photo + '-640.webp'"
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
   </nav>
 </header>
 @defer (when searchOpen()) {
   <app-search-panel [(open)]="searchOpen" />
 }
+<app-page-banner [url]="url()" />
 <main #content id="content" class="layout__main" tabindex="-1">
-  <app-page-banner [url]="url()" />
   <router-outlet />
+  <app-cross-flyers [url]="url()" />
 </main>
 <footer class="layout__footer">
   <p>

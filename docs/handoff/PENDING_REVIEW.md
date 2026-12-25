@@ -141,3 +141,4 @@ Ingreso social (sin soporte del backend). Cambio de contraseña, sesiones y `log
 - SVG o AI del logo, variante clara e isotipo.
 - Grabaciones de motor, videos y fotos con licencia.
 - Hosting, dominio y protección de `main`.
+- Base local de desarrollo: registros `DEMO ·` y catálogo sin imágenes; cargar fotos requiere permiso del propietario y sus credenciales, o sus propias fotos.

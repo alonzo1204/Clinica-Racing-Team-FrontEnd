@@ -14,3 +14,10 @@
 ## Bundle
 
 Inicial 390.44 kB; transferencia 103.28 kB.
+
+## Segunda ronda (2026-12-25)
+
+- `npm run check`: correcto, 211 unitarias, inicial 390.44 kB, sin avisos.
+- `npm run e2e`: 141/141. En una corrida previa una prueba de `server.spec` agotó los 5 s de arranque; aislada pasó.
+- Demo: 20 rutas sin imágenes rotas ni huecos; sin desbordes a 360 y 1024 px.
+- Sin repetir: Firefox, WebKit, Lighthouse, dispositivos reales.

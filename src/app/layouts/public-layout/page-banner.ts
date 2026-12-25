@@ -1,97 +1,134 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-/** One flyer per section, above its list page. The page keeps its own heading. */
-const BANNERS: Record<string, readonly [photo: string, line: string]> = {
-  '/productos': ['race-knee', 'Todo para rodar con estilo'],
-  '/motocicletas': ['moto-s1000', 'Elige la máquina que te mueve'],
-  '/sorteos': ['race-yellow', 'Un boleto. Toda la emoción.'],
-  '/promociones': ['exhaust', 'Precios que aceleran'],
-  '/servicios': ['workshop-hands', 'Tu moto en buenas manos'],
-  '/proyectos': ['engine', 'Lo que construimos se nota'],
-  '/galeria': ['race-track', 'Momentos a toda velocidad'],
-  '/nosotros': ['road-gravel', 'Gente que vive sobre dos ruedas'],
-  '/contacto': ['road-valley', 'Hablemos de tu próxima ruta'],
+interface Banner {
+  photos: readonly string[];
+  title: string;
+  text: string;
+  action: readonly [label: string, path: string];
+}
+
+const banner = (
+  photos: string,
+  title: string,
+  text: string,
+  label: string,
+  path: string,
+): Banner => ({ photos: photos.split(' '), title, text, action: [label, path] });
+
+/** One large flyer per section, above its list page. The page keeps its own heading. */
+const BANNERS: Record<string, Banner> = {
+  '/productos': banner(
+    'helmet gloves boots',
+    'Equípate como piloto',
+    'Cascos, guantes, botas y repuestos.',
+    'Cazar ofertas',
+    '/promociones',
+  ),
+  '/motocicletas': banner(
+    'moto-s1000 moto-r6 moto-ducati',
+    'Elige tu máquina',
+    'Nuevas y usadas, revisadas en taller.',
+    'Coordinar una visita',
+    '/contacto',
+  ),
+  '/sorteos': banner(
+    'race-yellow moto-cbr helmet',
+    'Un boleto. Toda la emoción.',
+    'Elige el premio, paga y sigue tu boleto.',
+    'Revisar mi compra',
+    '/seguimiento',
+  ),
+  '/promociones': banner(
+    'exhaust tires jacket',
+    'Precios que aceleran',
+    'Aprovecha antes de que termine la campaña.',
+    'Recorrer el catálogo',
+    '/productos',
+  ),
+  '/servicios': banner(
+    'workshop-hands brake-front engine-classic',
+    'Tu moto en buenas manos',
+    'Diagnóstico claro antes de trabajar.',
+    'Pedir una cita',
+    '/contacto',
+  ),
+  '/proyectos': banner(
+    'engine-classic moto-classic race-knee',
+    'Lo que armamos se nota',
+    'Preparaciones, restauraciones y puestas a punto.',
+    'Abrir la galería',
+    '/galeria',
+  ),
+  '/galeria': banner(
+    'race-track race-side road-gravel',
+    'A toda velocidad',
+    'Pista, taller y ruta en imágenes.',
+    'Conocer al equipo',
+    '/nosotros',
+  ),
+  '/nosotros': banner(
+    'road-gravel workshop-hands race-side',
+    'Vivimos en dos ruedas',
+    'El equipo detrás de cada trabajo.',
+    'Visitar el taller',
+    '/contacto',
+  ),
+  '/contacto': banner(
+    'road-valley road-gravel moto-bmw-r',
+    'Hablemos de tu ruta',
+    'Escríbenos o pasa por el taller.',
+    'Explorar el taller',
+    '/servicios',
+  ),
+  '/seguimiento': banner(
+    'race-knee race-yellow race-track',
+    'Sigue tu boleto',
+    'Consulta el estado de tu compra con tu código.',
+    'Mirar premios',
+    '/sorteos',
+  ),
 };
 
 @Component({
   selector: 'app-page-banner',
+  imports: [RouterLink],
   template: `
-    @if (banner(); as item) {
-      <div class="banner">
-        <img
-          [src]="'/assets/photos/' + item[0] + '-1280.webp'"
-          [srcset]="
-            '/assets/photos/' +
-            item[0] +
-            '-640.webp 640w, /assets/photos/' +
-            item[0] +
-            '-1280.webp 1280w'
-          "
-          sizes="(min-width: 75rem) 75rem, 100vw"
-          alt=""
-          width="1280"
-          height="400"
-          decoding="async"
-        />
-        <p>{{ item[1] }}</p>
+    @if (current(); as item) {
+      <div class="banner" [class.is-paused]="paused()">
+        @for (photo of item.photos; track photo; let i = $index) {
+          <img
+            [src]="'/assets/photos/' + photo + '-1280.webp'"
+            [srcset]="
+              '/assets/photos/' +
+              photo +
+              '-640.webp 640w, /assets/photos/' +
+              photo +
+              '-1280.webp 1280w'
+            "
+            sizes="100vw"
+            alt=""
+            width="1280"
+            height="540"
+            decoding="async"
+            [style.animation-delay.s]="i * 5"
+          />
+        }
+        <div class="copy">
+          <p class="title">{{ item.title }}</p>
+          <p>{{ item.text }}</p>
+          <a [routerLink]="item.action[1]">{{ item.action[0] }}</a>
+        </div>
+        <button type="button" [attr.aria-pressed]="paused()" (click)="paused.set(!paused())">
+          {{ paused() ? 'Reanudar fotos' : 'Pausar fotos' }}
+        </button>
       </div>
     }
   `,
-  styles: `
-    .banner {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      height: clamp(9rem, 20vw, 14rem);
-      margin-bottom: var(--crt-space-8);
-      padding: var(--crt-space-4) var(--crt-space-6);
-      border-radius: var(--crt-radius-lg);
-      color: var(--crt-white);
-    }
-    img {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      animation: zoom 9s var(--crt-ease-out) both;
-    }
-    .banner::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        100deg,
-        rgb(16 17 20 / 92%) 30%,
-        rgb(196 6 15 / 35%),
-        transparent
-      );
-    }
-    p {
-      max-width: 22ch;
-      margin: 0;
-      font: italic 900 var(--crt-text-xl) / 1.1 var(--crt-font-display);
-      font-stretch: 115%;
-      text-transform: uppercase;
-      animation: enter 600ms var(--crt-ease-out) both;
-    }
-    @keyframes zoom {
-      from {
-        transform: scale(1.18);
-      }
-    }
-    @keyframes enter {
-      from {
-        transform: translateX(-2rem);
-      }
-    }
-  `,
+  styleUrl: './page-banner.scss',
 })
 export class PageBanner {
   readonly url = input.required<string>();
-  protected readonly banner = computed(() => BANNERS[this.url().split(/[?#]/)[0]] ?? null);
+  protected readonly paused = signal(false);
+  protected readonly current = computed(() => BANNERS[this.url().split(/[?#]/)[0]] ?? null);
 }

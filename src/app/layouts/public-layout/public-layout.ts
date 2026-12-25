@@ -13,6 +13,8 @@ import { BusinessInfoStore } from '@core/content/business-info';
 import { SearchPanel } from '@features/public/search/search-panel';
 import { ExperienceControls } from '@shared/ui/experience-controls';
 import { whatsappUrl } from '@shared/util/links';
+import { AnimatedLogo } from '@shared/ui/animated-logo';
+import { CrossFlyers } from './cross-flyers';
 import { PageBanner } from './page-banner';
 
 /**
@@ -28,6 +30,8 @@ import { PageBanner } from './page-banner';
     ExperienceControls,
     SearchPanel,
     PageBanner,
+    CrossFlyers,
+    AnimatedLogo,
   ],
   host: {
     class: 'layout public',
@@ -42,6 +46,7 @@ import { PageBanner } from './page-banner';
     './public-content.scss',
     './public-showcase.scss',
     './public-vivid.scss',
+    './public-header.scss',
   ],
 })
 export class PublicLayout {
@@ -56,24 +61,31 @@ export class PublicLayout {
   protected readonly whatsapp = computed(() =>
     whatsappUrl(this.info()?.whatsapp, this.info()?.whatsappMessage),
   );
+  /** Always visible on wide screens. */
   protected readonly links = [
-    { label: 'Inicio', path: '/' },
     { label: 'Motocicletas', path: '/motocicletas' },
     { label: 'Productos', path: '/productos' },
     { label: 'Sorteos', path: '/sorteos' },
-    { label: 'Promociones', path: '/promociones' },
     { label: 'Servicios', path: '/servicios' },
-    { label: 'Proyectos', path: '/proyectos' },
-    { label: 'Galería', path: '/galeria' },
-    { label: 'Nosotros', path: '/nosotros' },
-    { label: 'Contacto', path: '/contacto' },
   ];
+  /** Behind "Más" on wide screens, each with its photograph. */
+  protected readonly more = [
+    { label: 'Inicio', path: '/', photo: 'race-track' },
+    { label: 'Promociones', path: '/promociones', photo: 'exhaust' },
+    { label: 'Proyectos', path: '/proyectos', photo: 'engine-classic' },
+    { label: 'Galería', path: '/galeria', photo: 'race-side' },
+    { label: 'Nosotros', path: '/nosotros', photo: 'road-gravel' },
+    { label: 'Contacto', path: '/contacto', photo: 'road-valley' },
+    { label: 'Mi cuenta', path: '/account', photo: 'helmet' },
+  ];
+  protected readonly moreOpen = signal(false);
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
       this.url.set(event.urlAfterRedirects);
       this.menuOpen.set(false);
+      this.moreOpen.set(false);
       this.searchOpen.set(false);
     });
   }
@@ -99,7 +111,14 @@ export class PublicLayout {
     this.searchOpen.set(true);
   }
 
+  /** Tabbing or clicking away folds the "Más" panel. */
+  protected leaveMore(event: FocusEvent): void {
+    const area = event.currentTarget as HTMLElement;
+    if (!area.contains(event.relatedTarget as Node | null)) this.moreOpen.set(false);
+  }
+
   protected closeMenu(): void {
+    this.moreOpen.set(false);
     if (!this.menuOpen()) return;
     this.menuOpen.set(false);
     this.toggle().nativeElement.focus();

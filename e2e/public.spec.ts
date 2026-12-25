@@ -7,7 +7,11 @@ const failWith = (page: Page, path: string, status: number, data: unknown = null
   );
 
 const openPage = async (page: Page, name: string) => {
-  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name }).click();
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  const link = nav.getByRole('link', { name });
+  await expect(nav.or(page.getByRole('button', { name: 'Menú' })).first()).toBeVisible();
+  if (!(await link.isVisible())) await nav.getByRole('button', { name: 'Más' }).click();
+  await link.click();
 };
 
 for (const [path, heading] of [

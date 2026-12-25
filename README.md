@@ -7,7 +7,7 @@ Estado: roadmap implementado (FE-MP-00 a 17), validado con **API simulada**. **N
 ## Ver la web con contenido de ejemplo
 
 ```bash
-npm run demo   # http://localhost:4200
+npm run demo   # http://localhost:4300
 ```
 
 Datos ficticios con fotos reales, sin backend ni base de datos. Cuentas: `full@example.test` (panel en `/admin`) o `customer@example.test` (en `/account`), contraseña `stub-only-password`.

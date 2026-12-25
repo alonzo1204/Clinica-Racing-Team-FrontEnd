@@ -1,0 +1,206 @@
+// Header: the official logo large on black, four big links and a photo panel for the rest.
+@use 'abstracts/breakpoints' as bp;
+
+.public {
+  .layout__header {
+    padding-block: var(--crt-space-2);
+    border-bottom: 0;
+    background: rgb(8 9 11 / 94%);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+
+    // Racing stripe that fills as the page is read.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      background: var(--crt-gradient-racing);
+      transform-origin: left;
+      animation: header-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .layout__brand {
+    display: inline-flex;
+    transition: transform var(--crt-duration-fast) var(--crt-ease-out);
+
+    &:hover {
+      transform: scale(1.06) skewX(-4deg);
+    }
+
+    app-animated-logo {
+      width: clamp(9rem, 17vw, 14rem);
+    }
+  }
+
+  .layout__nav a,
+  .more__toggle {
+    font: italic 800 var(--crt-text-md) var(--crt-font-display);
+    text-transform: uppercase;
+  }
+
+  .more__toggle {
+    display: none;
+  }
+
+  .more__panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--crt-space-2);
+
+    a {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 5rem;
+      padding: var(--crt-space-3);
+      align-items: flex-end;
+      border-radius: var(--crt-radius-md);
+      color: var(--crt-white);
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+      transition: transform var(--crt-duration-slow) var(--crt-ease-out);
+    }
+
+    a:hover img {
+      transform: scale(1.15);
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .layout__nav {
+      max-height: calc(100dvh - 7rem);
+      overflow-y: auto;
+    }
+  }
+
+  @include bp.from-desktop {
+    .layout__header {
+      position: sticky;
+      top: 0;
+      flex-wrap: nowrap;
+      padding-inline: var(--crt-space-6);
+    }
+
+    .layout__nav {
+      order: 1;
+      width: auto;
+      margin-inline: auto;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+
+    .layout__tools {
+      margin-left: 0;
+      flex-wrap: nowrap;
+    }
+
+    .more__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--crt-space-2);
+      min-height: var(--crt-target-size);
+      padding-inline: var(--crt-space-3);
+      border: 0;
+      border-radius: var(--crt-radius-pill);
+      background: rgb(255 255 255 / 10%);
+      color: inherit;
+      cursor: pointer;
+
+      &::after {
+        content: '▾';
+      }
+
+      &[aria-expanded='true'] {
+        background: var(--crt-racing-red-strong);
+      }
+    }
+
+    .more__panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: var(--crt-space-6);
+      width: min(34rem, 90vw);
+      padding: var(--crt-space-3);
+      border-radius: var(--crt-radius-lg);
+      background: var(--crt-graphite);
+      box-shadow: 0 24px 60px rgb(0 0 0 / 60%);
+
+      &.is-open {
+        display: grid;
+        animation: header-drop 260ms var(--crt-ease-out);
+      }
+    }
+  }
+
+  // Narrow desktops: tighter, so everything stays on one row.
+  @media (min-width: 64rem) and (max-width: 78rem) {
+    .layout__header {
+      gap: var(--crt-space-2);
+      padding-inline: var(--crt-space-3);
+    }
+
+    .layout__brand app-animated-logo {
+      width: 7.5rem;
+    }
+
+    .layout__nav a,
+    .more__toggle {
+      padding-inline: var(--crt-space-2);
+      font-size: var(--crt-text-sm);
+    }
+
+    .search-toggle {
+      padding-inline: 0;
+    }
+
+    .search-toggle__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  // Every new page slides in.
+  .layout__main > router-outlet + * {
+    display: block;
+    animation: header-page 500ms var(--crt-ease-out);
+  }
+}
+
+@keyframes header-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes header-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.96);
+  }
+}
+
+@keyframes header-page {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+:root[data-motion='none'] .public .layout__main > router-outlet + * {
+  animation: none;
+}
